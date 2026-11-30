@@ -14,12 +14,12 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 
 | Aba | Objetivo | Status |
 | --- | --- | --- |
-| Amigos (`amigos.tsx`) | Encontrar amigos pelo @, com o botão Seguir em cada resultado (ou o selo "Seguindo"), e a lista de quem você já segue, com nível e pontos. **Novo:** seção "Focando agora" no topo, com quem você segue que está focando (avatar, @, tarefa, "faltam 12:34" ao vivo e barra de progresso); tocar abre o perfil. Sem ninguém focando, uma fala curta do Foque. Na lista "Seguindo", selo "focando". Recarrega ao abrir a aba e a cada 30 s. Ver [status-de-foco.md](status-de-foco.md). As listas **Seguindo** e **Seguidores** ficam recolhidas, cada uma em um cartão com a quantidade, "Ver lista" e uma seta; tocar abre ou recolhe. Em Seguidores, quem você não segue tem o botão "Seguir". As fotos são a foca que cada pessoa usa. O **nível** aparece em todas as linhas (Focando agora, busca, Seguindo e Seguidores), mesmo de quem você não segue; os pontos, só de quem você segue. | Implementado; "Focando agora" em desenvolvimento |
+| Amigos (`amigos.tsx`) | Título com o **sino de notificações de amizade** (número de pedidos recebidos e respostas novas; abre a tela de notificações). Seção "Focando agora" com os amigos que estão focando (avatar, @, nível, tarefa, "faltam 12:34" ao vivo e barra). Encontrar pessoas pelo @, com **"Adicionar amigo"**, "Pedido enviado", "Aceitar" ou o selo "Amigos" em cada resultado. Lista **"Amigos (N)"** com nível, pontos e o selo "focando". As fotos são a foca que cada pessoa usa. Ver [amizades.md](amizades.md). | Em implementação |
 | Focos (`tarefas.tsx`, antes "Tarefas") | Título "Seus Focos". Cadastro com nome, **Duração** (15/30/45/60 min) e **Depois de concluir** ("Apagar o foco" ou "Repetir todo dia"). A lista mostra "Uma vez", "Todo dia" ou "Todo dia · feito hoje"; dá para remover e focar direto. Ver [focos.md](focos.md). | Implementado |
 | **Focar** (`index.tsx`, aba inicial) | Tela principal (sem escolha de tempo: a sessão dura o tempo do foco escolhido): fala do Foque, mascote, a lista "Tarefas que precisam do seu foco" com todos os focos cadastrados (toque para escolher; o ícone ao lado do título abre a aba Focos), Regra do Gelo Fino e o botão "Focar". Sem cartão de nível: o nível já aparece no cabeçalho. | Implementado |
 | Foque (`foca.tsx`) | Espaço do mascote: o Foque animado na aparência escolhida, balão com dicas do roteiro (botão "Outra dica") e, abaixo, a **escolha da aparência** (Clássico, Bebê, Careca, Ninja, Princesa) em cartões com prévia. Ao trocar, o Foque comenta o visual novo. Só as aparências compradas podem ser escolhidas; as outras têm cadeado e levam à Loja. Cartão "Em breve" para a personalização (acessórios, cores). | Implementado (escolha de aparência); personalização pendente |
 | Loja (`loja.tsx`) | Saldo de moedas, fala do Foque e as aparências à venda, com preço, "Faltam N moedas", "Usar" ou "Em uso". Compra com confirmação. Cartão "Em breve" para os acessórios. Ver [loja.md](loja.md). | Implementado (primeira versão) |
-| Perfil (`perfil.tsx`, sem botão na barra) | Foto (a foca em uso), @, título, os números **Seguindo** e **Seguidores** (tocar abre a aba Amigos com a lista aberta), cartão de nível, pontos, **Focos concluídos** (tocar abre o histórico), botão "Histórico de focos", buscar pessoas e sair. Abre pelo cabeçalho. | Implementado |
+| Perfil (`perfil.tsx`, sem botão na barra) | Foto (a foca em uso), @, título, o número de **Amigos** (tocar abre a aba Amigos), cartão de nível, pontos, **Focos concluídos** (tocar abre o histórico), botão "Histórico de focos", buscar pessoas e sair. Abre pelo cabeçalho. | Implementado |
 
 ### Telas que abrem por cima das abas (`src/app/(app)/`)
 | Tela | Objetivo | Status |
@@ -28,7 +28,8 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 | Resultado (`resultado.tsx`) | "Parabéns pelo foco!" e o botão "Foque mais!", ou "O gelo quebrou". Na conclusão, o cartão de nível mostra os pontos e as moedas ganhos (em texto pequeno) junto da barra de progresso: **azul** para os pontos que a pessoa já tinha e **verde** para os ganhos neste foco (sem legenda). Não há a frase "Sessão concluída! Você ganhou...". Sem a frase "Rumo a ...". Avisa quando sobe de nível. | Implementado |
 | Histórico de focos (`historico.tsx`) | Os focos concluídos, do mais recente para o mais antigo, agrupados por dia ("Hoje", "Ontem", "Quarta, 12 de nov.") com o total de minutos do dia. Cada linha: emoji, nome, horário de início e fim, duração e pontos. Carrega 30 por vez ("Ver mais antigos"). Abre pelo Perfil. | Implementado |
 | Conquistas (`conquistas.tsx`) | Todas as conquistas de uma pessoa: por foco (nível, contagem e barra até o próximo) e fixas por categoria. Do usuário logado, mostra também as que faltam, em cinza, com o progresso. Abre pelo "Ver todas" da seção Conquistas do Perfil ou do perfil de outro usuário. Ver [conquistas.md](conquistas.md). | Implementado |
-| Perfil de usuário (`usuario/[username].tsx`) | @ e título; nível e pontos só se você segue a pessoa. Botão seguir ou deixar de seguir. **Novo:** se você segue a pessoa e ela está focando, cartão "Focando agora" com a tarefa, o tempo focado, o tempo restante e a barra de progresso. | Implementado; cartão "Focando agora" em desenvolvimento |
+| Notificações de amizade (`notificacoes.tsx`) | Abre pelo sino da aba Amigos. **Pedidos recebidos** (foto, @, nível, Aceitar / Recusar) e **Respostas** aos pedidos enviados ("@fulano aceitou" / "@fulano recusou seu pedido de amizade"). Ao abrir, as respostas novas ficam vistas. | Em implementação |
+| Perfil de usuário (`usuario/[username].tsx`) | @, foto, nível e conquistas (para todos); pontos e cartão "Focando agora" só para amigos. Botão conforme a relação: **"Adicionar amigo"**, "Pedido enviado · Cancelar", "Aceitar" / "Recusar" ou "Amigos" com **"Desfazer amizade"** (com confirmação). | Em implementação |
 | Perguntas iniciais | O Foque coleta profissão e rotina do usuário. | Rascunho |
 
 ## Fluxo de navegação
@@ -36,7 +37,8 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 2. Logado sem @: **Escolher @**.
 3. Logado com @: abas, começando em **Focar**.
 4. **Focar** (ou **Focos**) → **Sessão de foco** → **Resultado** → volta para a aba de origem.
-5. **Amigos** → seguir direto na busca, ou tocar em alguém (na busca, em "Seguindo" ou em "Focando agora") → **Perfil de usuário** (onde também dá para deixar de seguir).
+5. **Amigos** → "Adicionar amigo" direto na busca, ou tocar em alguém (na busca, na lista de amigos ou em "Focando agora") → **Perfil de usuário** (onde também dá para desfazer a amizade).
+6. **Amigos** → sino → **Notificações de amizade** → Aceitar / Recusar.
 6. **Perfil** → "Encontrar amigos" → aba **Amigos**.
 
 O redirecionamento é feito no layout raiz (`src/app/_layout.tsx`) com `Stack.Protected`.

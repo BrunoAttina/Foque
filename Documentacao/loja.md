@@ -46,7 +46,7 @@ update public.loja_itens set preco = 150 where id = 'ninja';
 | `loja_itens` | `id`, `tipo` (`aparencia` ou `acessorio`), `preco`, `ordem`, `ativo` | Qualquer usuário logado lê. Ninguém altera pelo app. |
 | `compras` | `user_id`, `item_id`, `preco_pago`, `comprado_em` | Só o dono lê. Só a função `comprar_item` escreve. |
 
-As moedas ficam em uma tabela separada de `progress` porque os seguidores leem `progress` (nível e pontos), e o saldo é particular.
+As moedas ficam em uma tabela separada de `progress` porque os amigos leem `progress` (os pontos), e o saldo é particular.
 
 **Funções:**
 | Função | O que faz |

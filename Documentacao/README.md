@@ -12,6 +12,7 @@
 | [loja.md](loja.md) | Loja e moedas: como ganhar, preços, compras e dados |
 | [focos.md](focos.md) | Focos (tarefas): durações, foco de uma vez ou diário, dados |
 | [conquistas.md](conquistas.md) | Conquistas de Foco (fixas e personalizadas): regras, telas e dados |
+| [amizades.md](amizades.md) | Amizades: pedir, aceitar ou recusar, notificações de amizade e o que amigos veem |
 | [status-de-foco.md](status-de-foco.md) | Status "Focando agora": quem você segue vê quando você está focando |
 | [design.md](design.md) | Design system "Glacial Focus Game": cores, tipografia, formas e componentes |
 | [arquitetura.md](arquitetura.md) | Stack técnica, estrutura de pastas e dados |

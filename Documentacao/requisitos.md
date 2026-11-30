@@ -17,7 +17,7 @@
 | RF-12 | O @ é único, com 3 a 20 caracteres: letras minúsculas, números, "_" e ".". O app avisa se já estiver em uso. | Alta | Implementado |
 | RF-13 | Quem entra sem @ (ex.: login social) escolhe um antes de usar o app. | Alta | Implementado |
 | RF-14 | O usuário busca outras pessoas pelo começo do @ (aba Amigos) e pode segui-las direto no resultado. | Alta | Implementado |
-| RF-15 | O usuário segue outra pessoa, sem precisar de aprovação, e pode deixar de seguir. | Alta | Implementado |
+| RF-15 | O usuário pede amizade a outra pessoa; ela aceita ou recusa. Aceito o pedido, os dois viram amigos. Dá para cancelar um pedido e desfazer uma amizade. Ver [amizades.md](amizades.md). (Antes: seguir sem aprovação.) | Alta | Em implementação |
 | RF-16 | Quem segue alguém vê o nível de foco e os pontos de foco dessa pessoa. Outras informações virão depois. | Alta | Implementado (pontos do banco; ver nota) |
 | RF-17 | O usuário vê a lista de pessoas que segue, com nível e pontos. | Média | Implementado |
 | RF-18 | O usuário sai da conta. | Alta | Implementado |
@@ -26,7 +26,7 @@
 | RF-21 | Ao iniciar uma sessão, o app publica o status "focando agora" com a tarefa, o início e o fim previsto. Ao concluir, cancelar ou sair da conta, o status é removido. Sem internet, a sessão funciona igual e só não aparece para os amigos. Ver [status-de-foco.md](status-de-foco.md). | Alta | Implementado |
 | RF-22 | Só o próprio usuário e quem o segue veem o status "focando agora". | Alta | Implementado |
 | RF-23 | A aba Amigos mostra no topo a seção "Focando agora", com quem você segue que está focando: avatar, @, tarefa, tempo restante ao vivo e barra de progresso. Tocar abre o perfil. Sem ninguém focando, o Foque mostra uma mensagem curta. | Alta | Implementado |
-| RF-24 | Na lista "Seguindo", quem está focando ganha o selo "focando". | Média | Implementado |
+| RF-24 | Na lista de amigos, quem está focando ganha o selo "focando". | Média | Implementado |
 | RF-25 | No perfil de quem você segue, se a pessoa está focando, aparece o cartão "Focando agora" com a tarefa, o tempo focado, o tempo restante e a barra de progresso. | Alta | Implementado |
 | RF-26 | Cada ponto de foco ganho dá 1 moeda. Os pontos só acumulam e definem o nível; as moedas são gastas na loja. Ver [loja.md](loja.md). | Alta | Implementado |
 | RF-27 | A aba Loja, no menu inferior, mostra o saldo de moedas e as aparências à venda. O usuário compra com moedas, com confirmação. O Clássico é grátis. | Alta | Implementado (primeira versão) |
@@ -34,9 +34,9 @@
 | RF-29 | O Perfil abre pelo @ e pela foto do cabeçalho, não mais pelo menu inferior. | Média | Implementado |
 | RF-30 | A loja vende acessórios para o Foque. | Baixa | Futuro |
 | RF-31 | A aparência do Foque em uso é a foto de perfil do usuário: aparece no cabeçalho, no Perfil, nas listas da aba Amigos, no "Focando agora" e no perfil de outros usuários. | Alta | Implementado |
-| RF-32 | O Perfil mostra quantas pessoas o usuário segue e quantas o seguem. Tocar em um dos números abre a aba Amigos com a lista correspondente aberta. | Alta | Implementado |
-| RF-33 | A aba Amigos tem as listas "Seguindo" e "Seguidores", recolhidas por padrão, com a quantidade e a indicação de que abrem. Em Seguidores, quem o usuário ainda não segue tem o botão "Seguir". | Alta | Implementado |
-| RF-34 | O nível de foco de cada pessoa aparece em toda a aba Amigos (Focando agora, busca, Seguindo e Seguidores) e no perfil dela, mesmo sem segui-la. Os pontos continuam visíveis só para quem segue. | Alta | Implementado |
+| RF-32 | O Perfil mostra quantos amigos o usuário tem. Tocar no número abre a aba Amigos. (Antes: números de seguindo e seguidores.) | Alta | Em implementação |
+| RF-33 | A aba Amigos tem a lista de amigos e um botão de sino com o número de notificações de amizade (pedidos recebidos e respostas novas). O sino abre a tela de notificações, onde o usuário aceita ou recusa pedidos e vê se os pedidos que enviou foram aceitos ou recusados. (Antes: listas "Seguindo" e "Seguidores".) | Alta | Em implementação |
+| RF-34 | O nível de foco de cada pessoa aparece em toda a aba Amigos e no perfil dela, mesmo sem ser amigo. Os pontos e o "Focando agora" ficam visíveis só para amigos. | Alta | Implementado (regra de amigos em implementação) |
 | RF-35 | Um foco só pode ter 15, 30, 45 ou 60 minutos, no cadastro e na tela Focar. | Alta | Implementado |
 | RF-36 | Ao cadastrar um foco, o usuário escolhe se ele é apagado ao ser concluído (uma vez) ou se repete todo dia. O foco diário fica marcado como "feito hoje" e volta no dia seguinte. Ver [focos.md](focos.md). | Alta | Implementado |
 | RF-37 | O usuário vê o histórico dos focos concluídos (nome, horário, duração e pontos), do mais recente para o mais antigo, agrupado por dia com o total de minutos. Abre pelo Perfil. | Alta | Implementado |
@@ -75,8 +75,7 @@ A diferença entre um nível e o próximo cresce 30 pontos a cada nível (30, 60
 | RNF-05 | Os dados ficam no Supabase (banco de dados na nuvem), e a autenticação usa o Supabase Auth. | Definido |
 
 ## Perguntas em aberto
-- **Seguidores:** quem é seguido pode ver quem o segue? Pode bloquear ou remover um seguidor?
-- **Perfil privado:** haverá a opção de exigir aprovação para seguir?
+- **Amizades:** bloquear uma pessoa? Notificação push para pedidos? (Ver [amizades.md](amizades.md).)
 - **Foque (assistente):** as perguntas e as sugestões seguem um roteiro fixo ou são geradas por IA?
 - **Tarefas:** o usuário pode editar ou excluir tarefas? Há tarefas recorrentes?
 - **Histórico:** o app precisa mostrar sessões concluídas e canceladas?

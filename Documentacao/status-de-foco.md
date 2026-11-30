@@ -1,13 +1,13 @@
 # Status "Focando agora"
 
-Quem me segue vê se eu estou focando agora, como um status do meu usuário: em que tarefa, há quanto tempo e quanto falta. A aba **Amigos** deixa de servir só para buscar e seguir e passa a mostrar quem está focando no momento. O objetivo é gerar interação de rede social.
+Meus amigos veem se eu estou focando agora, como um status do meu usuário: em que tarefa, há quanto tempo e quanto falta. A aba **Amigos** deixa de servir só para buscar pessoas e passa a mostrar quem está focando no momento. O objetivo é gerar interação de rede social.
 
 **Status:** implementado e testado no emulador. Migration `0004_foco_ativo.sql` aplicada.
 
 ## Como funciona para quem usa
 - Ao iniciar uma sessão de foco, o app publica o status "focando" da pessoa.
 - Ao concluir, cancelar ou sair da conta, o status some.
-- Quem segue a pessoa vê o status na aba Amigos e no perfil dela. Quem não segue não vê nada.
+- Os amigos da pessoa veem o status na aba Amigos e no perfil dela. Quem não é amigo não vê nada.
 - O tempo focado e o tempo restante andam ao vivo na tela, segundo a segundo.
 - Sem internet, a sessão funciona igual. Ela só não aparece para os amigos.
 
@@ -28,7 +28,7 @@ Tabela `focos_ativos`, na migration `supabase/migrations/0004_foco_ativo.sql`. U
 ### RLS
 | Operação | Quem pode |
 | --- | --- |
-| SELECT | O próprio usuário e quem o segue (existe linha em `follows` com `follower_id = auth.uid()` e `following_id = user_id`). Mesma regra de `progress`. |
+| SELECT | O próprio usuário e os amigos dele (existe amizade aceita entre os dois em `amizades`, migration `0011`; antes era `follows`). Mesma regra de `progress`. |
 | INSERT, UPDATE, DELETE | Ninguém pelo app. Não há policy de escrita: só as funções abaixo escrevem. |
 
 ## Funções
@@ -66,7 +66,7 @@ Tudo roda em segundo plano. `publicarFocoAtivo` e `encerrarFocoAtivo` nunca lan�
   - uma barra de progresso.
 - Tocar na linha abre o perfil da pessoa.
 - Sem ninguém focando: a mensagem "Ninguém focando agora. Que tal dar o exemplo? 🧊".
-- Na lista "Seguindo", quem está focando ganha um selo **"focando"**.
+- Na lista de amigos, quem está focando ganha um selo **"focando"**.
 - A busca pelo @ continua na aba.
 
 ### Perfil de outro usuário (`src/app/(app)/usuario/[username].tsx`)
@@ -76,7 +76,7 @@ Se a pessoa está focando e eu a sigo, aparece o cartão **"Focando agora"** com
 - o tempo restante;
 - uma barra de progresso.
 
-Quem não segue a pessoa não vê o cartão. O RLS esconde a linha.
+Quem não é amigo da pessoa não vê o cartão. O RLS esconde a linha.
 
 ## Casos especiais
 | Caso | O que acontece |
@@ -85,7 +85,7 @@ Quem não segue a pessoa não vê o cartão. O RLS esconde a linha.
 | Sem internet ao concluir ou cancelar | O status não é apagado na hora. Os amigos continuam vendo a pessoa como "focando" até o `fim_previsto`, ou até a fila enviar a sessão (`registrar_sessao` apaga a linha). |
 | App fechado à força | Mesmo caso: a linha fica até o `fim_previsto` e depois deixa de contar. |
 | Tela bloqueada | Não cancela a sessão (RF-07). O status continua visível. |
-| Deixar de seguir | A partir da próxima recarga, a pessoa some da seção "Focando agora" e o cartão some do perfil. O RLS deixa de liberar a linha. |
+| Desfazer a amizade | A partir da próxima recarga, a pessoa some da seção "Focando agora" e o cartão some do perfil. O RLS deixa de liberar a linha. |
 | Novo foco com linha velha | O upsert de `iniciar_foco` sobrescreve a linha. |
 
 ## Arquivos
@@ -95,11 +95,11 @@ Quem não segue a pessoa não vê o cartão. O RLS esconde a linha.
 | `src/services/focoAtivo.ts` | Contrato entre front e back: tipos `FocoAtivo` e `ErroFocoAtivo`; funções `publicarFocoAtivo`, `encerrarFocoAtivo`, `listarFocandoAgora` e `buscarFocoAtivo`. |
 | `src/store/sessao.ts` | Publica ao iniciar; encerra ao concluir e ao cancelar. |
 | `src/services/auth.ts` (`sair`) | Encerra o status antes de sair da conta. |
-| `src/app/(app)/(tabs)/amigos.tsx` | Seção "Focando agora" e selo "focando" na lista "Seguindo". |
+| `src/app/(app)/(tabs)/amigos.tsx` | Seção "Focando agora" e selo "focando" na lista de amigos. |
 | `src/app/(app)/usuario/[username].tsx` | Cartão "Focando agora" no perfil. |
 
 ## Futuro
-- **Privacidade:** opção de esconder o status ou só o nome da tarefa. Hoje o nome da tarefa fica visível para os seguidores. Decisão em aberto.
+- **Privacidade:** opção de esconder o status ou só o nome da tarefa. Hoje o nome da tarefa fica visível para os amigos. Decisão em aberto.
 - **Incentivo:** reagir ou mandar um "🐟" para quem está focando.
 - **Notificação:** avisar quando um amigo começa a focar.
 - **Tempo real:** trocar a recarga a cada 30 s pelo Supabase Realtime.

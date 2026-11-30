@@ -46,7 +46,7 @@ Cada uma tem um nome, uma descrição e uma meta. **Toda conquista dá 10 moedas
 
 **Fora por enquanto (decidido em 2026-11-19):**
 - **Dias seguidos** (3, 7 e 30 dias) e **Hábito de Foca** (o mesmo foco diário 7 dias seguidos): precisam de um controle de dias seguidos que o app ainda não tem.
-- **Tempo e duração** (foco de 60 min; 2 h e 4 h no mesmo dia), **horários** (Madrugadora, Coruja, Fim de Semana no Gelo) e **amigos** (seguir 3 pessoas, ter 5 seguidores): removidas.
+- **Tempo e duração** (foco de 60 min; 2 h e 4 h no mesmo dia), **horários** (Madrugadora, Coruja, Fim de Semana no Gelo) e **amigos** (na época, seguir 3 pessoas e ter 5 seguidores): removidas.
 
 As conquistas fixas ficam em uma tabela no banco (como os preços da loja). Mudar nome, meta ou moedas é um `update` no SQL Editor, sem nova versão do app.
 
@@ -101,7 +101,7 @@ A descrição de cada nível diz a contagem: "Concluiu 25 focos de ler livros". 
 
 ### Perfil de outro usuário
 - A mesma seção **Conquistas**, só com as obtidas, e "Ver todas" abre a tela de conquistas daquela pessoa (só leitura, sem as que faltam).
-- **Qualquer usuário logado vê**, mesmo sem seguir a pessoa (decidido em 2026-11-19).
+- **Qualquer usuário logado vê**, mesmo sem ser amigo da pessoa (decidido em 2026-11-19).
 
 ### Ao concluir um foco (tela de resultado)
 - Se o foco liberou uma conquista ou subiu o nível de uma personalizada, aparece um destaque: **"Conquista desbloqueada: Bom em ler livros! +10 moedas"**.
