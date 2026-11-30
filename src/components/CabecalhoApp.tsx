@@ -1,17 +1,19 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { pts } from '../domain/mensagens';
+import { moedas as textoMoedas, pts } from '../domain/mensagens';
 import { progressoNoNivel } from '../domain/niveis';
 import { useAparenciaAtual } from '../store/aparencia';
 import { useAuth } from '../store/auth';
+import { useLoja } from '../store/loja';
 import { useSessao } from '../store/sessao';
-import { cores, espaco, fontes, tipografia } from '../theme';
+import { cores, espaco, fontes, raio, tipografia } from '../theme';
 import { Avatar } from './Avatar';
 import { BarraProgresso } from './BarraProgresso';
 
-/** Cabeçalho das abas: nível com a barra até o próximo; @ e avatar levam ao Perfil. */
+/** Cabeçalho das abas: nível com a barra até o próximo, saldo de moedas (leva à Loja); @ e avatar levam ao Perfil. */
 export function CabecalhoApp() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -19,6 +21,7 @@ export function CabecalhoApp() {
   const pontos = useSessao((s) => s.pontosTotais);
   const p = progressoNoNivel(pontos);
   const aparencia = useAparenciaAtual();
+  const moedas = useLoja((s) => s.moedas);
 
   return (
     <View style={[styles.cabecalho, { paddingTop: insets.top + espaco.sm }]}>
@@ -35,6 +38,19 @@ export function CabecalhoApp() {
           </Text>
         </View>
       </View>
+
+      <Pressable
+        style={({ pressed }) => [styles.moedas, pressed && { opacity: 0.6 }]}
+        onPress={() => router.navigate('/loja')}
+        accessibilityRole="button"
+        accessibilityLabel={`${textoMoedas(moedas)}, abrir a loja`}
+        hitSlop={6}
+      >
+        <MaterialIcons name="paid" size={18} color={cores.amber} />
+        <Text style={styles.textoMoedas} numberOfLines={1}>
+          {moedas}
+        </Text>
+      </Pressable>
 
       <Pressable
         style={({ pressed }) => [styles.usuario, pressed && { opacity: 0.6 }]}
@@ -57,7 +73,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: espaco.md,
+    gap: espaco.sm,
     paddingHorizontal: espaco.margemMobile,
     paddingBottom: espaco.sm,
     backgroundColor: cores.surface,
@@ -87,6 +103,22 @@ const styles = StyleSheet.create({
   textoPontos: {
     ...tipografia.labelSm,
     color: cores.onSurfaceVariant,
+  },
+  moedas: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: cores.surfaceContainerLow,
+    borderRadius: raio.full,
+    borderWidth: 1.5,
+    borderColor: cores.iceBorder,
+    paddingHorizontal: espaco.sm,
+    paddingVertical: 3,
+  },
+  textoMoedas: {
+    ...tipografia.labelLg,
+    color: cores.onSurface,
+    fontVariant: ['tabular-nums'],
   },
   usuario: {
     flexDirection: 'row',

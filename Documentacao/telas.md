@@ -51,7 +51,7 @@ O visual segue o design system "Glacial Focus Game" ([design.md](design.md)). Os
 | `Botao` | Botão "3D chunky": face colorida sobre base em relevo, que afunda ao tocar. Variantes primário, acento, secundário e perigo. |
 | `Campo` | Campo de texto em "placa de gelo", com rótulo em caixa alta. |
 | `Chip` | Pílula com ícone ou emoji (atalhos de missão). |
-| `CabecalhoApp` | Cabeçalho das abas: "Nv.N" com a barra de progresso até o próximo nível ("1 pt / 30 pts"); o @ e o avatar são clicáveis e levam ao Perfil. |
+| `CabecalhoApp` | Cabeçalho das abas: "Nv.N" com a barra de progresso até o próximo nível ("1 pt / 30 pts"), o saldo de moedas (tocar abre a Loja); o @ e o avatar são clicáveis e levam ao Perfil. |
 | `CartaoNivel` | "Nível 4: Foca Ártica", com a barra até o próximo nível. Usado no Perfil, no Resultado e no Perfil de usuário. No Resultado recebe `ganhos` (pontos e moedas da sessão, barra em duas cores) e `semProximoTitulo` (esconde "Rumo a ..."). |
 | `SeloConquista` | Selo redondo de uma conquista: ícone sobre a cor da categoria ou do nível; cinza com cadeado se ainda falta. |
 | `ResumoConquistas` | Seção "Conquistas" do Perfil e do perfil de outro usuário: as 6 mais recentes e "Ver todas". |

@@ -36,6 +36,7 @@ update public.loja_itens set preco = 150 where id = 'ninja';
   No fim, o cartão "Em breve" anuncia os acessórios.
 - **Foque (`foca.tsx`):** mesma tela de antes. As aparências não compradas ganham cadeado e levam à Loja.
 - **Resultado:** ao concluir uma sessão, mostra os pontos e as moedas ganhos.
+- **Cabeçalho:** o saldo de moedas aparece no topo de todas as abas, ao lado da barra de nível. Tocar nele abre a Loja.
 - **Menu inferior:** Amigos, Focos, Focar, Foque e Loja. O Perfil saiu do menu e abre pelo cabeçalho.
 
 ## Dados (migration `0005`)
@@ -65,7 +66,6 @@ O saldo e os preços são do servidor: o app não consegue se dar moedas nem mud
 ## Futuro
 - **Acessórios** na loja (chapéus, óculos etc.), com o tipo `acessorio` já previsto em `loja_itens`.
 - **Melhorias da loja**, a definir depois de ver esta primeira versão: categorias, destaques, promoções, itens por tempo limitado.
-- **Saldo no cabeçalho**, para ver as moedas em qualquer tela.
 - **Itens exclusivos por nível** ou por conquistas.
 
 ## Em aberto
