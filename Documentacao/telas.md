@@ -5,8 +5,8 @@
 ### Sem login
 | Tela | Objetivo | Status |
 | --- | --- | --- |
-| Entrar (`src/app/entrar.tsx`) | Login com e-mail e senha. O Foque recebe a pessoa com uma provocação. | Implementado |
-| Cadastro (`src/app/cadastro.tsx`) | Criar conta com @, e-mail e senha. Avisa se o @ estiver em uso e se é preciso confirmar o e-mail. | Implementado |
+| Entrar (`src/app/entrar.tsx`) | Login com e-mail e senha. O Foque recebe a pessoa com uma provocação. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
+| Cadastro (`src/app/cadastro.tsx`) | Criar conta com @, e-mail e senha. Avisa se o @ estiver em uso e se é preciso confirmar o e-mail. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
 | Escolher @ (`src/app/escolher-nome.tsx`) | Para quem está logado sem @. Bloqueia o app até escolher. | Implementado |
 
 ### Abas (`src/app/(app)/(tabs)/`)

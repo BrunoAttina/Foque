@@ -1,4 +1,5 @@
 import { encerrarFocoAtivo } from './focoAtivo';
+import { sairDoGoogle } from './loginGoogle';
 import { supabase } from './supabase';
 
 export interface Perfil {
@@ -58,6 +59,8 @@ export async function sair(): Promise<void> {
   // Antes do signOut: depois dele não há mais token para apagar o status "focando agora".
   await encerrarFocoAtivo();
   await supabase.auth.signOut();
+  // Quem entrou com Google: na próxima vez, a escolha de conta aparece de novo.
+  await sairDoGoogle();
 }
 
 export async function buscarPerfil(userId: string): Promise<Perfil | null> {

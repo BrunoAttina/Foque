@@ -43,6 +43,7 @@
 | RF-38 | O usuário ganha conquistas fixas (pontos, focos concluídos, variedade e loja), cada uma com 10 moedas de recompensa. Ver [conquistas.md](conquistas.md). | Alta | Implementado |
 | RF-39 | O usuário ganha conquistas personalizadas por foco (ex.: "Bom em ler livros"), que sobem de nível com a quantidade de focos concluídos daquela tarefa. | Alta | Implementado |
 | RF-40 | As conquistas aparecem no Perfil do usuário e no perfil que os outros veem. | Alta | Implementado |
+| RF-41 | O usuário pode criar a conta ou entrar com a conta Google. Se já existe uma conta com o mesmo e-mail, as duas viram uma só e o app avisa. Ver [login-google.md](login-google.md). | Alta | Implementado (Android) |
 
 **Nota:** os pontos vêm do banco (`progress`) e são somados pela função `registrar_sessao` (migration `0002`). As tarefas ficam no banco (`tasks`, migration `0003`), com cópia no aparelho.
 

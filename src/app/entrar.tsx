@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
+import { BotaoGoogle, SeparadorOu } from '../components/BotaoGoogle';
 import { Campo } from '../components/Campo';
 import { Mascote } from '../components/Mascote';
 import { validarEmail } from '../domain/usuario';
@@ -74,6 +75,8 @@ export default function TelaEntrar() {
           {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
           <Botao titulo={enviando ? 'Entrando…' : 'Entrar'} icone="ac-unit" onPress={enviar} desativado={enviando} />
+          <SeparadorOu />
+          <BotaoGoogle onErro={setErro} desativado={enviando} />
           <Botao
             titulo="Criar conta"
             variante="secundario"

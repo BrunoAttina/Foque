@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
+import { BotaoGoogle, SeparadorOu } from '../components/BotaoGoogle';
 import { Campo } from '../components/Campo';
 import { Mascote } from '../components/Mascote';
 import { normalizarUsername, validarEmail, validarSenha, validarUsername } from '../domain/usuario';
@@ -111,6 +112,8 @@ export default function TelaCadastro() {
           {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
           <Botao titulo={enviando ? 'Criando conta…' : 'Criar conta'} icone="pets" onPress={enviar} desativado={enviando} />
+          <SeparadorOu />
+          <BotaoGoogle onErro={setErro} desativado={enviando} />
           <Botao
             titulo="Já tenho conta"
             variante="secundario"

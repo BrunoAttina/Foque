@@ -74,6 +74,9 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-11-30 | **Amizades no lugar de seguir.** Uma pessoa pede amizade, a outra aceita ou recusa; aceito, as duas viram amigas (nos dois sentidos). Pontos e "Focando agora" passam a ser só para amigos. Quem pediu é avisado se o pedido foi aceito ou recusado. Substitui as decisões anteriores sobre seguir e seguidores. Ver [amizades.md](amizades.md). | Pedido do dono: seguir sem aprovação não combinou com o app. |
 | 2026-11-30 | **Notificações de amizade** num sino na aba Amigos, com número (pedidos recebidos + respostas novas), repetido no ícone da aba. Sem push por enquanto. | Pedido do dono. O número no ícone da aba avisa sem precisar abrir a aba. |
 | 2026-11-30 | **Migração de quem se seguia:** quem se seguia nos dois sentidos vira amigo; quem seguia sem ser seguido de volta vira pedido pendente. A tabela `follows` fica sem uso até o APK antigo sair de circulação. | Ninguém perde as relações que já tinha, e quem só era seguido decide se aceita. |
+| 2026-11-30 | **Entrar com Google** (Android) com a biblioteca nativa `@react-native-google-signin/google-signin` e `signInWithIdToken` do Supabase, sem navegador. Conta nova escolhe o @ na tela que já existia. | Login mais rápido; a janela de contas do próprio Android é mais simples que o navegador. |
+| 2026-11-30 | **Mesmo e-mail = mesma conta:** o Supabase une a identidade Google à conta de e-mail e senha, e o app avisa "Contas unidas". | Decisão do dono. |
+| 2026-11-30 | O config plugin da biblioteca do Google **não** vai no `app.json` enquanto o app for só Android: sem opções, ele ativa a variante do Firebase e quebra a build. | A parte nativa do Android entra pela ligação automática. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.
