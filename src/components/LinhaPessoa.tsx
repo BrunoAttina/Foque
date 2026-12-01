@@ -17,7 +17,7 @@ interface LinhaPessoaProps {
   destaque?: string;
   /** Realça a linha (ex.: você no ranking). */
   realcada?: boolean;
-  /** Elemento à direita no lugar da seta (ex.: botão Seguir). */
+  /** Elemento à direita no lugar da seta (ex.: botão Adicionar). */
   acao?: ReactNode;
   /** Mostra o selo "focando" (a pessoa está numa sessão de foco agora). */
   focando?: boolean;

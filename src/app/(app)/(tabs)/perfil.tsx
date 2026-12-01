@@ -11,7 +11,7 @@ import { tituloDoNivel } from '../../../domain/niveis';
 import { nivelPorPontos } from '../../../domain/pontos';
 import { sair } from '../../../services/auth';
 import { contarSessoesConcluidas } from '../../../services/sessoes';
-import { contarConexoes } from '../../../services/social';
+import { contarAmigos } from '../../../services/amizades';
 import { useAparenciaAtual } from '../../../store/aparencia';
 import { useAuth } from '../../../store/auth';
 import { useSessao } from '../../../store/sessao';
@@ -22,7 +22,7 @@ export default function TelaMeuPerfil() {
   const username = useAuth((s) => s.perfil?.username) ?? '';
   const meuId = useAuth((s) => s.session?.user.id);
   const aparencia = useAparenciaAtual();
-  const [conexoes, setConexoes] = useState<{ seguindo: number; seguidores: number } | null>(null);
+  const [amigos, setAmigos] = useState<number | null>(null);
   const pontos = useSessao((s) => s.pontosTotais);
   const [sessoes, setSessoes] = useState<number | null>(null);
 
@@ -30,8 +30,8 @@ export default function TelaMeuPerfil() {
     useCallback(() => {
       contarSessoesConcluidas().then(setSessoes);
       // Sem conexão: mantém os últimos números.
-      if (meuId) contarConexoes(meuId).then(setConexoes, () => undefined);
-    }, [meuId]),
+      contarAmigos().then(setAmigos, () => undefined);
+    }, []),
   );
 
   const nivel = nivelPorPontos(pontos);
@@ -45,20 +45,12 @@ export default function TelaMeuPerfil() {
           <Text style={styles.username}>@{username}</Text>
           <Text style={styles.titulo}>{tituloDoNivel(nivel)}</Text>
 
-          {/* Tocar abre a aba Amigos com a lista correspondente aberta. */}
+          {/* Tocar abre a aba Amigos. */}
           <View style={styles.conexoes}>
             <Conexao
-              valor={conexoes?.seguindo}
-              rotulo="Seguindo"
-              onPress={() => router.navigate({ pathname: '/amigos', params: { abrir: 'seguindo', t: String(Date.now()) } })}
-            />
-            <View style={styles.divisorConexoes} />
-            <Conexao
-              valor={conexoes?.seguidores}
-              rotulo={conexoes?.seguidores === 1 ? 'Seguidor' : 'Seguidores'}
-              onPress={() =>
-                router.navigate({ pathname: '/amigos', params: { abrir: 'seguidores', t: String(Date.now()) } })
-              }
+              valor={amigos ?? undefined}
+              rotulo={amigos === 1 ? 'Amigo' : 'Amigos'}
+              onPress={() => router.navigate('/amigos')}
             />
           </View>
         </View>
@@ -90,7 +82,7 @@ function Conexao({ valor, rotulo, onPress }: { valor: number | undefined; rotulo
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${valor ?? 0} ${rotulo}. Abre a lista na aba Amigos.`}
+      accessibilityLabel={`${valor ?? 0} ${rotulo}. Abre a aba Amigos.`}
       style={({ pressed }) => [styles.conexao, pressed && { opacity: 0.6 }]}
       hitSlop={6}
     >
@@ -162,12 +154,6 @@ const styles = StyleSheet.create({
   rotuloConexao: {
     ...tipografia.labelMd,
     color: cores.primary,
-  },
-  divisorConexoes: {
-    width: 2,
-    height: 28,
-    borderRadius: 1,
-    backgroundColor: cores.iceBorder,
   },
   estatisticas: {
     flexDirection: 'row',

@@ -2,7 +2,7 @@
 
 Substitui o "seguir e ser seguido". Agora uma pessoa **pede amizade** a outra e, quando a outra **aceita**, as duas ficam **amigas**. A amizade vale nos dois sentidos.
 
-**Status:** em implementação. Migration `0011_amizades.sql`.
+**Status:** implementado. Migration `0011_amizades.sql` aplicada.
 
 ## Por que mudou
 Seguir sem aprovação não combinou com o app: o Foque mostra o que a pessoa está focando e os pontos dela, e isso faz mais sentido entre amigos que se aceitaram. (Decisão do dono, 2026-11-30.)

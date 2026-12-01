@@ -24,6 +24,7 @@ export default function AppLayout() {
       <Stack.Screen name="usuario/[username]" options={{ headerShown: true, title: 'Perfil' }} />
       <Stack.Screen name="historico" options={{ headerShown: true, title: 'Histórico de focos' }} />
       <Stack.Screen name="conquistas" options={{ headerShown: true, title: 'Conquistas' }} />
+      <Stack.Screen name="notificacoes" options={{ headerShown: true, title: 'Notificações de amizade' }} />
     </Stack>
   );
 }

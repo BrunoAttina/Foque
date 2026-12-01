@@ -17,7 +17,7 @@
 | RF-12 | O @ é único, com 3 a 20 caracteres: letras minúsculas, números, "_" e ".". O app avisa se já estiver em uso. | Alta | Implementado |
 | RF-13 | Quem entra sem @ (ex.: login social) escolhe um antes de usar o app. | Alta | Implementado |
 | RF-14 | O usuário busca outras pessoas pelo começo do @ (aba Amigos) e pode segui-las direto no resultado. | Alta | Implementado |
-| RF-15 | O usuário pede amizade a outra pessoa; ela aceita ou recusa. Aceito o pedido, os dois viram amigos. Dá para cancelar um pedido e desfazer uma amizade. Ver [amizades.md](amizades.md). (Antes: seguir sem aprovação.) | Alta | Em implementação |
+| RF-15 | O usuário pede amizade a outra pessoa; ela aceita ou recusa. Aceito o pedido, os dois viram amigos. Dá para cancelar um pedido e desfazer uma amizade. Ver [amizades.md](amizades.md). (Antes: seguir sem aprovação.) | Alta | Implementado |
 | RF-16 | Quem segue alguém vê o nível de foco e os pontos de foco dessa pessoa. Outras informações virão depois. | Alta | Implementado (pontos do banco; ver nota) |
 | RF-17 | O usuário vê a lista de pessoas que segue, com nível e pontos. | Média | Implementado |
 | RF-18 | O usuário sai da conta. | Alta | Implementado |
@@ -34,9 +34,9 @@
 | RF-29 | O Perfil abre pelo @ e pela foto do cabeçalho, não mais pelo menu inferior. | Média | Implementado |
 | RF-30 | A loja vende acessórios para o Foque. | Baixa | Futuro |
 | RF-31 | A aparência do Foque em uso é a foto de perfil do usuário: aparece no cabeçalho, no Perfil, nas listas da aba Amigos, no "Focando agora" e no perfil de outros usuários. | Alta | Implementado |
-| RF-32 | O Perfil mostra quantos amigos o usuário tem. Tocar no número abre a aba Amigos. (Antes: números de seguindo e seguidores.) | Alta | Em implementação |
-| RF-33 | A aba Amigos tem a lista de amigos e um botão de sino com o número de notificações de amizade (pedidos recebidos e respostas novas). O sino abre a tela de notificações, onde o usuário aceita ou recusa pedidos e vê se os pedidos que enviou foram aceitos ou recusados. (Antes: listas "Seguindo" e "Seguidores".) | Alta | Em implementação |
-| RF-34 | O nível de foco de cada pessoa aparece em toda a aba Amigos e no perfil dela, mesmo sem ser amigo. Os pontos e o "Focando agora" ficam visíveis só para amigos. | Alta | Implementado (regra de amigos em implementação) |
+| RF-32 | O Perfil mostra quantos amigos o usuário tem. Tocar no número abre a aba Amigos. (Antes: números de seguindo e seguidores.) | Alta | Implementado |
+| RF-33 | A aba Amigos tem a lista de amigos e um botão de sino com o número de notificações de amizade (pedidos recebidos e respostas novas). O sino abre a tela de notificações, onde o usuário aceita ou recusa pedidos e vê se os pedidos que enviou foram aceitos ou recusados. (Antes: listas "Seguindo" e "Seguidores".) | Alta | Implementado |
+| RF-34 | O nível de foco de cada pessoa aparece em toda a aba Amigos e no perfil dela, mesmo sem ser amigo. Os pontos e o "Focando agora" ficam visíveis só para amigos. | Alta | Implementado |
 | RF-35 | Um foco só pode ter 15, 30, 45 ou 60 minutos, no cadastro e na tela Focar. | Alta | Implementado |
 | RF-36 | Ao cadastrar um foco, o usuário escolhe se ele é apagado ao ser concluído (uma vez) ou se repete todo dia. O foco diário fica marcado como "feito hoje" e volta no dia seguinte. Ver [focos.md](focos.md). | Alta | Implementado |
 | RF-37 | O usuário vê o histórico dos focos concluídos (nome, horário, duração e pontos), do mais recente para o mais antigo, agrupado por dia com o total de minutos. Abre pelo Perfil. | Alta | Implementado |

@@ -1,9 +1,9 @@
-// Status "focando agora": quem você segue vê quando você está numa sessão de foco.
+// Status "focando agora": seus amigos veem quando você está numa sessão de foco.
 // CONTRATO entre front-end e back-end. Assinaturas fixas; a implementação fica com o back-end.
 // Ver Documentacao/status-de-foco.md e supabase/migrations/0004_foco_ativo.sql.
 import { supabase } from './supabase';
 
-/** Uma sessão de foco em andamento, como os seguidores a veem. */
+/** Uma sessão de foco em andamento, como os amigos a veem. */
 export interface FocoAtivo {
   userId: string;
   username: string;
@@ -99,7 +99,7 @@ function falhou(): never {
 }
 
 /**
- * Pessoas que você segue e que estão focando agora (fim previsto no futuro), sem incluir você.
+ * Amigos que estão focando agora (fim previsto no futuro), sem incluir você.
  * Ordenadas por quem termina primeiro. Lança ErroFocoAtivo se falhar.
  */
 export async function listarFocandoAgora(): Promise<FocoAtivo[]> {
@@ -110,7 +110,7 @@ export async function listarFocandoAgora(): Promise<FocoAtivo[]> {
     const meuId = auth.session?.user.id;
     if (!meuId) return [];
 
-    // O RLS já limita o resultado a quem eu sigo (e a mim, por isso o neq).
+    // O RLS já limita o resultado aos meus amigos (e a mim, por isso o neq).
     const { data, error } = await supabase
       .from('focos_ativos')
       .select(COLUNAS)
@@ -127,7 +127,7 @@ export async function listarFocandoAgora(): Promise<FocoAtivo[]> {
 
 /**
  * Foco em andamento de uma pessoa, ou null se ela não está focando
- * (ou se você não a segue: o RLS esconde). Lança ErroFocoAtivo se falhar.
+ * (ou se vocês não são amigos: o RLS esconde). Lança ErroFocoAtivo se falhar.
  */
 export async function buscarFocoAtivo(userId: string): Promise<FocoAtivo | null> {
   let linha: Linha | null;

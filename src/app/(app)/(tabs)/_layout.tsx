@@ -1,9 +1,10 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from 'expo-router';
-import type { ComponentProps } from 'react';
-import { type ColorValue, type GestureResponderEvent, Pressable, StyleSheet, View } from 'react-native';
+import { type ComponentProps, useEffect } from 'react';
+import { AppState, type ColorValue, type GestureResponderEvent, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAmizades } from '../../../store/amizades';
 import { cores, fontes } from '../../../theme';
 
 type NomeIcone = ComponentProps<typeof MaterialIcons>['name'];
@@ -38,6 +39,16 @@ function BotaoFocar({ onPress, ativo }: { onPress?: (e: GestureResponderEvent) =
 
 export default function AbasLayout() {
   const insets = useSafeAreaInsets();
+  const notificacoes = useAmizades((s) => s.notificacoes);
+
+  // Número de notificações de amizade: ao abrir o app e sempre que ele volta para a frente.
+  useEffect(() => {
+    useAmizades.getState().atualizar();
+    const assinatura = AppState.addEventListener('change', (estado) => {
+      if (estado === 'active') useAmizades.getState().atualizar();
+    });
+    return () => assinatura.remove();
+  }, []);
 
   return (
     <Tabs
@@ -61,7 +72,16 @@ export default function AbasLayout() {
         sceneStyle: { backgroundColor: cores.surface },
       }}
     >
-      <Tabs.Screen name="amigos" options={{ title: 'Amigos', tabBarIcon: icone('group') }} />
+      <Tabs.Screen
+        name="amigos"
+        options={{
+          title: 'Amigos',
+          tabBarIcon: icone('group'),
+          // Pedidos de amizade recebidos e respostas novas.
+          tabBarBadge: notificacoes > 0 ? (notificacoes > 99 ? '99+' : notificacoes) : undefined,
+          tabBarBadgeStyle: { backgroundColor: cores.amber, color: '#ffffff', fontFamily: fontes.jakartaExtraBold, fontSize: 10 },
+        }}
+      />
       <Tabs.Screen name="tarefas" options={{ title: 'Focos', tabBarIcon: icone('checklist') }} />
       <Tabs.Screen
         name="index"

@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '../../../components/Avatar';
@@ -13,17 +13,19 @@ import { useAgora } from '../../../components/useAgora';
 import { focoEstaAtivo } from '../../../domain/focoAtivo';
 import { tituloDoNivel } from '../../../domain/niveis';
 import { nivelPorPontos } from '../../../domain/pontos';
-import { buscarFocoAtivo, type FocoAtivo } from '../../../services/focoAtivo';
 import {
-  buscarNiveis,
-  buscarPessoaPorUsername,
-  buscarPontos,
-  deixarDeSeguir,
-  ErroSocial,
-  estouSeguindo,
-  type Pessoa,
-  seguir,
-} from '../../../services/social';
+  buscarRelacoes,
+  cancelarPedido,
+  desfazerAmizade,
+  ErroAmizade,
+  pedirAmizade,
+  type Relacao,
+  responderAmizade,
+  SEM_RELACAO,
+} from '../../../services/amizades';
+import { buscarFocoAtivo, type FocoAtivo } from '../../../services/focoAtivo';
+import { buscarNiveis, buscarPessoaPorUsername, buscarPontos, ErroSocial, type Pessoa } from '../../../services/social';
+import { useAmizades } from '../../../store/amizades';
 import { useAuth } from '../../../store/auth';
 import { cartao, cores, espaco, tipografia } from '../../../theme';
 
@@ -31,25 +33,26 @@ type Estado =
   | { tipo: 'carregando' }
   | { tipo: 'nao-encontrado' }
   | { tipo: 'erro'; mensagem: string }
-  | { tipo: 'pronto'; pessoa: Pessoa; seguindo: boolean; pontos: number | null; nivel: number | null };
+  | { tipo: 'pronto'; pessoa: Pessoa; relacao: Relacao; pontos: number | null; nivel: number | null };
 
 /** De quanto em quanto tempo o cartão "Focando agora" recarrega com a tela aberta. */
 const RECARGA_FOCO_MS = 30_000;
 
-/** Busca a pessoa, se você a segue, os pontos (visíveis só para quem segue) e o nível (público). */
+/** Busca a pessoa, a relação de amizade, os pontos (visíveis só para amigos) e o nível (público). */
 async function buscarEstado(meuId: string, username: string): Promise<Estado> {
   try {
     const pessoa = await buscarPessoaPorUsername(username);
     if (!pessoa) return { tipo: 'nao-encontrado' };
-    const [seguindo, pontos] = await Promise.all([
-      pessoa.id === meuId ? Promise.resolve(false) : estouSeguindo(meuId, pessoa.id),
+    const [relacoes, pontos] = await Promise.all([
+      pessoa.id === meuId ? Promise.resolve(new Map<string, Relacao>()) : buscarRelacoes(meuId),
       buscarPontos(pessoa.id),
     ]);
-    // Sem os pontos (você não segue a pessoa), busca só o nível.
+    // Sem os pontos (vocês não são amigos), busca só o nível.
     const nivel = pontos !== null ? nivelPorPontos(pontos) : ((await buscarNiveis([pessoa.id]))[pessoa.id] ?? null);
-    return { tipo: 'pronto', pessoa, seguindo, pontos, nivel };
+    return { tipo: 'pronto', pessoa, relacao: relacoes.get(pessoa.id) ?? SEM_RELACAO, pontos, nivel };
   } catch (e) {
-    return { tipo: 'erro', mensagem: e instanceof ErroSocial ? e.message : 'Algo deu errado.' };
+    const mensagem = e instanceof ErroSocial || e instanceof ErroAmizade ? e.message : 'Algo deu errado.';
+    return { tipo: 'erro', mensagem };
   }
 }
 
@@ -59,6 +62,8 @@ export default function TelaUsuario() {
   const meuId = useAuth((s) => s.session?.user.id);
   const [estado, setEstado] = useState<Estado>({ tipo: 'carregando' });
   const [salvando, setSalvando] = useState(false);
+  const [erroAcao, setErroAcao] = useState<string | null>(null);
+  const atualizarNotificacoes = useAmizades((s) => s.atualizar);
 
   const carregar = useCallback(async () => {
     if (!meuId || !username) return;
@@ -76,13 +81,13 @@ export default function TelaUsuario() {
     };
   }, [meuId, username]);
 
-  // Status "focando agora" da pessoa. Vem null se ela não está focando ou se você não a segue.
+  // Status "focando agora" da pessoa. Vem null se ela não está focando ou se vocês não são amigos.
   const [foco, setFoco] = useState<FocoAtivo | null>(null);
   const pessoaId = estado.tipo === 'pronto' ? estado.pessoa.id : null;
-  const podeVerFoco = estado.tipo === 'pronto' && (estado.seguindo || estado.pessoa.id === meuId);
+  const podeVerFoco = estado.tipo === 'pronto' && (estado.relacao.tipo === 'amigos' || estado.pessoa.id === meuId);
 
   // Busca depois de carregar a pessoa e a cada 30 s com a tela aberta.
-  // Também roda de novo ao seguir ou deixar de seguir (o RLS muda a resposta).
+  // Também roda de novo ao virar amigo ou desfazer a amizade (o RLS muda a resposta).
   useFocusEffect(
     useCallback(() => {
       if (!pessoaId || !podeVerFoco) return;
@@ -106,23 +111,92 @@ export default function TelaUsuario() {
     }, [pessoaId, podeVerFoco]),
   );
 
-  // Só vale o foco da pessoa desta tela, de quem você segue, e que ainda não venceu.
+  // Só vale o foco da pessoa desta tela, se forem amigos, e que ainda não venceu.
   const focoDaPessoa = foco !== null && podeVerFoco && foco.userId === pessoaId ? foco : null;
   const agora = useAgora(focoDaPessoa !== null);
   const focoVisivel = focoDaPessoa && focoEstaAtivo(focoDaPessoa, agora) ? focoDaPessoa : null;
 
-  async function alternarSeguir() {
-    if (estado.tipo !== 'pronto' || !meuId) return;
+  /** Executa uma ação de amizade e recarrega (os pontos e o foco aparecem ou somem conforme o RLS). */
+  async function agir(acao: () => Promise<unknown>) {
     setSalvando(true);
     try {
-      if (estado.seguindo) await deixarDeSeguir(meuId, estado.pessoa.id);
-      else await seguir(meuId, estado.pessoa.id);
-      // Recarrega para mostrar (ou esconder) o progresso conforme o RLS.
+      await acao();
+      setErroAcao(null);
       await carregar();
+      atualizarNotificacoes();
     } catch (e) {
-      setEstado({ tipo: 'erro', mensagem: e instanceof ErroSocial ? e.message : 'Algo deu errado.' });
+      setErroAcao(e instanceof ErroAmizade ? e.message : 'Algo deu errado.');
     } finally {
       setSalvando(false);
+    }
+  }
+
+  function confirmarDesfazer(pessoa: Pessoa) {
+    Alert.alert(
+      'Desfazer amizade?',
+      `Você e @${pessoa.username} deixam de ver os pontos e o foco um do outro.`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Desfazer', style: 'destructive', onPress: () => agir(() => desfazerAmizade(pessoa.id)) },
+      ],
+    );
+  }
+
+  /** Botões conforme a relação de amizade com a pessoa. */
+  function botoesDeAmizade(pessoa: Pessoa, relacao: Relacao) {
+    if (salvando) return <Botao titulo="Aguarde…" variante="secundario" onPress={() => undefined} desativado />;
+    switch (relacao.tipo) {
+      case 'amigos':
+        return (
+          <View style={styles.amigos}>
+            <View style={styles.seloAmigos}>
+              <MaterialIcons name="check-circle" size={20} color={cores.secondary} />
+              <Text style={styles.textoAmigos}>Vocês são amigos</Text>
+            </View>
+            <Botao
+              titulo="Desfazer amizade"
+              icone="person-remove"
+              variante="secundario"
+              onPress={() => confirmarDesfazer(pessoa)}
+            />
+          </View>
+        );
+      case 'enviado':
+        return (
+          <View style={styles.amigos}>
+            <Text style={styles.textoPedido}>Pedido de amizade enviado. Esperando @{pessoa.username} responder.</Text>
+            <Botao
+              titulo="Cancelar pedido"
+              icone="close"
+              variante="secundario"
+              onPress={() => agir(() => cancelarPedido(relacao.pedidoId))}
+            />
+          </View>
+        );
+      case 'recebido':
+        return (
+          <View style={styles.amigos}>
+            <Text style={styles.textoPedido}>@{pessoa.username} quer ser seu amigo.</Text>
+            <View style={styles.botoes}>
+              <View style={styles.botao}>
+                <Botao
+                  titulo="Recusar"
+                  variante="secundario"
+                  onPress={() => agir(() => responderAmizade(relacao.pedidoId, false))}
+                />
+              </View>
+              <View style={styles.botao}>
+                <Botao
+                  titulo="Aceitar"
+                  icone="how-to-reg"
+                  onPress={() => agir(() => responderAmizade(relacao.pedidoId, true))}
+                />
+              </View>
+            </View>
+          </View>
+        );
+      default:
+        return <Botao titulo="Adicionar amigo" icone="person-add" onPress={() => agir(() => pedirAmizade(pessoa.id))} />;
     }
   }
 
@@ -163,7 +237,7 @@ export default function TelaUsuario() {
               <View style={[cartao, styles.bloqueado]}>
                 <MaterialIcons name="lock" size={28} color={cores.primaryContainer} />
                 <Text style={styles.textoBloqueado}>
-                  Siga @{estado.pessoa.username} para ver os pontos de foco.
+                  Fique amigo de @{estado.pessoa.username} para ver os pontos de foco e o que está focando.
                 </Text>
               </View>
             )}
@@ -174,16 +248,11 @@ export default function TelaUsuario() {
               meu={estado.pessoa.id === meuId}
             />
 
+            {erroAcao ? <Text style={styles.erro}>{erroAcao}</Text> : null}
             {estado.pessoa.id === meuId ? (
               <Botao titulo="Este é você · ver meu perfil" variante="secundario" onPress={() => router.push('/perfil')} />
             ) : (
-              <Botao
-                titulo={salvando ? 'Aguarde…' : estado.seguindo ? 'Deixar de seguir' : 'Seguir'}
-                icone={estado.seguindo ? 'person-remove' : 'person-add'}
-                variante={estado.seguindo ? 'secundario' : 'primario'}
-                onPress={alternarSeguir}
-                desativado={salvando}
-              />
+              botoesDeAmizade(estado.pessoa, estado.relacao)
             )}
           </View>
         ) : null}
@@ -225,6 +294,31 @@ const styles = StyleSheet.create({
   textoBloqueado: {
     ...tipografia.bodyMd,
     color: cores.onSurfaceVariant,
+    flex: 1,
+  },
+  amigos: {
+    gap: espaco.sm,
+  },
+  seloAmigos: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: espaco.xs,
+  },
+  textoAmigos: {
+    ...tipografia.labelLg,
+    color: cores.secondary,
+  },
+  textoPedido: {
+    ...tipografia.bodyMd,
+    color: cores.onSurfaceVariant,
+    textAlign: 'center',
+  },
+  botoes: {
+    flexDirection: 'row',
+    gap: espaco.sm,
+  },
+  botao: {
     flex: 1,
   },
   texto: {

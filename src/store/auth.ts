@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { buscarPerfil, type Perfil } from '../services/auth';
 import { sincronizar } from '../services/sincronizacao';
 import { supabase } from '../services/supabase';
+import { useAmizades } from './amizades';
 import { useLoja } from './loja';
 import { useSessao } from './sessao';
 import { useTarefas } from './tarefas';
@@ -12,6 +13,7 @@ import { useTarefas } from './tarefas';
 function limparDadosLocais() {
   useTarefas.getState().limpar();
   useLoja.getState().limpar();
+  useAmizades.getState().limpar();
   useSessao.setState({
     status: 'idle',
     sessaoId: null,

@@ -1,7 +1,6 @@
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
@@ -9,26 +8,27 @@ import { Campo } from '../../../components/Campo';
 import { Chip } from '../../../components/Chip';
 import { LinhaFocando } from '../../../components/LinhaFocando';
 import { LinhaPessoa } from '../../../components/LinhaPessoa';
+import { SinoNotificacoes } from '../../../components/SinoNotificacoes';
 import { useAgora } from '../../../components/useAgora';
 import { focoEstaAtivo } from '../../../domain/focoAtivo';
 import { mensagens, pts } from '../../../domain/mensagens';
 import { tituloDoNivel } from '../../../domain/niveis';
 import { nivelPorPontos } from '../../../domain/pontos';
 import { normalizarUsername } from '../../../domain/usuario';
-import { type FocoAtivo, listarFocandoAgora } from '../../../services/focoAtivo';
 import {
-  buscarNiveis,
-  buscarPessoas,
-  ErroSocial,
-  listarSeguidores,
-  listarSeguindo,
-  type Pessoa,
-  type PessoaComProgresso,
-  type Seguidor,
-  seguir,
-} from '../../../services/social';
+  buscarRelacoes,
+  ErroAmizade,
+  listarAmigos,
+  pedirAmizade,
+  type Relacao,
+  responderAmizade,
+  SEM_RELACAO,
+} from '../../../services/amizades';
+import { type FocoAtivo, listarFocandoAgora } from '../../../services/focoAtivo';
+import { buscarNiveis, buscarPessoas, ErroSocial, type Pessoa, type PessoaComProgresso } from '../../../services/social';
+import { useAmizades } from '../../../store/amizades';
 import { useAuth } from '../../../store/auth';
-import { cartao, cores, espaco, raio, rotuloSecao, tipografia } from '../../../theme';
+import { cartao, cores, espaco, rotuloSecao, tipografia } from '../../../theme';
 
 /** De quanto em quanto tempo a seção "Focando agora" recarrega com a aba aberta. */
 const RECARGA_FOCANDO_MS = 30_000;
@@ -36,27 +36,16 @@ const RECARGA_FOCANDO_MS = 30_000;
 export default function TelaAmigos() {
   const router = useRouter();
   const meuId = useAuth((s) => s.session?.user.id);
-
-  const [seguindo, setSeguindo] = useState<PessoaComProgresso[] | null>(null);
-  const [seguidores, setSeguidores] = useState<Seguidor[] | null>(null);
-  const [erroLista, setErroLista] = useState<string | null>(null);
-  // Nível de quem eu não sigo (seguidores e resultados da busca), por id. O nível é público.
-  const [niveis, setNiveis] = useState<Record<string, number>>({});
-
-  // As duas listas começam recolhidas. O Perfil pede para abrir uma delas pelo parâmetro "abrir".
-  const { abrir, t } = useLocalSearchParams<{ abrir?: string; t?: string }>();
-  const [aberta, setAberta] = useState<{ seguindo: boolean; seguidores: boolean }>({
-    seguindo: false,
-    seguidores: false,
-  });
-  const pedido = abrir ? `${abrir}-${t ?? ''}` : null;
-  const [pedidoAtendido, setPedidoAtendido] = useState<string | null>(null);
-  if (pedido && pedido !== pedidoAtendido) {
-    setPedidoAtendido(pedido);
-    setAberta({ seguindo: abrir === 'seguindo', seguidores: abrir === 'seguidores' });
-  }
+  const notificacoes = useAmizades((s) => s.notificacoes);
+  const atualizarNotificacoes = useAmizades((s) => s.atualizar);
 
   // null: ainda não carregou.
+  const [amigos, setAmigos] = useState<PessoaComProgresso[] | null>(null);
+  const [relacoes, setRelacoes] = useState<Map<string, Relacao>>(new Map());
+  const [erroLista, setErroLista] = useState<string | null>(null);
+  // Nível de quem não é amigo (resultados da busca), por id. O nível é público.
+  const [niveis, setNiveis] = useState<Record<string, number>>({});
+
   const [focando, setFocando] = useState<FocoAtivo[] | null>(null);
   const [erroFocando, setErroFocando] = useState(false);
 
@@ -64,30 +53,28 @@ export default function TelaAmigos() {
   const [resultados, setResultados] = useState<Pessoa[]>([]);
   const [buscando, setBuscando] = useState(false);
   const [erroBusca, setErroBusca] = useState<string | null>(null);
-  const [seguindoAgora, setSeguindoAgora] = useState<string | null>(null);
+  // Pessoa com uma ação em andamento (adicionar ou aceitar).
+  const [ocupadoCom, setOcupadoCom] = useState<string | null>(null);
 
-  const carregarSeguindo = useCallback(async () => {
+  const carregarAmigos = useCallback(async () => {
     if (!meuId) return;
     try {
+      const [lista, rel] = await Promise.all([listarAmigos(meuId), buscarRelacoes(meuId)]);
       // Do maior para o menor número de pontos.
-      const [pessoas, quemMeSegue] = await Promise.all([listarSeguindo(meuId), listarSeguidores(meuId)]);
-      setSeguindo(pessoas.sort((a, b) => b.pontosTotais - a.pontosTotais));
-      setSeguidores(quemMeSegue);
+      setAmigos(lista.sort((a, b) => b.pontosTotais - a.pontosTotais));
+      setRelacoes(rel);
       setErroLista(null);
-      // De quem eu não sigo, os pontos não vêm: busca só o nível.
-      const semPontos = quemMeSegue.filter((p) => p.pontosTotais === null).map((p) => p.id);
-      const novos = await buscarNiveis(semPontos);
-      setNiveis((atual) => ({ ...atual, ...novos }));
     } catch (e) {
-      setErroLista(e instanceof ErroSocial ? e.message : 'Algo deu errado.');
+      setErroLista(e instanceof ErroAmizade ? e.message : 'Algo deu errado.');
     }
   }, [meuId]);
 
-  // Recarrega ao voltar para a aba (ex.: depois de deixar de seguir no perfil).
+  // Recarrega ao voltar para a aba (ex.: depois de aceitar um pedido nas notificações).
   useFocusEffect(
     useCallback(() => {
-      carregarSeguindo();
-    }, [carregarSeguindo]),
+      carregarAmigos();
+      atualizarNotificacoes();
+    }, [carregarAmigos, atualizarNotificacoes]),
   );
 
   const carregarFocando = useCallback(async () => {
@@ -112,7 +99,6 @@ export default function TelaAmigos() {
 
   // Um relógio só para a tela toda; parado quando não há ninguém focando.
   const agora = useAgora((focando?.length ?? 0) > 0);
-  // Focos que venceram no relógio local somem sem esperar a recarga.
   const focandoAgora = useMemo(
     () => (focando ?? []).filter((foco) => focoEstaAtivo(foco, agora)),
     [focando, agora],
@@ -130,7 +116,6 @@ export default function TelaAmigos() {
 
   // Busca 300 ms depois que a pessoa para de digitar.
   useEffect(() => {
-    // Campo vazio: mudarTermo já limpou os resultados.
     if (!meuId || termo.length === 0) return;
     let cancelado = false;
     const espera = setTimeout(async () => {
@@ -155,32 +140,75 @@ export default function TelaAmigos() {
     };
   }, [termo, meuId]);
 
-  const idsSeguindo = useMemo(() => new Set((seguindo ?? []).map((p) => p.id)), [seguindo]);
-
-  // Nível de qualquer pessoa da tela: pelos pontos de quem eu sigo, ou pelo nível público.
+  // Nível de qualquer pessoa da tela: pelos pontos dos amigos ou pelo nível público.
   const nivelDe = useMemo(() => {
     const porId = new Map<string, number>(Object.entries(niveis));
-    for (const p of seguindo ?? []) porId.set(p.id, nivelPorPontos(p.pontosTotais));
+    for (const p of amigos ?? []) porId.set(p.id, nivelPorPontos(p.pontosTotais));
     return (id: string) => porId.get(id);
-  }, [niveis, seguindo]);
+  }, [niveis, amigos]);
   const textoNivel = (id: string) => {
     const nivel = nivelDe(id);
     return nivel === undefined ? undefined : `Nível ${nivel} · ${tituloDoNivel(nivel)}`;
   };
 
-  async function seguirPessoa(pessoa: Pessoa) {
-    if (!meuId) return;
-    setSeguindoAgora(pessoa.id);
+  async function adicionar(pessoa: Pessoa) {
+    setOcupadoCom(pessoa.id);
     try {
-      await seguir(meuId, pessoa.id);
-      await carregarSeguindo();
-      // A pessoa nova pode estar focando agora.
+      await pedirAmizade(pessoa.id);
+      await carregarAmigos();
+      // Se a outra pessoa já tinha pedido, viraram amigos: o foco dela pode aparecer.
       carregarFocando();
+      atualizarNotificacoes();
       setErroBusca(null);
     } catch (e) {
-      setErroBusca(e instanceof ErroSocial ? e.message : 'Algo deu errado.');
+      setErroBusca(e instanceof ErroAmizade ? e.message : 'Algo deu errado.');
     } finally {
-      setSeguindoAgora(null);
+      setOcupadoCom(null);
+    }
+  }
+
+  async function aceitar(pessoa: Pessoa, pedidoId: string) {
+    setOcupadoCom(pessoa.id);
+    try {
+      await responderAmizade(pedidoId, true);
+      await carregarAmigos();
+      carregarFocando();
+      atualizarNotificacoes();
+      setErroBusca(null);
+    } catch (e) {
+      setErroBusca(e instanceof ErroAmizade ? e.message : 'Algo deu errado.');
+    } finally {
+      setOcupadoCom(null);
+    }
+  }
+
+  /** Botão ou selo de cada resultado da busca, conforme a relação. */
+  function acaoDaBusca(pessoa: Pessoa) {
+    const relacao = relacoes.get(pessoa.id) ?? SEM_RELACAO;
+    const ocupado = ocupadoCom === pessoa.id;
+    switch (relacao.tipo) {
+      case 'amigos':
+        return <Chip icone="check-circle" corIcone={cores.secondary} texto="Amigos" />;
+      case 'enviado':
+        return <Chip icone="schedule" corIcone={cores.outline} texto="Pedido enviado" />;
+      case 'recebido':
+        return (
+          <Botao
+            titulo={ocupado ? '…' : 'Aceitar'}
+            icone="how-to-reg"
+            onPress={() => aceitar(pessoa, relacao.pedidoId)}
+            desativado={ocupadoCom !== null}
+          />
+        );
+      default:
+        return (
+          <Botao
+            titulo={ocupado ? '…' : 'Adicionar'}
+            icone="person-add"
+            onPress={() => adicionar(pessoa)}
+            desativado={ocupadoCom !== null}
+          />
+        );
     }
   }
 
@@ -188,20 +216,21 @@ export default function TelaAmigos() {
     <View style={styles.tela}>
       <CabecalhoApp />
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
-        <View>
-          <Text style={styles.titulo}>Amigos 🦭</Text>
-          <Text style={styles.subtitulo}>Siga seus amigos e acompanhe o foque deles.</Text>
+        <View style={styles.topo}>
+          <View style={styles.textosTopo}>
+            <Text style={styles.titulo}>Amigos 🦭</Text>
+            <Text style={styles.subtitulo}>Adicione seus amigos e acompanhe o foque deles.</Text>
+          </View>
+          <SinoNotificacoes quantidade={notificacoes} onPress={() => router.push('/notificacoes')} />
         </View>
 
-        {/* Quem eu sigo e está focando agora */}
+        {/* Amigos que estão focando agora */}
         <View style={styles.secao}>
           <Text style={rotuloSecao}>
             Focando agora{focandoAgora.length > 0 ? ` (${focandoAgora.length})` : ''}
           </Text>
           {focando === null && !erroFocando ? <ActivityIndicator color={cores.primary} /> : null}
-          {focando === null && erroFocando ? (
-            <Text style={styles.vazio}>{mensagens.erroFocando}</Text>
-          ) : null}
+          {focando === null && erroFocando ? <Text style={styles.vazio}>{mensagens.erroFocando}</Text> : null}
           {focando !== null && focandoAgora.length === 0 ? (
             <Text style={styles.vazio}>{mensagens.ninguemFocando}</Text>
           ) : null}
@@ -242,134 +271,45 @@ export default function TelaAmigos() {
               aparencia={pessoa.aparencia}
               detalhe={textoNivel(pessoa.id)}
               onPress={() => router.push(`/usuario/${pessoa.username}`)}
-              acao={
-                idsSeguindo.has(pessoa.id) ? (
-                  <Chip icone="check-circle" corIcone={cores.secondary} texto="Seguindo" />
-                ) : (
-                  <Botao
-                    titulo={seguindoAgora === pessoa.id ? '…' : 'Seguir'}
-                    onPress={() => seguirPessoa(pessoa)}
-                    desativado={seguindoAgora !== null}
-                  />
-                )
-              }
+              acao={acaoDaBusca(pessoa)}
             />
           ))}
         </View>
 
-        {/* Quem eu sigo e quem me segue: duas listas recolhidas, que abrem ao tocar. */}
+        {/* Lista de amigos */}
         <View style={styles.secao}>
+          <Text style={rotuloSecao}>Amigos{amigos ? ` (${amigos.length})` : ''}</Text>
           {erroLista ? (
             <View style={styles.secao}>
               <Text style={styles.erro}>{erroLista}</Text>
-              <Botao titulo="Tentar de novo" variante="secundario" onPress={carregarSeguindo} />
+              <Botao titulo="Tentar de novo" variante="secundario" onPress={carregarAmigos} />
             </View>
           ) : null}
-
-          <CabecalhoLista
-            titulo="Seguindo"
-            quantidade={seguindo?.length}
-            aberta={aberta.seguindo}
-            onPress={() => setAberta((a) => ({ ...a, seguindo: !a.seguindo }))}
-          />
-          {aberta.seguindo ? (
-            <View style={styles.itensLista}>
-              {seguindo === null && !erroLista ? <ActivityIndicator color={cores.primary} /> : null}
-              {seguindo?.length === 0 ? (
-                <View style={cartao}>
-                  <Text style={styles.textoConvite}>
-                    Você ainda não segue ninguém. Procure seus amigos pelo @ aqui em cima! 🦭
-                  </Text>
-                </View>
-              ) : null}
-              {seguindo?.map((pessoa) => {
-                const nivel = nivelPorPontos(pessoa.pontosTotais);
-                return (
-                  <LinhaPessoa
-                    key={pessoa.id}
-                    username={pessoa.username}
-                    aparencia={pessoa.aparencia}
-                    detalhe={`Nível ${nivel} · ${tituloDoNivel(nivel)}`}
-                    destaque={pts(pessoa.pontosTotais)}
-                    focando={idsFocando.has(pessoa.id)}
-                    onPress={() => router.push(`/usuario/${pessoa.username}`)}
-                  />
-                );
-              })}
+          {amigos === null && !erroLista ? <ActivityIndicator color={cores.primary} /> : null}
+          {amigos?.length === 0 ? (
+            <View style={cartao}>
+              <Text style={styles.textoConvite}>
+                Você ainda não tem amigos no Foque. Procure pelo @ aqui em cima e envie um pedido! 🦭
+              </Text>
             </View>
           ) : null}
-
-          <CabecalhoLista
-            titulo="Seguidores"
-            quantidade={seguidores?.length}
-            aberta={aberta.seguidores}
-            onPress={() => setAberta((a) => ({ ...a, seguidores: !a.seguidores }))}
-          />
-          {aberta.seguidores ? (
-            <View style={styles.itensLista}>
-              {seguidores === null && !erroLista ? <ActivityIndicator color={cores.primary} /> : null}
-              {seguidores?.length === 0 ? (
-                <View style={cartao}>
-                  <Text style={styles.textoConvite}>
-                    Ninguém segue você ainda. Passe o seu @ para os amigos! 🦭
-                  </Text>
-                </View>
-              ) : null}
-              {seguidores?.map((pessoa) => {
-                const jaSigo = idsSeguindo.has(pessoa.id);
-                return (
-                  <LinhaPessoa
-                    key={pessoa.id}
-                    username={pessoa.username}
-                    aparencia={pessoa.aparencia}
-                    detalhe={textoNivel(pessoa.id) ?? 'Segue você'}
-                    focando={idsFocando.has(pessoa.id)}
-                    onPress={() => router.push(`/usuario/${pessoa.username}`)}
-                    acao={
-                      jaSigo ? undefined : (
-                        <Botao
-                          titulo={seguindoAgora === pessoa.id ? '…' : 'Seguir'}
-                          onPress={() => seguirPessoa(pessoa)}
-                          desativado={seguindoAgora !== null}
-                        />
-                      )
-                    }
-                  />
-                );
-              })}
-            </View>
-          ) : null}
+          {amigos?.map((pessoa) => {
+            const nivel = nivelPorPontos(pessoa.pontosTotais);
+            return (
+              <LinhaPessoa
+                key={pessoa.id}
+                username={pessoa.username}
+                aparencia={pessoa.aparencia}
+                detalhe={`Nível ${nivel} · ${tituloDoNivel(nivel)}`}
+                destaque={pts(pessoa.pontosTotais)}
+                focando={idsFocando.has(pessoa.id)}
+                onPress={() => router.push(`/usuario/${pessoa.username}`)}
+              />
+            );
+          })}
         </View>
       </ScrollView>
     </View>
-  );
-}
-
-interface CabecalhoListaProps {
-  titulo: string;
-  /** undefined enquanto carrega. */
-  quantidade: number | undefined;
-  aberta: boolean;
-  onPress: () => void;
-}
-
-/** Título de uma lista que abre e fecha: nome, quantidade e a seta que indica o estado. */
-function CabecalhoLista({ titulo, quantidade, aberta, onPress }: CabecalhoListaProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ expanded: aberta }}
-      accessibilityLabel={`${titulo}: ${quantidade ?? 0}. ${aberta ? 'Toque para recolher' : 'Toque para ver a lista'}`}
-      style={({ pressed }) => [styles.cabecalhoLista, aberta && styles.cabecalhoListaAberta, pressed && { opacity: 0.7 }]}
-    >
-      <Text style={styles.tituloLista}>{titulo}</Text>
-      <View style={styles.contador}>
-        <Text style={styles.textoContador}>{quantidade ?? '–'}</Text>
-      </View>
-      <Text style={styles.dicaLista}>{aberta ? 'Recolher' : 'Ver lista'}</Text>
-      <MaterialIcons name={aberta ? 'expand-less' : 'expand-more'} size={26} color={cores.primary} />
-    </Pressable>
   );
 }
 
@@ -382,6 +322,14 @@ const styles = StyleSheet.create({
     padding: espaco.margemMobile,
     gap: espaco.lg,
     paddingBottom: espaco.xl,
+  },
+  topo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaco.sm,
+  },
+  textosTopo: {
+    flex: 1,
   },
   titulo: {
     ...tipografia.headlineLg,
@@ -402,47 +350,6 @@ const styles = StyleSheet.create({
     ...tipografia.bodyMd,
     color: cores.onSurfaceVariant,
     textAlign: 'center',
-  },
-  cabecalhoLista: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espaco.sm,
-    backgroundColor: cores.surfaceContainerLowest,
-    borderRadius: raio.md,
-    borderWidth: 2,
-    borderColor: cores.iceBorder,
-    paddingHorizontal: espaco.md,
-    paddingVertical: espaco.sm + 4,
-  },
-  cabecalhoListaAberta: {
-    borderColor: cores.primaryContainer,
-    backgroundColor: cores.surfaceContainerLow,
-  },
-  tituloLista: {
-    ...tipografia.headlineSm,
-    color: cores.onSurface,
-  },
-  contador: {
-    minWidth: 28,
-    paddingHorizontal: espaco.sm,
-    paddingVertical: 2,
-    borderRadius: raio.full,
-    backgroundColor: cores.primaryFixed,
-    alignItems: 'center',
-  },
-  textoContador: {
-    ...tipografia.labelLg,
-    color: cores.primary,
-  },
-  dicaLista: {
-    ...tipografia.labelMd,
-    color: cores.primary,
-    flex: 1,
-    textAlign: 'right',
-  },
-  itensLista: {
-    gap: espaco.sm,
-    marginBottom: espaco.sm,
   },
   textoConvite: {
     ...tipografia.bodyMd,

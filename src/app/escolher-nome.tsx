@@ -54,7 +54,7 @@ export default function TelaEscolherNome() {
 
         <View>
           <Text style={styles.titulo}>Escolha seu @</Text>
-          <Text style={styles.texto}>É assim que outras pessoas vão te encontrar e te seguir no Foque.</Text>
+          <Text style={styles.texto}>É assim que outras pessoas vão te encontrar e te adicionar como amigo no Foque.</Text>
         </View>
 
         <Campo

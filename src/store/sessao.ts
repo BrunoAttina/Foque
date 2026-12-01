@@ -53,7 +53,7 @@ export const useSessao = create<SessaoState>((set, get) => ({
       motivoCancelamento: null,
       pontosUltimaSessao: 0,
     });
-    // Avisa os seguidores, em segundo plano. Nunca lança e não segura a tela.
+    // Avisa os amigos, em segundo plano. Nunca lança e não segura a tela.
     void publicarFocoAtivo(tarefa.nome, tarefa.duracaoMinutos);
   },
 
