@@ -14,6 +14,7 @@
 | [conquistas.md](conquistas.md) | Conquistas de Foco (fixas e personalizadas): regras, telas e dados |
 | [amizades.md](amizades.md) | Amizades: pedir, aceitar ou recusar, notificações de amizade e o que amigos veem |
 | [login-google.md](login-google.md) | Entrar com Google: como funciona, contas unidas pelo mesmo e-mail e configuração |
+| [banquisa-do-foco.md](banquisa-do-foco.md) | Banquisa do Foco: cena animada com os amigos focando na tela da sessão (plano e tarefas) |
 | [status-de-foco.md](status-de-foco.md) | Status "Focando agora": quem você segue vê quando você está focando |
 | [design.md](design.md) | Design system "Glacial Focus Game": cores, tipografia, formas e componentes |
 | [arquitetura.md](arquitetura.md) | Stack técnica, estrutura de pastas e dados |

@@ -77,6 +77,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-11-30 | **Entrar com Google** (Android) com a biblioteca nativa `@react-native-google-signin/google-signin` e `signInWithIdToken` do Supabase, sem navegador. Conta nova escolhe o @ na tela que já existia. | Login mais rápido; a janela de contas do próprio Android é mais simples que o navegador. |
 | 2026-11-30 | **Mesmo e-mail = mesma conta:** o Supabase une a identidade Google à conta de e-mail e senha, e o app avisa "Contas unidas". | Decisão do dono. |
 | 2026-11-30 | O config plugin da biblioteca do Google **não** vai no `app.json` enquanto o app for só Android: sem opções, ele ativa a variante do Firebase e quebra a build. | A parte nativa do Android entra pela ligação automática. |
+| 2026-11-30 | **Banquisa do Foco** (planejada): cena na tela da sessão com os amigos focando, câmera a **50°**, técnica **2,5D** (imagens no ângulo da câmera, sem 3D no celular), até **12 focas** + "+N focando", atualização a cada **20 s**, balão com @, nível, tarefa, tempo e "Ver perfil", entrada e saída animadas, reações "Força! 🐟". Acessórios e cenários na cena ficam para depois. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Pedido do dono. 2,5D é mais leve e gasta menos bateria numa tela que fica aberta até 60 min. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.
