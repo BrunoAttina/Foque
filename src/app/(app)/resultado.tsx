@@ -44,7 +44,7 @@ export default function TelaResultado() {
     <SafeAreaView style={styles.tela}>
       <ScrollView contentContainerStyle={styles.conteudo}>
         <Text style={[styles.titulo, { color: concluida ? cores.secondary : cores.tertiary }]}>
-          {concluida ? 'Parabéns pelo foco!' : 'O gelo quebrou'}
+          {concluida ? 'Parabéns pelo foco!' : 'Você perdeu o foco'}
         </Text>
 
         <View style={styles.mascote}>
@@ -75,7 +75,7 @@ export default function TelaResultado() {
           </View>
         ))}
 
-        <CartaoNivel pontos={pontosTotais} semProximoTitulo ganhos={concluida ? pontosUltimaSessao : undefined} />
+        {concluida ? <CartaoNivel pontos={pontosTotais} semProximoTitulo ganhos={pontosUltimaSessao} /> : null}
       </ScrollView>
 
       <Botao titulo={concluida ? 'Foque mais!' : 'Tentar de novo'} icone="ac-unit" grande onPress={voltar} />
