@@ -101,6 +101,7 @@ As mesmas palavras do emoji da tarefa (`emojiDaTarefa`) escolhem a animação (`
 - Um peixinho sobe da foca do amigo, e o botão vira **"Força enviada ✓"**.
 - Quem recebe vê um aviso discreto **dentro do app**, no topo da tela do foco: *"@teste mandou força!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da foca dele. Sem notificação push.
 - O aviso aparece mesmo com a cena escondida.
+- **Lista das reações recebidas** logo abaixo da cena (ou do mascote, se ela estiver escondida): uma pílula por amigo com o @ e há quanto tempo chegou (*"@teste · agora mesmo"*), da mais nova para a mais antiga, rolando para o lado se não couberem. Vale só para o foco atual. Sem reações: *"Nenhum amigo mandou força ainda."* (a linha fica sempre, para a cena não mudar de tamanho quando chega a primeira).
 - **Limite:** uma reação por amigo a cada sessão de foco dele (o servidor garante). Mandar de novo na mesma sessão não gera outro aviso.
 - Reações que chegam depois que o foco de quem recebe acabou não aparecem (o aviso só faz sentido durante o foco).
 
@@ -148,6 +149,7 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | `src/components/banquisa/FocaNaCena.tsx` | Uma foca: sombra, arte, chegada deslizando, passinhos, saída, peixinho da reação e a área de toque. |
 | `src/components/banquisa/BalaoFoca.tsx` | O balão ao tocar numa foca. |
 | `src/components/banquisa/AvisoForca.tsx` | O aviso "@x mandou força!" de quem recebe. |
+| `src/components/banquisa/ListaForcas.tsx` | A lista das reações recebidas neste foco, abaixo da cena. |
 | `src/components/banquisa/imagensBanquisa.ts` | Os `require` de toda a arte. |
 | `src/services/reacoes.ts` | `mandarForca` e `receberForcas`. |
 | `src/store/banquisa.ts` | Cena escondida ou não (fica no aparelho). |

@@ -21,6 +21,13 @@ export interface CenaBanquisa {
   forcas: ForcaRecebida[];
   /** Tira da fila a reação que já foi mostrada. */
   dispensarForca: () => void;
+  /** Todas as reações recebidas neste foco, da mais nova para a mais antiga (a lista abaixo da cena). */
+  recebidas: ForcaNaLista[];
+}
+
+export interface ForcaNaLista extends ForcaRecebida {
+  /** Quando chegou ao aparelho, em ms. */
+  em: number;
 }
 
 /**
@@ -32,6 +39,7 @@ export function useCenaBanquisa(): CenaBanquisa {
   const [cena, setCena] = useState<EstadoCena>(CENA_VAZIA);
   const [niveis, setNiveis] = useState<Record<string, number>>({});
   const [forcas, setForcas] = useState<ForcaRecebida[]>([]);
+  const [recebidas, setRecebidas] = useState<ForcaNaLista[]>([]);
   const [agora, setAgora] = useState(() => Date.now());
 
   useEffect(() => {
@@ -48,7 +56,11 @@ export function useCenaBanquisa(): CenaBanquisa {
           receberForcas(),
         ]);
         if (cancelado) return;
-        if (novas.length > 0) setForcas((fila) => [...fila, ...novas]);
+        if (novas.length > 0) {
+          setForcas((fila) => [...fila, ...novas]);
+          const em = Date.now();
+          setRecebidas((lista) => [...novas.map((f) => ({ ...f, em })).reverse(), ...lista]);
+        }
         // Falhou: mantém a cena como está (ninguém "cai na água" por falta de conexão).
         if (!lista) return;
         setCena((atual) => atualizarCena(atual, lista, Date.now()));
@@ -86,5 +98,5 @@ export function useCenaBanquisa(): CenaBanquisa {
 
   const dispensarForca = useCallback(() => setForcas((fila) => fila.slice(1)), []);
 
-  return { cena, niveis, agora, forcas, dispensarForca };
+  return { cena, niveis, agora, forcas, dispensarForca, recebidas };
 }

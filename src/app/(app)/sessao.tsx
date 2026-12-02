@@ -7,6 +7,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { BalaoFala } from '../../components/BalaoFala';
 import { AvisoForca } from '../../components/banquisa/AvisoForca';
 import { CenaBanquisa, PROPORCAO_CENA } from '../../components/banquisa/CenaBanquisa';
+import { ALTURA_LISTA_FORCAS, ListaForcas } from '../../components/banquisa/ListaForcas';
 import { useCenaBanquisa } from '../../components/banquisa/useCenaBanquisa';
 import { Botao } from '../../components/Botao';
 import { Mascote } from '../../components/Mascote';
@@ -194,11 +195,11 @@ export default function TelaSessao() {
   const escala = relogio / RELOGIO_MAX;
   const tamanhoTempo = Math.round(46 * escala);
   // Estimativa do palco para o primeiro quadro: janela menos margens, título (~30), cronômetro,
-  // balão de 3 linhas (111), rodapé numa linha (~56) e vãos. O onLayout do palco corrige em seguida.
+  // balão de 3 linhas (111), lista de reações, rodapé numa linha (~56) e vãos. O onLayout do palco corrige em seguida.
   const vao = compacta ? espaco.sm : espaco.md;
   const estimativa =
     alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 30 - relogio -
-    111 - 56 - 4 * vao;
+    111 - ALTURA_LISTA_FORCAS - 56 - 5 * vao;
   const larguraPalco = larguraJanela - 2 * espaco.lg;
   const alturaLivre = Math.max(0, alturaPalco ?? estimativa);
   // A cena ocupa a largura toda (ou menos, se faltar altura). Escondida ou sem espaço: o mascote.
@@ -254,6 +255,9 @@ export default function TelaSessao() {
           ) : null}
           {tamanhoMascote >= MASCOTE_MIN ? <Mascote tamanho={tamanhoMascote} estado="focando" /> : null}
         </View>
+
+        {/* Reações "Força! 🐟" que os amigos mandaram neste foco. */}
+        <ListaForcas recebidas={banquisa.recebidas} agora={banquisa.agora} />
 
         {recolhida ? (
           <Pressable
