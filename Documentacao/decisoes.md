@@ -86,6 +86,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-02 | "Desistir" e o botão voltar do Android **pedem confirmação** antes de encerrar o foco. | Pedido do dono: evita desistir por engano. |
 | 2026-12-02 | Abaixo da banquisa, a lista das reações "Força!" recebidas no foco atual (além do aviso que aparece quando cada uma chega). A linha fica sempre, com um texto quando não há reações. | Pedido do dono. A linha fixa evita a cena mudar de tamanho no meio do foco. |
 | 2026-12-02 | Tela de foco **rola inteira**: a banquisa fica sempre na largura toda (não encolhe para caber), o cartão "Força dos amigos" (título, contador e uma linha por reação com a carinha de quem mandou) cresce com as reações, e as regras e o "Desistir" ficam no **final do conteúdo**, não fixos. | Pedido do dono: a banquisa estava pequena e a lista precisava de espaço para crescer. |
+| 2026-12-02 | A reação "Força!" virou **Pontos de Foco de amigos** (migration `0013`): quem está focando dá +1 ponto para um amigo que também está focando, uma vez por sessão dele; o ponto **só vale se ele concluir** o foco e soma à recompensa final (com 1 moeda, como todo ponto). O foco ativo passa a guardar o id da sessão, que liga o ponto ao foco registrado em `registrar_sessao`. | Pedido do dono. Ligar pelo id da sessão evita depender do relógio do celular. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.

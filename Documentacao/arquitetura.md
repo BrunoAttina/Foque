@@ -72,7 +72,7 @@ A migração para o Expo Router já foi feita: o entry point é `expo-router/ent
 | Tabela | Campos principais | Quem acessa (RLS) | Status |
 | --- | --- | --- | --- |
 | `profiles` | id do usuário, `username` (@) único, `aparencia` (a foca em uso) | Qualquer usuário logado lê; cada um altera só o próprio @. A aparência só muda pela função `definir_aparencia` | Criada (`0001`); `aparencia` na `0006` |
-| `reacoes_foco` | `remetente_id`, `destinatario_id`, `foco_inicio`, `criada_em`, `vista` | Cada um vê as que mandou e recebeu; escrita só por `mandar_forca` e `receber_forcas` | Criada (`0012`). Reações "Força! 🐟" da Banquisa do Foco |
+| `pontos_de_amigos` | `remetente_id`, `destinatario_id`, `sessao_id`, `criado_em`, `visto`, `creditado` | Cada um vê os que deu e recebeu; escrita só por `enviar_ponto`, `receber_pontos` e `registrar_sessao` | Criada (`0013`), no lugar de `reacoes_foco` (`0012`). Pontos de Foco de amigos da Banquisa do Foco |
 | `amizades` | `solicitante_id`, `destinatario_id`, `status` (pendente, aceita, recusada), `resposta_vista` | Cada um vê os pedidos em que participa; escrita só pelas funções de amizade | Criada (`0011`). Substitui `follows` (`0001`), que fica sem uso até ser apagada |
 | `progress` | user_id, `pontos_totais` | O próprio usuário e quem o segue leem; só funções do servidor alteram | Criada (`0001`) |
 | `tasks` | id, user_id (automático), nome, duração (15/30/45/60), `repete_diariamente`, `concluida_em` | Só o dono lê e altera | Criada (`0003`); repetição e durações fixas na `0009` |
@@ -119,8 +119,8 @@ Validações no servidor: duração de 1 a 240 min; fim não pode estar no futur
 - Detalhes em [status-de-foco.md](status-de-foco.md).
 
 ### Banquisa do Foco
-- Na tela da sessão, `useCenaBanquisa` (`src/components/banquisa/`) usa a mesma lista (`listarFocandoAgora`) a cada 20 s, junta os níveis (`niveis_de`) e as reações recebidas (`receber_forcas`). A lógica de quem entra e sai fica em `src/domain/banquisa.ts` (funções puras).
-- Arte em `assets/banquisa/` (WebP animado, ~7 MB). Reações na tabela `reacoes_foco` (migration `0012`).
+- Na tela da sessão, `useCenaBanquisa` (`src/components/banquisa/`) usa a mesma lista (`listarFocandoAgora`) a cada 20 s, junta os níveis (`niveis_de`) e os Pontos de Foco recebidos (`receber_pontos`). A lógica de quem entra e sai fica em `src/domain/banquisa.ts` (funções puras).
+- Arte em `assets/banquisa/` (WebP animado, ~7 MB). Pontos de amigos na tabela `pontos_de_amigos` (migration `0013`); `registrar_sessao` só os soma numa sessão concluída. O foco ativo guarda o `sessao_id`.
 - Detalhes em [banquisa-do-foco.md](banquisa-do-foco.md).
 
 ## Autenticação no app

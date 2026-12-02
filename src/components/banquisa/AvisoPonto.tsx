@@ -9,10 +9,10 @@ import { CENARIO_DA_BANQUISA } from './imagensBanquisa';
 const DURACAO_AVISO = 4000;
 
 /**
- * Aviso discreto na tela do foco: "@teste mandou força! 🐟". Um de cada vez;
+ * Aviso discreto na tela do foco: "@teste te deu +1 ponto de foco!". Um de cada vez;
  * some sozinho e chama onFim para mostrar o próximo da fila.
  */
-export function AvisoForca({ username, onFim }: { username: string; onFim: () => void }) {
+export function AvisoPonto({ username, onFim }: { username: string; onFim: () => void }) {
   const [opacidade] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export function AvisoForca({ username, onFim }: { username: string; onFim: () =>
     >
       <Image source={CENARIO_DA_BANQUISA.peixeReacao} style={styles.peixe} contentFit="contain" />
       <Text style={styles.texto} numberOfLines={1}>
-        @{username} mandou força!
+        @{username} te deu +1 ponto de foco!
       </Text>
     </Animated.View>
   );

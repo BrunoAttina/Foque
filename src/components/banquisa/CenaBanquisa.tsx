@@ -29,9 +29,9 @@ import {
   textoForaDaCena,
 } from '../../domain/banquisa';
 import { emojiDaTarefa } from '../../domain/tarefas';
-import { ErroReacao, mandarForca } from '../../services/reacoes';
+import { enviarPonto, ErroPonto } from '../../services/pontosDeAmigos';
 import { cores, espaco, raio, tipografia } from '../../theme';
-import { BalaoFoca, type EstadoForca, LARGURA_BALAO } from './BalaoFoca';
+import { BalaoFoca, type EstadoPonto, LARGURA_BALAO } from './BalaoFoca';
 import { FocaNaCena } from './FocaNaCena';
 import { CENARIO_DA_BANQUISA } from './imagensBanquisa';
 
@@ -58,8 +58,8 @@ interface CenaBanquisaProps {
   niveis: Record<string, number>;
   agora: number;
   minha: MinhaFoca;
-  /** id da última reação "Força!" recebida (um peixinho sobe da sua foca). */
-  forcaRecebida: string | null;
+  /** id do último Ponto de Foco recebido (um peixinho sobe da sua foca). */
+  pontoRecebido: string | null;
   onRecolher: () => void;
 }
 
@@ -71,7 +71,7 @@ export function CenaBanquisa({
   niveis,
   agora,
   minha,
-  forcaRecebida,
+  pontoRecebido,
   onRecolher,
 }: CenaBanquisaProps) {
   const escala = escalaDaCena(largura, altura);
@@ -82,7 +82,7 @@ export function CenaBanquisa({
   const [selecionada, setSelecionada] = useState<{ id: string; em: number } | null>(null);
   const [alturaBalao, setAlturaBalao] = useState(86);
   // Reações mandadas nesta tela: chave "userId|início do foco dele".
-  const [forcas, setForcas] = useState<Record<string, { estado: EstadoForca; erro?: string; em: number }>>({});
+  const [pontos, setPontos] = useState<Record<string, { estado: EstadoPonto; erro?: string; em: number }>>({});
 
   const balaoAberto = selecionada && agora - selecionada.em < BALAO_SOME_EM ? selecionada.id : null;
 
@@ -90,28 +90,28 @@ export function CenaBanquisa({
     setSelecionada((atual) => (atual?.id === id && Date.now() - atual.em < BALAO_SOME_EM ? null : { id, em: Date.now() }));
   }, []);
 
-  const enviarForca = useCallback(
+  const darPonto = useCallback(
     async (foca: Pick<FocaDaCena, 'userId' | 'inicio'>) => {
       const chave = `${foca.userId}|${foca.inicio}`;
-      setForcas((atuais) => {
+      setPontos((atuais) => {
         const atual = atuais[chave]?.estado;
-        if (atual === 'enviando' || atual === 'enviada') return atuais;
+        if (atual === 'enviando' || atual === 'enviado') return atuais;
         return { ...atuais, [chave]: { estado: 'enviando', em: Date.now() } };
       });
       setSelecionada({ id: foca.userId, em: Date.now() });
       try {
-        await mandarForca(foca.userId);
-        setForcas((atuais) => ({ ...atuais, [chave]: { estado: 'enviada', em: Date.now() } }));
+        await enviarPonto(foca.userId);
+        setPontos((atuais) => ({ ...atuais, [chave]: { estado: 'enviado', em: Date.now() } }));
       } catch (e) {
-        const erro = e instanceof ErroReacao ? e.message : 'Não deu para mandar força.';
-        setForcas((atuais) => ({ ...atuais, [chave]: { estado: 'erro', erro, em: Date.now() } }));
+        const erro = e instanceof ErroPonto ? e.message : 'Não deu para enviar o ponto.';
+        setPontos((atuais) => ({ ...atuais, [chave]: { estado: 'erro', erro, em: Date.now() } }));
       }
       setSelecionada({ id: foca.userId, em: Date.now() });
     },
     [],
   );
 
-  // Segurar uma foca de amigo manda força direto. A lista fica num ref para o callback
+  // Segurar uma foca de amigo dá +1 ponto direto. A lista fica num ref para o callback
   // continuar o mesmo entre os renders (as focas são memo).
   const focasRef = useRef(cena.focas);
   useEffect(() => {
@@ -120,9 +120,9 @@ export function CenaBanquisa({
   const segurar = useCallback(
     (id: string) => {
       const foca = focasRef.current.find((f) => f.userId === id);
-      if (foca && !foca.saida) void enviarForca(foca);
+      if (foca && !foca.saida) void darPonto(foca);
     },
-    [enviarForca],
+    [darPonto],
   );
   const focasPorId = new Map(cena.focas.map((f) => [f.userId, f]));
 
@@ -175,7 +175,7 @@ export function CenaBanquisa({
             titulo={`Você · Nv.${minha.nivel}`}
             tarefa={`${emojiDaTarefa(minha.tarefa)} ${minha.tarefa}`}
             situacao={textoFaltamMinutos(meuRestante)}
-            forca={null}
+            ponto={null}
             left={left}
             top={top}
             onMedir={setAlturaBalao}
@@ -183,7 +183,7 @@ export function CenaBanquisa({
         );
       } else if (foca) {
         const chave = `${foca.userId}|${foca.inicio}`;
-        const envio = forcas[chave];
+        const envio = pontos[chave];
         const nivel = niveis[foca.userId];
         const situacao = foca.saida
           ? foca.saida.motivo === 'concluiu'
@@ -195,9 +195,9 @@ export function CenaBanquisa({
             titulo={`@${foca.username}${nivel ? ` · Nv.${nivel}` : ''}`}
             tarefa={`${emojiDaTarefa(foca.tarefa)} ${foca.tarefa}`}
             situacao={situacao}
-            forca={foca.saida ? null : (envio?.estado ?? 'pode')}
+            ponto={foca.saida ? null : (envio?.estado ?? 'pode')}
             erro={envio?.estado === 'erro' ? envio.erro : null}
-            onForca={() => void enviarForca(foca)}
+            onPonto={() => void darPonto(foca)}
             left={left}
             top={top}
             onMedir={setAlturaBalao}
@@ -284,14 +284,14 @@ export function CenaBanquisa({
                     olhaParaDireita={false}
                     saindo={null}
                     passeia={false}
-                    forca={forcaRecebida}
+                    peixe={pontoRecebido}
                     rotulo={`Sua foca: ${minha.tarefa}, ${textoFaltamMinutos(meuRestante)}`}
                     onTocar={tocar}
                   />
                 );
               }
               const cantinho = CANTINHOS[foca.cantinho];
-              const envio = forcas[`${foca.userId}|${foca.inicio}`];
+              const envio = pontos[`${foca.userId}|${foca.inicio}`];
               const chegando = foca.chegouEm !== null && agora - foca.chegouEm < DURACAO_ENTRADA;
               return (
                 <FocaNaCena
@@ -306,9 +306,9 @@ export function CenaBanquisa({
                   vemDe={chegando ? origemDaEntrada(foca.cantinho) : null}
                   saindo={foca.saida?.motivo ?? null}
                   passeia
-                  forca={envio?.estado === 'enviada' ? String(envio.em) : null}
+                  peixe={envio?.estado === 'enviado' ? String(envio.em) : null}
                   rotulo={`@${foca.username}: ${foca.tarefa}, ${textoFaltamMinutos(foca.fimPrevisto - agora)}`}
-                  dica="Toque para ver. Segure para mandar força."
+                  dica="Toque para ver. Segure para dar +1 ponto."
                   onTocar={tocar}
                   onSegurar={segurar}
                 />

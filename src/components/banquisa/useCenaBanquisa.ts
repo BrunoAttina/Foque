@@ -3,8 +3,9 @@ import { AppState } from 'react-native';
 
 import { atualizarCena, avancarCena, CENA_VAZIA, type EstadoCena } from '../../domain/banquisa';
 import { listarFocandoAgora } from '../../services/focoAtivo';
-import { type ForcaRecebida, receberForcas } from '../../services/reacoes';
+import { type PontoRecebido, receberPontos } from '../../services/pontosDeAmigos';
 import { buscarNiveis } from '../../services/social';
+import { useSessao } from '../../store/sessao';
 
 /** De quanto em quanto tempo a lista de amigos focando é buscada de novo. */
 export const INTERVALO_BUSCA_MS = 20_000;
@@ -17,29 +18,29 @@ export interface CenaBanquisa {
   niveis: Record<string, number>;
   /** Relógio da cena, em ms. */
   agora: number;
-  /** Reações "Força!" recebidas que ainda não foram mostradas, da mais antiga para a mais nova. */
-  forcas: ForcaRecebida[];
-  /** Tira da fila a reação que já foi mostrada. */
-  dispensarForca: () => void;
-  /** Todas as reações recebidas neste foco, da mais nova para a mais antiga (a lista abaixo da cena). */
-  recebidas: ForcaNaLista[];
+  /** Pontos de Foco recebidos que ainda não foram avisados, do mais antigo para o mais novo. */
+  avisos: PontoRecebido[];
+  /** Tira da fila o aviso que já foi mostrado. */
+  dispensarAviso: () => void;
+  /** Todos os pontos recebidos neste foco, do mais novo para o mais antigo (o cartão abaixo da cena). */
+  recebidos: PontoNaLista[];
 }
 
-export interface ForcaNaLista extends ForcaRecebida {
+export interface PontoNaLista extends PontoRecebido {
   /** Quando chegou ao aparelho, em ms. */
   em: number;
 }
 
 /**
  * Dados da Banquisa do Foco enquanto a tela da sessão está aberta:
- * amigos focando (a cada 20 s), níveis e reações recebidas.
+ * amigos focando (a cada 20 s), níveis e Pontos de Foco recebidos.
  * Com o app fora da tela (tela bloqueada), não busca nada; ao voltar, busca na hora.
  */
 export function useCenaBanquisa(): CenaBanquisa {
   const [cena, setCena] = useState<EstadoCena>(CENA_VAZIA);
   const [niveis, setNiveis] = useState<Record<string, number>>({});
-  const [forcas, setForcas] = useState<ForcaRecebida[]>([]);
-  const [recebidas, setRecebidas] = useState<ForcaNaLista[]>([]);
+  const [avisos, setAvisos] = useState<PontoRecebido[]>([]);
+  const [recebidos, setRecebidos] = useState<PontoNaLista[]>([]);
   const [agora, setAgora] = useState(() => Date.now());
 
   useEffect(() => {
@@ -53,13 +54,15 @@ export function useCenaBanquisa(): CenaBanquisa {
       try {
         const [lista, novas] = await Promise.all([
           listarFocandoAgora().catch(() => null),
-          receberForcas(),
+          receberPontos(),
         ]);
         if (cancelado) return;
         if (novas.length > 0) {
-          setForcas((fila) => [...fila, ...novas]);
+          // Entram na recompensa se o foco for concluído.
+          useSessao.getState().somarPontosDeAmigos(novas.length);
+          setAvisos((fila) => [...fila, ...novas]);
           const em = Date.now();
-          setRecebidas((lista) => [...novas.map((f) => ({ ...f, em })).reverse(), ...lista]);
+          setRecebidos((lista) => [...novas.map((p) => ({ ...p, em })).reverse(), ...lista]);
         }
         // Falhou: mantém a cena como está (ninguém "cai na água" por falta de conexão).
         if (!lista) return;
@@ -96,7 +99,7 @@ export function useCenaBanquisa(): CenaBanquisa {
     return () => clearInterval(relogio);
   }, []);
 
-  const dispensarForca = useCallback(() => setForcas((fila) => fila.slice(1)), []);
+  const dispensarAviso = useCallback(() => setAvisos((fila) => fila.slice(1)), []);
 
-  return { cena, niveis, agora, forcas, dispensarForca, recebidas };
+  return { cena, niveis, agora, avisos, dispensarAviso, recebidos };
 }

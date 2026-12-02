@@ -24,6 +24,13 @@ interface SessaoState {
   motivoCancelamento: MotivoCancelamento | null;
   /** Pontos ganhos na última sessão concluída. */
   pontosUltimaSessao: number;
+  /**
+   * Pontos de Foco que os amigos deram neste foco (+1 de cada). Só valem se ele for concluído:
+   * entram em pontosUltimaSessao na conclusão. Ver Documentacao/banquisa-do-foco.md.
+   */
+  pontosDeAmigos: number;
+  /** Soma pontos recebidos de amigos durante o foco em andamento. */
+  somarPontosDeAmigos: (quantidade: number) => void;
   /** Pontos do servidor + pontos ainda na fila offline. */
   pontosTotais: number;
   iniciar: (tarefa: Tarefa, agora: number) => void;
@@ -40,21 +47,29 @@ export const useSessao = create<SessaoState>((set, get) => ({
   fim: null,
   motivoCancelamento: null,
   pontosUltimaSessao: 0,
+  pontosDeAmigos: 0,
   pontosTotais: 0,
 
   iniciar: (tarefa, agora) => {
+    const sessaoId = novoUuid();
     set({
       status: 'running',
-      sessaoId: novoUuid(),
+      sessaoId,
       tarefa,
       inicio: agora,
       endAt: agora + tarefa.duracaoMinutos * 60 * 1000,
       fim: null,
       motivoCancelamento: null,
       pontosUltimaSessao: 0,
+      pontosDeAmigos: 0,
     });
     // Avisa os amigos, em segundo plano. Nunca lança e não segura a tela.
-    void publicarFocoAtivo(tarefa.nome, tarefa.duracaoMinutos);
+    void publicarFocoAtivo(tarefa.nome, tarefa.duracaoMinutos, sessaoId);
+  },
+
+  somarPontosDeAmigos: (quantidade) => {
+    if (get().status !== 'running' || quantidade <= 0) return;
+    set((estado) => ({ pontosDeAmigos: estado.pontosDeAmigos + quantidade }));
   },
 
   cancelar: (motivo) => {
@@ -72,7 +87,8 @@ export const useSessao = create<SessaoState>((set, get) => ({
   concluir: () => {
     const { status, tarefa } = get();
     if (status !== 'running' || !tarefa) return;
-    const ganhos = pontosDaSessao(tarefa.duracaoMinutos);
+    // Os pontos dos amigos só valem porque o foco foi concluído (o servidor faz a mesma conta).
+    const ganhos = pontosDaSessao(tarefa.duracaoMinutos) + get().pontosDeAmigos;
     // Soma na hora (otimista); o valor do servidor substitui depois do envio.
     set((estado) => ({
       status: 'done',

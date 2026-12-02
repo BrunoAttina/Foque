@@ -62,14 +62,21 @@ function enfileirar(escrita: (sinal: AbortSignal) => PromiseLike<unknown>): Prom
 
 /**
  * Publica que a conta logada começou a focar. Chamado ao iniciar uma sessão.
+ * O id da sessão liga os Pontos de Foco que os amigos derem a este foco (migration 0013).
  * Nunca lança: sem conexão, a sessão continua normalmente, só não aparece para os amigos.
  */
-export async function publicarFocoAtivo(tarefa: string, duracaoMinutos: number): Promise<void> {
-  await enfileirar((sinal) =>
-    supabase
-      .rpc('iniciar_foco', { p_tarefa: tarefa, p_duracao_minutos: duracaoMinutos })
-      .abortSignal(sinal),
-  );
+export async function publicarFocoAtivo(tarefa: string, duracaoMinutos: number, sessaoId: string): Promise<void> {
+  await enfileirar(async (sinal) => {
+    const resposta = await supabase
+      .rpc('iniciar_foco', { p_tarefa: tarefa, p_duracao_minutos: duracaoMinutos, p_sessao_id: sessaoId })
+      .abortSignal(sinal);
+    // Banco ainda sem a 0013: publica do jeito antigo (sem receber pontos dos amigos).
+    if (resposta.error?.code === 'PGRST202') {
+      await supabase
+        .rpc('iniciar_foco', { p_tarefa: tarefa, p_duracao_minutos: duracaoMinutos })
+        .abortSignal(sinal);
+    }
+  });
 }
 
 /**

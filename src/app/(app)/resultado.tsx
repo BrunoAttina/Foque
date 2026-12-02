@@ -10,7 +10,7 @@ import { CartaoNivel } from '../../components/CartaoNivel';
 import { Mascote } from '../../components/Mascote';
 import { SeloConquista } from '../../components/SeloConquista';
 import { useConquistasNovas } from '../../components/useConquistasNovas';
-import { falas, mensagens } from '../../domain/mensagens';
+import { falas, mensagens, pts } from '../../domain/mensagens';
 import { tituloDoNivel } from '../../domain/niveis';
 import { nivelPorPontos } from '../../domain/pontos';
 import { useAuth } from '../../store/auth';
@@ -23,6 +23,7 @@ export default function TelaResultado() {
   const motivo = useSessao((s) => s.motivoCancelamento);
   const pontosUltimaSessao = useSessao((s) => s.pontosUltimaSessao);
   const pontosTotais = useSessao((s) => s.pontosTotais);
+  const pontosDeAmigos = useSessao((s) => s.pontosDeAmigos);
 
   const concluida = status === 'done';
   const userId = useAuth((s) => s.session?.user.id);
@@ -76,6 +77,13 @@ export default function TelaResultado() {
         ))}
 
         {concluida ? <CartaoNivel pontos={pontosTotais} semProximoTitulo ganhos={pontosUltimaSessao} /> : null}
+
+        {/* Os Pontos de Foco dos amigos já estão nos ganhos acima; aqui só mostra de onde vieram. */}
+        {concluida && pontosDeAmigos > 0 ? (
+          <Text style={styles.deAmigos}>
+            🐟 Inclui +{pts(pontosDeAmigos)} {pontosDeAmigos === 1 ? 'que um amigo te deu' : 'que seus amigos te deram'}
+          </Text>
+        ) : null}
       </ScrollView>
 
       <Botao titulo={concluida ? 'Foque mais!' : 'Tentar de novo'} icone="ac-unit" grande onPress={voltar} />
@@ -102,6 +110,11 @@ const styles = StyleSheet.create({
   mascote: {
     alignItems: 'center',
     gap: espaco.xs,
+  },
+  deAmigos: {
+    ...tipografia.labelLg,
+    color: cores.secondary,
+    textAlign: 'center',
   },
   mensagem: {
     ...tipografia.bodyLg,

@@ -5,46 +5,55 @@ import { textoHa } from '../../domain/focoAtivo';
 import { cores, espaco, fontes, raio, sombraCartao, tipografia } from '../../theme';
 import { Avatar } from '../Avatar';
 import { CENARIO_DA_BANQUISA } from './imagensBanquisa';
-import type { ForcaNaLista } from './useCenaBanquisa';
+import type { PontoNaLista } from './useCenaBanquisa';
 
 /** Por quanto tempo a reação que acabou de chegar fica destacada. */
 const DESTAQUE_MS = 15_000;
 
-/** Cartão "Força dos amigos": as reações "Força! 🐟" recebidas neste foco, da mais nova para a mais antiga. */
-export function ListaForcas({ recebidas, agora }: { recebidas: ForcaNaLista[]; agora: number }) {
+/**
+ * Cartão "Pontos dos amigos": os Pontos de Foco recebidos neste foco, do mais novo para o mais antigo.
+ * Eles só entram na recompensa se o foco for concluído.
+ */
+export function ListaPontos({ recebidos, agora }: { recebidos: PontoNaLista[]; agora: number }) {
   return (
     <View style={styles.cartao}>
       <View style={styles.cabecalho}>
         <Image source={CENARIO_DA_BANQUISA.peixeReacao} style={styles.peixe} contentFit="contain" />
         <Text style={styles.titulo} accessibilityRole="header">
-          Força dos amigos
+          Pontos dos amigos
         </Text>
-        {recebidas.length > 0 ? (
-          <View style={styles.contador} accessibilityLabel={`${recebidas.length} reações`}>
-            <Text style={styles.textoContador}>{recebidas.length}</Text>
+        {recebidos.length > 0 ? (
+          <View style={styles.contador} accessibilityLabel={`Mais ${recebidos.length} pontos`}>
+            <Text style={styles.textoContador}>+{recebidos.length}</Text>
           </View>
         ) : (
-          <Text style={styles.vazio}>nenhuma ainda</Text>
+          <Text style={styles.vazio}>nenhum ainda</Text>
         )}
       </View>
 
-      {recebidas.length === 0 ? null : (
+      {recebidos.length === 0 ? null : (
+        <Text style={styles.dica}>
+          Conclua o foco para ganhar {recebidos.length === 1 ? 'este ponto' : `estes ${recebidos.length} pontos`}.
+        </Text>
+      )}
+
+      {recebidos.length === 0 ? null : (
         <View style={styles.lista}>
-          {recebidas.map((f) => {
+          {recebidos.map((f) => {
             const nova = agora - f.em < DESTAQUE_MS;
             return (
               <View
                 key={f.id}
                 style={[styles.linha, nova && styles.linhaNova]}
                 accessible
-                accessibilityLabel={`@${f.username} mandou força, ${textoHa(agora - f.em)}`}
+                accessibilityLabel={`@${f.username} te deu mais 1 ponto de foco, ${textoHa(agora - f.em)}`}
               >
                 <Avatar username={f.username} aparencia={f.aparencia} tamanho={36} />
                 <View style={styles.textos}>
                   <Text style={styles.nome} numberOfLines={1}>
                     @{f.username}
                   </Text>
-                  <Text style={styles.acao}>mandou força! 🐟</Text>
+                  <Text style={styles.acao}>te deu +1 ponto de foco 🐟</Text>
                 </View>
                 <Text style={[styles.quando, nova && styles.quandoNova]}>{textoHa(agora - f.em)}</Text>
               </View>
@@ -99,6 +108,10 @@ const styles = StyleSheet.create({
   vazio: {
     ...tipografia.bodySm,
     color: cores.outline,
+  },
+  dica: {
+    ...tipografia.bodySm,
+    color: cores.secondary,
   },
   lista: {
     gap: espaco.xs,

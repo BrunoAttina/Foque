@@ -5,9 +5,9 @@ import { Alert, AppState, BackHandler, Pressable, ScrollView, StyleSheet, Text, 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../../components/BalaoFala';
-import { AvisoForca } from '../../components/banquisa/AvisoForca';
+import { AvisoPonto } from '../../components/banquisa/AvisoPonto';
 import { CenaBanquisa, PROPORCAO_CENA } from '../../components/banquisa/CenaBanquisa';
-import { ListaForcas } from '../../components/banquisa/ListaForcas';
+import { ListaPontos } from '../../components/banquisa/ListaPontos';
 import { useCenaBanquisa } from '../../components/banquisa/useCenaBanquisa';
 import { Botao } from '../../components/Botao';
 import { Mascote } from '../../components/Mascote';
@@ -89,6 +89,7 @@ export default function TelaSessao() {
   const alternarBanquisa = useBanquisa((s) => s.alternar);
   const aparencia = useAparenciaAtual();
   const meuNivel = nivelPorPontos(useSessao((s) => s.pontosTotais));
+  const pontosDeAmigos = useSessao((s) => s.pontosDeAmigos);
 
   const { height: alturaJanela, width: larguraJanela } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -198,7 +199,7 @@ export default function TelaSessao() {
   const amigosFocando =
     banquisa.cena.focas.filter((f) => !f.saida).length + banquisa.cena.foraDaCena;
   const sozinho = banquisa.cena.carregada && banquisa.cena.focas.length === 0 && banquisa.cena.foraDaCena === 0;
-  const forcaAgora = banquisa.forcas[0] ?? null;
+  const avisoAgora = banquisa.avisos[0] ?? null;
 
   return (
     <SafeAreaView style={styles.tela}>
@@ -224,7 +225,7 @@ export default function TelaSessao() {
           >
             {formatarTempo(restante)}
           </Text>
-          <Text style={styles.recompensa}>+{pts(tarefa.duracaoMinutos)} ao final</Text>
+          <Text style={styles.recompensa}>+{pts(tarefa.duracaoMinutos + pontosDeAmigos)} ao final</Text>
         </RelogioCircular>
 
         <BalaoFala texto={!recolhida && sozinho ? falaSozinha : fala} />
@@ -238,7 +239,7 @@ export default function TelaSessao() {
             niveis={banquisa.niveis}
             agora={banquisa.agora}
             minha={{ aparencia, tarefa: tarefa.nome, fimPrevisto: endAt, nivel: meuNivel }}
-            forcaRecebida={forcaAgora?.id ?? null}
+            pontoRecebido={avisoAgora?.id ?? null}
             onRecolher={alternarBanquisa}
           />
         ) : (
@@ -258,8 +259,8 @@ export default function TelaSessao() {
           </>
         )}
 
-        {/* Reações "Força! 🐟" que os amigos mandaram neste foco. */}
-        <ListaForcas recebidas={banquisa.recebidas} agora={banquisa.agora} />
+        {/* Pontos de Foco que os amigos deram neste foco (valem se ele for concluído). */}
+        <ListaPontos recebidos={banquisa.recebidos} agora={banquisa.agora} />
 
         {/* Empurra o rodapé para o fim da tela quando o conteúdo é curto. */}
         <View style={styles.espaco} />
@@ -287,10 +288,10 @@ export default function TelaSessao() {
         </View>
       </ScrollView>
 
-      {/* Aviso de reação recebida, por cima de tudo, no topo da tela. */}
-      {forcaAgora ? (
+      {/* Aviso de Ponto de Foco recebido, por cima de tudo, no topo da tela. */}
+      {avisoAgora ? (
         <View pointerEvents="none" style={[styles.camadaAviso, { top: insets.top + espaco.sm }]}>
-          <AvisoForca key={forcaAgora.id} username={forcaAgora.username} onFim={banquisa.dispensarForca} />
+          <AvisoPonto key={avisoAgora.id} username={avisoAgora.username} onFim={banquisa.dispensarAviso} />
         </View>
       ) : null}
     </SafeAreaView>

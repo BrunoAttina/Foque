@@ -1,6 +1,6 @@
 # Banquisa do Foco
 
-> **Status:** implementado (2026-12-02), com a migration `0012_reacoes_forca.sql` aplicada no Supabase.
+> **Status:** implementado (2026-12-02). Os **Pontos de Foco de amigos** (migration `0013_pontos_de_amigos.sql`, aplicada) substituíram as reações "Força!" da `0012`.
 
 Na tela da **sessão de foco** (a do temporizador), uma pequena cena animada com cara de jogo mostra a foca do usuário e as focas dos **amigos que estão focando agora**, juntas num bloco de gelo flutuante, a "banquisa". Cada foca faz uma animação ligada à tarefa dela. Tocar numa foca mostra o que ela está focando.
 
@@ -22,8 +22,8 @@ Objetivo: dar a sensação de "focar junto" e mais interação social, sem virar
 - Não roda 3D no celular: mais leve, menor e gasta menos bateria.
 
 ### Onde fica (decisão 1, 2026-12-02)
-- **No lugar do mascote.** A ordem da tela é: nome da tarefa, cronômetro (com o anel de progresso), fala do Foque, a cena, o cartão **"Força dos amigos"** e, no fim, as regras e o botão "Desistir".
-- A cena ocupa **sempre a largura toda** (proporção da janela 1040 × 700, cerca de 3:2). A **tela inteira rola** quando o conteúdo não cabe (celular pequeno ou muitas reações); as regras e o "Desistir" ficam no final do conteúdo, não fixos.
+- **No lugar do mascote.** A ordem da tela é: nome da tarefa, cronômetro (com o anel de progresso), fala do Foque, a cena, o cartão **"Pontos dos amigos"** e, no fim, as regras e o botão "Desistir".
+- A cena ocupa **sempre a largura toda** (proporção da janela 1040 × 700, cerca de 3:2). A **tela inteira rola** quando o conteúdo não cabe (celular pequeno ou muitos pontos recebidos); as regras e o "Desistir" ficam no final do conteúdo, não fixos.
 
 ### Não distrair (decisão 5, 2026-12-02)
 - **Sem som.** Movimentos calmos.
@@ -46,7 +46,7 @@ Objetivo: dar a sensação de "focar junto" e mais interação social, sem virar
 - **Ninguém focando:** só a foca do usuário, e o Foque troca a fala por uma destas: *"Sozinha no gelo hoje. Chama um amigo! 🧊"*, *"Banquisa vazia. Foco em bando é mais gostoso. 🐟"* ou *"Só eu e você no gelo. Melhor: zero distração. 👀"*.
 
 ### Atualização
-- A lista de quem está focando (e as reações recebidas) é buscada **a cada 20 segundos** enquanto a tela da sessão está aberta, também com a cena escondida (para o contador "N focando" e as reações).
+- A lista de quem está focando (e os Pontos de Foco recebidos) é buscada **a cada 20 segundos** enquanto a tela da sessão está aberta, também com a cena escondida (para o contador "N focando" e os pontos).
 - Com a tela bloqueada, não busca nada; ao voltar, busca na hora.
 - Se a busca falhar (sem internet), a cena fica como está: ninguém "cai na água" por falta de conexão.
 - Os tempos restantes são contados no aparelho entre uma busca e outra.
@@ -91,24 +91,38 @@ As mesmas palavras do emoji da tarefa (`emojiDaTarefa`) escolhem a animação (`
   - **@ da pessoa** e **nível**: *"@blambaa · Nv.3"*;
   - **o que está focando**, com o emoji: *"📖 Ler um livro"*;
   - **tempo restante**: *"faltam 12 min"* (ou *"Concluiu o foco! 🎉"* / *"Saiu do foco. 💦"* durante a saída);
-  - botão **"Força! 🐟"**.
+  - botão **"Dar +1 ponto 🐟"**.
 - Some sozinho depois de **8 segundos**, tocando de novo na mesma foca ou tocando fora das focas. Só um balão aberto por vez.
 - Na foca do próprio usuário: *"Você · Nv.X"*, a tarefa e o tempo restante, sem botão.
 - **Sem "Ver perfil"** (decisão de 2026-12-02): abrir outra tela no meio do foco tiraria a pessoa da sessão. O perfil dos amigos continua na aba Amigos.
 
-### Reações "Força! 🐟" (decisão 4: entram nesta versão)
-- **Tocar** numa foca de amigo e depois em **"Força! 🐟"** no balão, ou **tocar e segurar** na foca, manda a reação na hora.
-- Um peixinho sobe da foca do amigo, e o botão vira **"Força enviada ✓"**.
-- Quem recebe vê um aviso discreto **dentro do app**, no topo da tela do foco: *"@teste mandou força!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da foca dele. Sem notificação push.
-- O aviso aparece mesmo com a cena escondida.
-- **Cartão "Força dos amigos"** logo abaixo da cena (ou do mascote, se ela estiver escondida), com as reações recebidas **neste foco**:
-  - título com o peixinho e um **contador** (bolinha laranja com o número);
-  - uma linha por reação, da mais nova para a mais antiga: a **carinha da foca** de quem mandou (a aparência dele), o **@**, *"mandou força! 🐟"* e há quanto tempo (*"agora mesmo"*, *"há 3 min"*);
-  - a reação que acabou de chegar fica **destacada em verde** por 15 segundos;
-  - sem reações, o cartão fica numa linha só: *"Força dos amigos · nenhuma ainda"*;
-  - com muitas reações, o cartão cresce e a tela rola.
-- **Limite:** uma reação por amigo a cada sessão de foco dele (o servidor garante). Mandar de novo na mesma sessão não gera outro aviso.
-- Reações que chegam depois que o foco de quem recebe acabou não aparecem (o aviso só faz sentido durante o foco).
+### Pontos de Foco de amigos (no lugar da "Força!", 2026-12-02)
+Quem está focando pode **dar +1 Ponto de Foco** para um amigo que está focando junto.
+
+**Regras**
+- **Só entre amigos** e **os dois precisam estar focando** naquele momento.
+- **Uma vez para cada amigo** a cada sessão de foco dele (o servidor garante; tentar de novo volta "repetido", sem outro aviso).
+- Quem recebe **só ganha o ponto se concluir** aquele foco. Se desistir ou sair do app, os pontos recebidos naquele foco não valem.
+- O ponto **soma à recompensa final** do foco: um foco de 30 min com 2 pontos de amigos vale **32 pontos**. Como todo ponto, cada um vale também **1 moeda**.
+- Ele entra no histórico, no nível e nas conquistas como qualquer ponto do foco.
+
+**Dar o ponto**
+- **Tocar** numa foca de amigo e depois em **"Dar +1 ponto 🐟"** no balão, ou **tocar e segurar** na foca, envia na hora.
+- Um peixinho sobe da foca do amigo, e o botão vira **"Ponto enviado ✓"**.
+- Mensagens de erro: *"Esse foco já acabou."*, *"Só dá para enviar pontos para amigos."*, *"Você precisa estar focando para enviar pontos."*, *"Seu amigo precisa atualizar o app para receber pontos."* (app antigo, que não manda o id da sessão).
+
+**Receber o ponto**
+- Aviso discreto **dentro do app**, no topo da tela do foco: *"@teste te deu +1 ponto de foco!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da sua foca. Sem notificação push. Aparece mesmo com a cena escondida.
+- O cronômetro passa a mostrar a recompensa com os pontos dos amigos: *"+31 pts ao final"*.
+- **Cartão "Pontos dos amigos"** logo abaixo da cena (ou do mascote, se ela estiver escondida), com os pontos recebidos **neste foco**:
+  - título com o peixinho e um **contador** (bolinha laranja, *"+2"*);
+  - o lembrete *"Conclua o foco para ganhar este ponto."* (ou *"estes 2 pontos"*);
+  - uma linha por ponto, do mais novo para o mais antigo: a **carinha da foca** de quem deu (a aparência dele), o **@**, *"te deu +1 ponto de foco 🐟"* e há quanto tempo (*"agora mesmo"*, *"há 3 min"*);
+  - o que acabou de chegar fica **destacado em verde** por 15 segundos;
+  - sem pontos, o cartão fica numa linha só: *"Pontos dos amigos · nenhum ainda"*;
+  - com muitos pontos, o cartão cresce e a tela rola.
+- Na **tela de resultado** (foco concluído), os ganhos já incluem esses pontos, com a linha *"🐟 Inclui +2 pts que seus amigos te deram"*.
+- Pontos que chegam depois que o foco de quem recebe acabou não aparecem nem valem.
 
 ---
 
@@ -127,7 +141,7 @@ A arte vem de `C:\Projetos-2026\arte-foque\banquisa\` (gerada por código; ver o
 | --- | --- |
 | Focas | `focas/<aparencia>/<animacao>.webp`: 5 aparências (padrao, bebe, careca, ninja, princesa) × 11 animações (parada, andando, 6 de focando, comemorando, deslizando, caindo-na-agua). WebP animado, 256 × 256, transparente, 12 quadros por segundo. |
 | Ponto de apoio | Onde a barriga toca o gelo: **x = 128, y = 224**, igual em todas. A arte olha para a esquerda; para a direita, o app espelha. |
-| Cenário | `cenario/banquisa.png` (1200 × 800), `agua.webp` (512 × 512, repete sem emenda), `peixe-pulando.webp` (toca uma vez), `peixe-reacao.png` (96 × 96), `enfeites/` (pedrinhas e floco). |
+| Cenário | `cenario/banquisa.png` (1200 × 800), `agua.webp` (512 × 512, repete sem emenda), `peixe-pulando.webp` (toca uma vez), `peixe-reacao.png` (96 × 96, usado no Ponto de Foco de amigo), `enfeites/` (pedrinhas e floco). |
 | Cantinhos | Os 13 pontos de apoio (em pixels da `banquisa.png`) e a escala de cada um pela perspectiva, de `cenario/cantinhos.json`, copiados para `CANTINHOS` em `src/domain/banquisa.ts`. |
 
 Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
@@ -136,12 +150,17 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 
 ---
 
-## 7. Banco de dados (migration `0012_reacoes_forca.sql`)
+## 7. Banco de dados (migration `0013_pontos_de_amigos.sql`)
+A `0013` apagou a tabela e as funções da "Força!" (`0012`), que só tinham dados de teste.
+
 | Objeto | O quê |
 | --- | --- |
-| Tabela `reacoes_foco` | `remetente_id`, `destinatario_id`, `foco_inicio` (início da sessão de quem recebe, de `focos_ativos`), `criada_em`, `vista`. Única por (remetente, destinatário, `foco_inicio`). RLS: cada um vê as que mandou e as que recebeu; escrita só pelas funções. |
-| `mandar_forca(p_destinatario)` | Só entre amigos e só se a pessoa está focando agora. Devolve `'enviada'` ou `'repetida'`. Erros: 42501 (não são amigos), 22023 (não está focando). |
-| `receber_forcas()` | Devolve as reações novas do foco atual de quem chama (`id`, `username`, `criada_em`) e marca todas as não vistas como vistas. O app busca em seguida a aparência de quem mandou (`profiles`), para a carinha no cartão. |
+| `focos_ativos.sessao_id` | Id da sessão em andamento, o mesmo que o app manda depois para `registrar_sessao`. É o que liga o ponto recebido ao foco que será concluído. |
+| `iniciar_foco(p_tarefa, p_duracao_minutos, p_sessao_id)` | Agora recebe também o id da sessão (opcional, para apps antigos). |
+| Tabela `pontos_de_amigos` | `remetente_id`, `destinatario_id`, `sessao_id` (da sessão de quem recebe), `criado_em`, `visto`, `creditado`. Única por (remetente, destinatário, sessão). RLS: cada um vê os que deu e os que recebeu; escrita só pelas funções. |
+| `enviar_ponto(p_destinatario)` | Os dois precisam estar focando e ser amigos. Devolve `'enviado'` ou `'repetido'`. Erros: 42501 (não são amigos), 22023 (quem recebe não está focando), P0001 (quem dá não está focando), P0002 (app de quem recebe sem o id da sessão). |
+| `receber_pontos()` | Devolve os pontos novos do foco atual de quem chama (`id`, `username`, `aparencia`, `criado_em`) e marca todos os não vistos como vistos. |
+| `registrar_sessao(...)` | Numa sessão **concluída**, soma 1 ponto por linha de `pontos_de_amigos` daquela sessão e marca como `creditado`. Os pontos (e as moedas) entram no total da sessão. Desistência: nada é creditado. |
 
 ---
 
@@ -149,16 +168,17 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | Arquivo | O quê |
 | --- | --- |
 | `src/domain/banquisa.ts` | Funções puras: cantinhos, janela, animação pela tarefa, `atualizarCena` (quem entra, quem sai e por quê, "+N"), `avancarCena`, posições na tela, textos. |
-| `src/components/banquisa/useCenaBanquisa.ts` | Busca os amigos focando e as reações a cada 20 s, os níveis, e avança a cena a cada 0,5 s. |
-| `src/components/banquisa/CenaBanquisa.tsx` | A cena: água, gelo com balanço, enfeites, peixinho, focas, balão, "+N focando" e o botão de esconder. Manda as reações. |
-| `src/components/banquisa/FocaNaCena.tsx` | Uma foca: sombra, arte, chegada deslizando, passinhos, saída, peixinho da reação e a área de toque. |
+| `src/components/banquisa/useCenaBanquisa.ts` | Busca os amigos focando e os pontos recebidos a cada 20 s (e soma os pontos na sessão), os níveis, e avança a cena a cada 0,5 s. |
+| `src/components/banquisa/CenaBanquisa.tsx` | A cena: água, gelo com balanço, enfeites, peixinho, focas, balão, "+N focando" e o botão de esconder. Dá os pontos. |
+| `src/components/banquisa/FocaNaCena.tsx` | Uma foca: sombra, arte, chegada deslizando, passinhos, saída, peixinho do ponto e a área de toque. |
 | `src/components/banquisa/BalaoFoca.tsx` | O balão ao tocar numa foca. |
-| `src/components/banquisa/AvisoForca.tsx` | O aviso "@x mandou força!" de quem recebe. |
-| `src/components/banquisa/ListaForcas.tsx` | O cartão "Força dos amigos" com as reações recebidas neste foco, abaixo da cena. |
+| `src/components/banquisa/AvisoPonto.tsx` | O aviso "@x te deu +1 ponto de foco!" de quem recebe. |
+| `src/components/banquisa/ListaPontos.tsx` | O cartão "Pontos dos amigos" com os pontos recebidos neste foco, abaixo da cena. |
 | `src/components/banquisa/imagensBanquisa.ts` | Os `require` de toda a arte. |
-| `src/services/reacoes.ts` | `mandarForca` e `receberForcas`. |
+| `src/services/pontosDeAmigos.ts` | `enviarPonto` e `receberPontos`. |
+| `src/store/sessao.ts` | `pontosDeAmigos` do foco em andamento; entram nos ganhos só na conclusão. |
 | `src/store/banquisa.ts` | Cena escondida ou não (fica no aparelho). |
-| `src/app/(app)/sessao.tsx` | Tela que rola: cronômetro, fala, cena na largura toda (ou o mascote, escondida), reações e, no fim, regras e "Desistir". |
+| `src/app/(app)/sessao.tsx` | Tela que rola: cronômetro, fala, cena na largura toda (ou o mascote, escondida), pontos dos amigos e, no fim, regras e "Desistir". |
 
 ---
 
@@ -173,10 +193,10 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | T6 | Ninguém focando | Feito |
 | T7 | Animações de entrar e sair | Feito |
 | T8 | Arte final | Feito |
-| T9 | Reações — banco | Feito (`0012`, aplicada) |
-| T10 | Reações — app | Feito |
+| T9 | Reações — banco | Feito. Virou Pontos de Foco de amigos (`0013`, aplicada). |
+| T10 | Reações — app | Feito (Pontos de Foco de amigos). |
 | T11 | Desempenho e bateria | Animações nativas e sem busca com a tela bloqueada. Falta testar com 12 focas num celular simples. |
-| T12 | Documentação e testes com @teste e @blambaa | Feito no emulador: cena, balão, chegada, queda na água, esconder e mostrar, e as reações nos dois sentidos (aviso "@teste mandou força!", "Força enviada ✓" ao segurar a foca, segunda reação na mesma sessão volta "repetida"). |
+| T12 | Documentação e testes com @teste e @blambaa | Feito no emulador: cena, balão, chegada, queda na água, esconder e mostrar, e os Pontos de Foco de amigos: recebido no app (aviso, "+31 pts ao final", cartão), dado ao segurar a foca ("Ponto enviado ✓"), creditado no foco concluído (15 min + 1 = 16 pontos), não creditado na desistência, "repetido" na segunda vez, e recusado para quem não está focando. Falta ver a tela de resultado com os pontos dos amigos. |
 
 ---
 
@@ -184,5 +204,5 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 1. **Onde fica:** no lugar do mascote, acima do relógio (2026-12-02).
 2. **Técnica:** falso 3D (2,5D) (2026-11-30).
 3. **Arte:** gerada por código no projeto arte-foque, no formato combinado (2026-12-02).
-4. **Reações:** entram na primeira versão (2026-12-02).
+4. **Reações:** entram na primeira versão (2026-12-02). No mesmo dia, a "Força!" virou **+1 Ponto de Foco** que só vale se quem recebe concluir o foco.
 5. **Não distrair:** sem som, só parte da tela, botão para esconder que o app lembra (2026-12-02).

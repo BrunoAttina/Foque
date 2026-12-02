@@ -39,8 +39,8 @@ export interface FocaNaCenaProps {
   saindo: MotivoSaida | null;
   /** Pode dar passinhos à toa de vez em quando. */
   passeia: boolean;
-  /** Muda a cada "Força!" (mandada ou recebida): um peixinho sobe da foca. */
-  forca: string | null;
+  /** Muda a cada Ponto de Foco (dado ou recebido): um peixinho sobe da foca. */
+  peixe: string | null;
   rotulo: string;
   dica?: string;
   onTocar: (id: string) => void;
@@ -59,7 +59,7 @@ export const FocaNaCena = memo(function FocaNaCena({
   vemDe,
   saindo,
   passeia,
-  forca,
+  peixe,
   rotulo,
   dica,
   onTocar,
@@ -199,7 +199,7 @@ export const FocaNaCena = memo(function FocaNaCena({
         pointerEvents="none"
         accessible={false}
       />
-      {forca ? <PeixeSubindo key={forca} px={px} /> : null}
+      {peixe ? <PeixeSubindo key={peixe} px={px} /> : null}
       <Pressable
         onPress={() => onTocar(id)}
         onLongPress={onSegurar ? () => onSegurar(id) : undefined}
@@ -219,7 +219,7 @@ export const FocaNaCena = memo(function FocaNaCena({
   );
 });
 
-/** Peixinho da reação "Força!" subindo da foca e sumindo. */
+/** Peixinho do Ponto de Foco subindo da foca e sumindo. */
 function PeixeSubindo({ px }: { px: number }) {
   const [subida] = useState(() => new Animated.Value(0));
   useEffect(() => {

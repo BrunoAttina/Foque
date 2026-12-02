@@ -2,8 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { cores, espaco, raio, tipografia } from '../../theme';
 
-/** Estado do botão "Força! 🐟" do balão. */
-export type EstadoForca = 'pode' | 'enviando' | 'enviada' | 'erro';
+/** Estado do botão "Dar +1 ponto" do balão. */
+export type EstadoPonto = 'pode' | 'enviando' | 'enviado' | 'erro';
 
 export const LARGURA_BALAO = 172;
 
@@ -11,10 +11,10 @@ interface BalaoFocaProps {
   titulo: string;
   tarefa: string;
   situacao: string;
-  /** Sem botão de força (a sua foca, ou um amigo saindo). */
-  forca: EstadoForca | null;
+  /** Sem botão de dar ponto (a sua foca, ou um amigo saindo). */
+  ponto: EstadoPonto | null;
   erro?: string | null;
-  onForca?: () => void;
+  onPonto?: () => void;
   /** Posição dentro da cena. */
   left: number;
   top: number;
@@ -22,7 +22,7 @@ interface BalaoFocaProps {
 }
 
 /** Balão de fala de uma foca da banquisa: quem é, o que está focando e quanto falta. */
-export function BalaoFoca({ titulo, tarefa, situacao, forca, erro, onForca, left, top, onMedir }: BalaoFocaProps) {
+export function BalaoFoca({ titulo, tarefa, situacao, ponto, erro, onPonto, left, top, onMedir }: BalaoFocaProps) {
   return (
     <View
       style={[styles.balao, { left, top }]}
@@ -36,20 +36,20 @@ export function BalaoFoca({ titulo, tarefa, situacao, forca, erro, onForca, left
         {tarefa}
       </Text>
       <Text style={styles.situacao}>{situacao}</Text>
-      {forca ? (
+      {ponto ? (
         <Pressable
-          onPress={forca === 'pode' || forca === 'erro' ? onForca : undefined}
-          disabled={forca === 'enviando' || forca === 'enviada'}
+          onPress={ponto === 'pode' || ponto === 'erro' ? onPonto : undefined}
+          disabled={ponto === 'enviando' || ponto === 'enviado'}
           accessibilityRole="button"
-          accessibilityState={{ disabled: forca === 'enviando' || forca === 'enviada' }}
+          accessibilityState={{ disabled: ponto === 'enviando' || ponto === 'enviado' }}
           style={({ pressed }) => [
             styles.botao,
-            forca === 'enviada' && styles.botaoFeito,
+            ponto === 'enviado' && styles.botaoFeito,
             pressed && styles.botaoApertado,
           ]}
         >
-          <Text style={[styles.textoBotao, forca === 'enviada' && styles.textoFeito]}>
-            {forca === 'enviando' ? 'Mandando…' : forca === 'enviada' ? 'Força enviada ✓' : 'Força! 🐟'}
+          <Text style={[styles.textoBotao, ponto === 'enviado' && styles.textoFeito]}>
+            {ponto === 'enviando' ? 'Enviando…' : ponto === 'enviado' ? 'Ponto enviado ✓' : 'Dar +1 ponto 🐟'}
           </Text>
         </Pressable>
       ) : null}
