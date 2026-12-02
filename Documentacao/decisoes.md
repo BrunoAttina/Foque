@@ -82,6 +82,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-02 | O balão da banquisa **não tem "Ver perfil"**, ao contrário do plano. | Abrir outra tela no meio do foco tiraria a pessoa da sessão; o perfil continua na aba Amigos. |
 | 2026-12-02 | Reação "Força!": uma por amigo a cada sessão de foco dele (única por remetente, destinatário e início do foco). Aviso só dentro do app, durante o foco de quem recebe; reações que chegam depois do foco são marcadas como vistas sem aviso. | Evita spam e notificação fora de hora. |
 | 2026-12-02 | As animações que tocam uma vez (cair na água, peixinho) são escondidas pelo app quando acabam. | A documentação do expo-image não diz se ele respeita o "toca uma vez" do WebP. |
+| 2026-12-02 | Tela de foco: nome da tarefa menor; o **cronômetro vem logo abaixo dele**, com o progresso num **anel em volta do círculo** (no lugar da barra reta); depois a fala do Foque e a banquisa. Regras à esquerda e "Desistir" à direita, numa linha. O anel é feito só com Views (duas metades que giram), sem biblioteca de SVG. | Pedido do dono, para ocupar menos espaço. Sem biblioteca nova, não precisa gerar o app de novo. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.

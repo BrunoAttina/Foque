@@ -22,9 +22,8 @@ Objetivo: dar a sensação de "focar junto" e mais interação social, sem virar
 - Não roda 3D no celular: mais leve, menor e gasta menos bateria.
 
 ### Onde fica (decisão 1, 2026-12-02)
-- **No lugar do mascote**, acima do relógio. A cena ocupa a largura da tela (proporção da janela 1040 × 700, cerca de 3:2) e o relógio fica um pouco menor (até 168 pontos, em vez de 190).
-- O balão de fala do Foque continua em cima da cena.
-- Em telas baixas, a cena encolhe (mantendo a proporção) e o relógio também, até o mínimo de 120. Se a cena ficasse com menos de 110 pontos de altura, volta o mascote.
+- **No lugar do mascote.** Desde 2026-12-02 a ordem da tela é: nome da tarefa, cronômetro (com o anel de progresso), fala do Foque e a cena. A cena ocupa a largura da tela (proporção da janela 1040 × 700, cerca de 3:2) e o espaço que sobra até o rodapé.
+- Em telas baixas, a cena encolhe mantendo a proporção. Se ficasse com menos de 110 pontos de altura, volta o mascote.
 
 ### Não distrair (decisão 5, 2026-12-02)
 - **Sem som.** Movimentos calmos.
@@ -152,7 +151,7 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | `src/components/banquisa/imagensBanquisa.ts` | Os `require` de toda a arte. |
 | `src/services/reacoes.ts` | `mandarForca` e `receberForcas`. |
 | `src/store/banquisa.ts` | Cena escondida ou não (fica no aparelho). |
-| `src/app/(app)/sessao.tsx` | Divide o espaço entre a cena e o relógio; troca para o mascote quando escondida. |
+| `src/app/(app)/sessao.tsx` | Dá à cena o espaço entre a fala do Foque e o rodapé; troca para o mascote quando escondida. |
 
 ---
 

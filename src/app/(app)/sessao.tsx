@@ -8,9 +8,9 @@ import { BalaoFala } from '../../components/BalaoFala';
 import { AvisoForca } from '../../components/banquisa/AvisoForca';
 import { CenaBanquisa, PROPORCAO_CENA } from '../../components/banquisa/CenaBanquisa';
 import { useCenaBanquisa } from '../../components/banquisa/useCenaBanquisa';
-import { BarraProgresso } from '../../components/BarraProgresso';
 import { Botao } from '../../components/Botao';
 import { Mascote } from '../../components/Mascote';
+import { RelogioCircular } from '../../components/RelogioCircular';
 import { estadoTela } from '../../../modules/foco-tela';
 import { decidirRetorno, foiBloqueio } from '../../domain/bloqueio';
 import { falas, pts } from '../../domain/mensagens';
@@ -23,48 +23,19 @@ import { useBanquisa } from '../../store/banquisa';
 import { useSessao } from '../../store/sessao';
 import { cores, espaco, fontes, raio, tipografia } from '../../theme';
 
-// Tamanhos ideais do mascote e do círculo do relógio (telas com altura sobrando).
-const MASCOTE_MAX = 120;
-const RELOGIO_MAX = 190;
+// Tamanhos do círculo do cronômetro e do mascote (quando a banquisa está escondida).
+const RELOGIO_MAX = 176;
 const RELOGIO_MIN = 120;
-const MASCOTE_MIN = 56; // abaixo disso o mascote some para o relógio caber
-const VAO_PALCO = espaco.sm;
-/** Altura que o palco (mascote + relógio) ocupa quando há espaço para os tamanhos ideais. */
-const PALCO_MAX = MASCOTE_MAX + VAO_PALCO + RELOGIO_MAX;
-/** Com a Banquisa do Foco no lugar do mascote, o relógio fica um pouco menor. */
-const RELOGIO_MAX_CENA = 168;
+const MASCOTE_MAX = 160;
+const MASCOTE_MIN = 56; // abaixo disso o mascote some
 /** Abaixo desta altura a cena fica pequena demais: volta o mascote. */
 const CENA_MIN = 110;
 /** Janelas mais baixas que isso usam margens e vãos menores. */
 const ALTURA_COMPACTA = 700;
 
-/** Divide a altura do palco entre o mascote e o círculo do relógio, sem passar dos tamanhos ideais. */
-function dividirPalco(altura: number) {
-  if (altura >= PALCO_MAX) return { mascote: MASCOTE_MAX, relogio: RELOGIO_MAX, vao: VAO_PALCO };
-  const vao = espaco.xs;
-  const util = Math.max(0, altura - vao);
-  const relogio = Math.min(RELOGIO_MAX, Math.max(RELOGIO_MIN, Math.round(util * 0.62)));
-  const sobra = Math.min(MASCOTE_MAX, Math.floor(util - relogio));
-  return { mascote: sobra >= MASCOTE_MIN ? sobra : 0, relogio: Math.min(relogio, Math.max(0, Math.floor(altura))), vao };
-}
-
-/** Altura máxima do palco com a cena: a cena na largura toda, mais o relógio. */
-function palcoMaxComCena(largura: number) {
-  return Math.floor(largura / PROPORCAO_CENA) + VAO_PALCO + RELOGIO_MAX_CENA;
-}
-
-/**
- * Divide a altura do palco entre a Banquisa do Foco e o relógio.
- * cena 0: não cabe; quem chama volta ao mascote.
- */
-function dividirPalcoComCena(altura: number, largura: number) {
-  const cenaIdeal = Math.floor(largura / PROPORCAO_CENA);
-  if (altura >= palcoMaxComCena(largura)) return { cena: cenaIdeal, relogio: RELOGIO_MAX_CENA, vao: VAO_PALCO };
-  const vao = espaco.xs;
-  const util = Math.max(0, altura - vao);
-  const relogio = Math.min(RELOGIO_MAX_CENA, Math.max(RELOGIO_MIN, Math.round(util * 0.4)));
-  const cena = Math.min(cenaIdeal, Math.floor(util - relogio));
-  return { cena: cena >= CENA_MIN ? cena : 0, relogio, vao };
+/** Diâmetro do cronômetro: cerca de um quarto da altura da janela, entre o mínimo e o máximo. */
+function tamanhoDoRelogio(alturaJanela: number) {
+  return Math.min(RELOGIO_MAX, Math.max(RELOGIO_MIN, Math.round(alturaJanela * 0.23)));
 }
 
 function formatarTempo(ms: number) {
@@ -191,19 +162,21 @@ export default function TelaSessao() {
   const restante = endAt !== null ? Math.max(0, endAt - agora) : 0;
 
   const compacta = alturaJanela < ALTURA_COMPACTA;
-  // Estimativa para o primeiro quadro: janela menos margens, pílula (43), rodapé numa linha (~56),
-  // balão de 3 linhas (111), barra (16) e vãos. O onLayout do palco corrige em seguida.
-  const estimativa =
-    alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 43 - 56 -
-    2 * (compacta ? espaco.sm : espaco.md) - 111 - 16 - 2 * espaco.sm;
-  const larguraPalco = larguraJanela - 2 * espaco.lg;
-  const comCena = !recolhida ? dividirPalcoComCena(alturaPalco ?? estimativa, larguraPalco) : null;
-  const mostrarCena = !!comCena && comCena.cena > 0;
-  const palco = mostrarCena
-    ? { mascote: 0, ...comCena }
-    : { cena: 0, ...dividirPalco(Math.min(PALCO_MAX, alturaPalco ?? estimativa)) };
-  const escala = palco.relogio / RELOGIO_MAX;
+  const relogio = tamanhoDoRelogio(alturaJanela);
+  const escala = relogio / RELOGIO_MAX;
   const tamanhoTempo = Math.round(46 * escala);
+  // Estimativa do palco para o primeiro quadro: janela menos margens, título (~30), cronômetro,
+  // balão de 3 linhas (111), rodapé numa linha (~56) e vãos. O onLayout do palco corrige em seguida.
+  const vao = compacta ? espaco.sm : espaco.md;
+  const estimativa =
+    alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 30 - relogio -
+    111 - 56 - 4 * vao;
+  const larguraPalco = larguraJanela - 2 * espaco.lg;
+  const alturaLivre = Math.max(0, alturaPalco ?? estimativa);
+  // A cena ocupa a largura toda (ou menos, se faltar altura). Escondida ou sem espaço: o mascote.
+  const alturaCena = Math.min(alturaLivre, Math.floor(larguraPalco / PROPORCAO_CENA));
+  const mostrarCena = !recolhida && alturaCena >= CENA_MIN;
+  const tamanhoMascote = mostrarCena ? 0 : Math.min(MASCOTE_MAX, alturaLivre);
 
   // Amigos na cena agora (sem contar quem está saindo) e os que não couberam.
   const amigosFocando =
@@ -220,21 +193,29 @@ export default function TelaSessao() {
         </Text>
       </View>
 
+      {/* Cronômetro: o anel em volta enche conforme o tempo passa. */}
+      <View style={styles.relogio}>
+        <RelogioCircular tamanho={relogio} fracao={1 - restante / totalMs} espessura={escala < 0.85 ? 8 : 10}>
+          <MaterialIcons name="ac-unit" size={escala < 0.85 ? 16 : 20} color={cores.primaryContainer} />
+          <Text
+            style={[styles.tempo, { fontSize: tamanhoTempo, lineHeight: Math.round(tamanhoTempo * 1.17) }]}
+            accessibilityLabel={`Faltam ${formatarTempo(restante)}`}
+          >
+            {formatarTempo(restante)}
+          </Text>
+          <Text style={styles.recompensa}>+{pts(tarefa.duracaoMinutos)} ao final</Text>
+        </RelogioCircular>
+      </View>
+
       <View style={styles.centro}>
         <BalaoFala texto={mostrarCena && sozinho ? falaSozinha : fala} />
 
-        {/* Palco: ocupa o que sobra entre o balão e a barra (até o tamanho ideal) e dita os tamanhos. */}
-        <View
-          style={[
-            styles.palco,
-            { gap: palco.vao, maxHeight: recolhida ? PALCO_MAX : palcoMaxComCena(larguraPalco) },
-          ]}
-          onLayout={(e) => setAlturaPalco(Math.round(e.nativeEvent.layout.height))}
-        >
+        {/* Palco: ocupa o que sobra entre o balão e o rodapé e dita o tamanho da cena ou do mascote. */}
+        <View style={styles.palco} onLayout={(e) => setAlturaPalco(Math.round(e.nativeEvent.layout.height))}>
           {mostrarCena && endAt !== null ? (
             <CenaBanquisa
               largura={larguraPalco}
-              altura={palco.cena}
+              altura={alturaCena}
               cena={banquisa.cena}
               niveis={banquisa.niveis}
               agora={banquisa.agora}
@@ -243,32 +224,7 @@ export default function TelaSessao() {
               onRecolher={alternarBanquisa}
             />
           ) : null}
-          {palco.mascote > 0 ? <Mascote tamanho={palco.mascote} estado="focando" /> : null}
-
-          <View
-            style={[
-              styles.relogio,
-              {
-                width: palco.relogio,
-                height: palco.relogio,
-                borderRadius: palco.relogio / 2,
-                borderWidth: escala < 0.9 ? 6 : 8,
-              },
-            ]}
-          >
-            <MaterialIcons name="ac-unit" size={escala < 0.9 ? 18 : 22} color={cores.primaryContainer} />
-            <Text
-              style={[styles.tempo, { fontSize: tamanhoTempo, lineHeight: Math.round(tamanhoTempo * 1.17) }]}
-              accessibilityLabel={`Faltam ${formatarTempo(restante)}`}
-            >
-              {formatarTempo(restante)}
-            </Text>
-            <Text style={styles.recompensa}>+{pts(tarefa.duracaoMinutos)} ao final</Text>
-          </View>
-        </View>
-
-        <View style={styles.barra}>
-          <BarraProgresso fracao={1 - restante / totalMs} />
+          {tamanhoMascote >= MASCOTE_MIN ? <Mascote tamanho={tamanhoMascote} estado="focando" /> : null}
         </View>
 
         {recolhida ? (
@@ -335,15 +291,15 @@ const styles = StyleSheet.create({
     borderRadius: raio.full,
     borderWidth: 1.5,
     borderColor: cores.iceBorder,
-    paddingHorizontal: espaco.md,
-    paddingVertical: espaco.sm,
+    paddingHorizontal: espaco.sm + 4,
+    paddingVertical: espaco.xs,
     maxWidth: '100%',
   },
   emoji: {
-    fontSize: 18,
+    fontSize: 14,
   },
   nomeMissao: {
-    ...tipografia.headlineSm,
+    ...tipografia.labelLg,
     color: cores.primary,
     flexShrink: 1,
   },
@@ -353,29 +309,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: espaco.sm,
   },
-  // flex 1 com teto: em tela alta fica no tamanho ideal e o conjunto continua centralizado;
-  // em tela baixa encolhe para o espaço que sobra, e o conteúdo se ajusta a essa altura.
   palco: {
     flex: 1,
-    maxHeight: PALCO_MAX,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
   },
   relogio: {
-    width: RELOGIO_MAX,
-    height: RELOGIO_MAX,
-    borderRadius: RELOGIO_MAX / 2,
-    backgroundColor: cores.surfaceContainerLowest,
-    borderWidth: 8,
-    borderColor: cores.primaryFixed,
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: cores.arcticDeep,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 24,
-    elevation: 4,
   },
   tempo: {
     fontFamily: fontes.outfitExtraBold,
@@ -388,9 +329,6 @@ const styles = StyleSheet.create({
   recompensa: {
     ...tipografia.labelMd,
     color: cores.secondary,
-  },
-  barra: {
-    width: '100%',
   },
   mostrarBanquisa: {
     flexDirection: 'row',
