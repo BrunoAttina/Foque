@@ -191,10 +191,10 @@ export default function TelaSessao() {
   const restante = endAt !== null ? Math.max(0, endAt - agora) : 0;
 
   const compacta = alturaJanela < ALTURA_COMPACTA;
-  // Estimativa para o primeiro quadro: janela menos margens, pílula (43), rodapé (~82),
+  // Estimativa para o primeiro quadro: janela menos margens, pílula (43), rodapé numa linha (~56),
   // balão de 3 linhas (111), barra (16) e vãos. O onLayout do palco corrige em seguida.
   const estimativa =
-    alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 43 - 82 -
+    alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 43 - 56 -
     2 * (compacta ? espaco.sm : espaco.md) - 111 - 16 - 2 * espaco.sm;
   const larguraPalco = larguraJanela - 2 * espaco.lg;
   const comCena = !recolhida ? dividirPalcoComCena(alturaPalco ?? estimativa, larguraPalco) : null;
@@ -290,18 +290,21 @@ export default function TelaSessao() {
         ) : null}
       </View>
 
-      <View style={[styles.rodape, compacta && styles.rodapeCompacto]}>
+      {/* Regras à esquerda e "Desistir" à direita, numa linha só. */}
+      <View style={styles.rodape}>
         <View style={styles.regras}>
           <View style={styles.regra}>
-            <MaterialIcons name="check-circle" size={18} color={cores.mint} />
+            <MaterialIcons name="check-circle" size={16} color={cores.mint} />
             <Text style={styles.textoRegra}>Pode bloquear a tela.</Text>
           </View>
           <View style={styles.regra}>
-            <MaterialIcons name="warning" size={18} color={cores.tertiary} />
+            <MaterialIcons name="warning" size={16} color={cores.tertiary} />
             <Text style={styles.textoRegra}>Não saia nem feche o app: você perde o foco.</Text>
           </View>
         </View>
-        <Botao titulo="Desistir" icone="heart-broken" variante="secundario" onPress={() => cancelar('desistiu')} />
+        <View style={styles.desistir}>
+          <Botao titulo="Desistir" icone="heart-broken" variante="secundario" onPress={() => cancelar('desistiu')} />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -405,23 +408,25 @@ const styles = StyleSheet.create({
     color: cores.primary,
   },
   rodape: {
-    gap: espaco.sm + 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaco.md,
   },
-  rodapeCompacto: {
-    gap: espaco.sm,
+  regras: {
+    flex: 1,
+    gap: espaco.xs,
   },
   regra: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'flex-start',
     gap: espaco.xs,
   },
-  regras: {
-    gap: 2,
-    alignItems: 'center',
+  desistir: {
+    flexShrink: 0,
   },
   textoRegra: {
     ...tipografia.bodySm,
     color: cores.onSurfaceVariant,
+    flexShrink: 1,
   },
 });
