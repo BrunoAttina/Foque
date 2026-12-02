@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, AppState, BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../../components/BalaoFala';
@@ -36,6 +36,34 @@ const ALTURA_COMPACTA = 700;
 /** Diâmetro do cronômetro: cerca de um quarto da altura da janela, entre o mínimo e o máximo. */
 function tamanhoDoRelogio(alturaJanela: number) {
   return Math.min(RELOGIO_MAX, Math.max(RELOGIO_MIN, Math.round(alturaJanela * 0.23)));
+}
+
+/** Evita abrir a confirmação duas vezes (ex.: dois toques no voltar). */
+let perguntandoDesistencia = false;
+
+/** Pergunta antes de desistir: "Desistir" encerra a sessão sem pontos; "Continuar focando" fecha. */
+function confirmarDesistencia(desistir: () => void) {
+  if (perguntandoDesistencia) return;
+  perguntandoDesistencia = true;
+  const fechar = () => {
+    perguntandoDesistencia = false;
+  };
+  Alert.alert(
+    'Desistir do foco?',
+    'Se desistir agora, você perde o foco e não ganha pontos.',
+    [
+      { text: 'Continuar focando', style: 'cancel', onPress: fechar },
+      {
+        text: 'Desistir',
+        style: 'destructive',
+        onPress: () => {
+          fechar();
+          desistir();
+        },
+      },
+    ],
+    { cancelable: true, onDismiss: fechar },
+  );
 }
 
 function formatarTempo(ms: number) {
@@ -108,10 +136,10 @@ export default function TelaSessao() {
     return () => subscription.remove();
   }, [cancelar, concluir]);
 
-  // O botão voltar do Android encerra a sessão como desistência e mostra o resultado.
+  // O botão voltar do Android pergunta, como o "Desistir"; confirmando, encerra como desistência.
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      cancelar('desistiu');
+      confirmarDesistencia(() => cancelar('desistiu'));
       return true;
     });
     return () => subscription.remove();
@@ -259,7 +287,12 @@ export default function TelaSessao() {
           </View>
         </View>
         <View style={styles.desistir}>
-          <Botao titulo="Desistir" icone="heart-broken" variante="secundario" onPress={() => cancelar('desistiu')} />
+          <Botao
+            titulo="Desistir"
+            icone="heart-broken"
+            variante="secundario"
+            onPress={() => confirmarDesistencia(() => cancelar('desistiu'))}
+          />
         </View>
       </View>
     </SafeAreaView>

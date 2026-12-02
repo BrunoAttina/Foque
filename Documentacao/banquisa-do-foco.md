@@ -1,6 +1,6 @@
 # Banquisa do Foco
 
-> **Status:** implementado (2026-12-02). As reações "Força! 🐟" precisam da migration `0012_reacoes_forca.sql` aplicada no Supabase.
+> **Status:** implementado (2026-12-02), com a migration `0012_reacoes_forca.sql` aplicada no Supabase.
 
 Na tela da **sessão de foco** (a do temporizador), uma pequena cena animada com cara de jogo mostra a foca do usuário e as focas dos **amigos que estão focando agora**, juntas num bloco de gelo flutuante, a "banquisa". Cada foca faz uma animação ligada à tarefa dela. Tocar numa foca mostra o que ela está focando.
 
@@ -166,10 +166,10 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | T6 | Ninguém focando | Feito |
 | T7 | Animações de entrar e sair | Feito |
 | T8 | Arte final | Feito |
-| T9 | Reações — banco | Feito (`0012`, a aplicar no Supabase) |
+| T9 | Reações — banco | Feito (`0012`, aplicada) |
 | T10 | Reações — app | Feito |
 | T11 | Desempenho e bateria | Animações nativas e sem busca com a tela bloqueada. Falta testar com 12 focas num celular simples. |
-| T12 | Documentação e testes com @teste e @blambaa | Feito no emulador: cena, balão, chegada, queda na água, esconder e mostrar. Reações: testar depois da `0012`. |
+| T12 | Documentação e testes com @teste e @blambaa | Feito no emulador: cena, balão, chegada, queda na água, esconder e mostrar, e as reações nos dois sentidos (aviso "@teste mandou força!", "Força enviada ✓" ao segurar a foca, segunda reação na mesma sessão volta "repetida"). |
 
 ---
 
