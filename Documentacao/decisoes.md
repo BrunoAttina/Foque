@@ -78,6 +78,10 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-11-30 | **Mesmo e-mail = mesma conta:** o Supabase une a identidade Google à conta de e-mail e senha, e o app avisa "Contas unidas". | Decisão do dono. |
 | 2026-11-30 | O config plugin da biblioteca do Google **não** vai no `app.json` enquanto o app for só Android: sem opções, ele ativa a variante do Firebase e quebra a build. | A parte nativa do Android entra pela ligação automática. |
 | 2026-11-30 | **Banquisa do Foco** (planejada): cena na tela da sessão com os amigos focando, câmera a **50°**, técnica **2,5D** (imagens no ângulo da câmera, sem 3D no celular), até **12 focas** + "+N focando", atualização a cada **20 s**, balão com @, nível, tarefa, tempo e "Ver perfil", entrada e saída animadas, reações "Força! 🐟". Acessórios e cenários na cena ficam para depois. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Pedido do dono. 2,5D é mais leve e gasta menos bateria numa tela que fica aberta até 60 min. |
+| 2026-12-02 | **Banquisa do Foco implementada** no lugar do mascote, acima do relógio (que fica um pouco menor). Botão para esconder a cena, lembrado no aparelho; escondida, volta o mascote. Reações "Força! 🐟" já nesta versão (migration `0012`). Arte gerada por código no projeto arte-foque. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Decisões do dono sobre as questões em aberto do plano. |
+| 2026-12-02 | O balão da banquisa **não tem "Ver perfil"**, ao contrário do plano. | Abrir outra tela no meio do foco tiraria a pessoa da sessão; o perfil continua na aba Amigos. |
+| 2026-12-02 | Reação "Força!": uma por amigo a cada sessão de foco dele (única por remetente, destinatário e início do foco). Aviso só dentro do app, durante o foco de quem recebe; reações que chegam depois do foco são marcadas como vistas sem aviso. | Evita spam e notificação fora de hora. |
+| 2026-12-02 | As animações que tocam uma vez (cair na água, peixinho) são escondidas pelo app quando acabam. | A documentação do expo-image não diz se ele respeita o "toca uma vez" do WebP. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.
@@ -96,4 +100,4 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 - **Realtime no status de foco:** trocar a recarga a cada 30 s pelo Supabase Realtime.
 - **Status preso depois de cancelar offline:** se a pessoa cancela sem internet, os amigos a veem "focando" até o `fim_previsto` ou até a fila enviar a sessão. Avaliar se é aceitável.
 - **Relógio de quem vê:** o tempo restante é calculado com o relógio do aparelho de quem vê, comparado a horários do servidor. Um relógio adiantado ou atrasado mostra o tempo errado.
-- **Tamanho das artes:** os GIFs somam ~33 MB no app. Avaliar comprimir as artes ou baixar as aparências sob demanda. Os WebP animados da pasta de artes têm bordas mais suaves, mas são maiores (~43 MB).
+- **Tamanho das artes:** os GIFs somam ~33 MB no app, mais ~7 MB da Banquisa do Foco (WebP). Avaliar comprimir as artes ou baixar as aparências sob demanda. Os WebP animados da pasta de artes têm bordas mais suaves, mas são maiores (~43 MB).

@@ -51,6 +51,13 @@ export const falas = {
       'Gelo firme. Continua assim. 🧊',
       'Cada minuto conta. Literalmente: 1 ponto por minuto. 🐟',
     ]),
+  /** Sessão com a Banquisa do Foco aberta e nenhum amigo focando. */
+  banquisaVazia: () =>
+    sortear([
+      'Sozinha no gelo hoje. Chama um amigo! 🧊',
+      'Banquisa vazia. Foco em bando é mais gostoso. 🐟',
+      'Só eu e você no gelo. Melhor: zero distração. 👀',
+    ]),
   concluida: () =>
     sortear([
       'Olha só, você conseguiu! Tô quase orgulhosa. 🎉',

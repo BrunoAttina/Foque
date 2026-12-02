@@ -72,6 +72,7 @@ A migração para o Expo Router já foi feita: o entry point é `expo-router/ent
 | Tabela | Campos principais | Quem acessa (RLS) | Status |
 | --- | --- | --- | --- |
 | `profiles` | id do usuário, `username` (@) único, `aparencia` (a foca em uso) | Qualquer usuário logado lê; cada um altera só o próprio @. A aparência só muda pela função `definir_aparencia` | Criada (`0001`); `aparencia` na `0006` |
+| `reacoes_foco` | `remetente_id`, `destinatario_id`, `foco_inicio`, `criada_em`, `vista` | Cada um vê as que mandou e recebeu; escrita só por `mandar_forca` e `receber_forcas` | Criada (`0012`). Reações "Força! 🐟" da Banquisa do Foco |
 | `amizades` | `solicitante_id`, `destinatario_id`, `status` (pendente, aceita, recusada), `resposta_vista` | Cada um vê os pedidos em que participa; escrita só pelas funções de amizade | Criada (`0011`). Substitui `follows` (`0001`), que fica sem uso até ser apagada |
 | `progress` | user_id, `pontos_totais` | O próprio usuário e quem o segue leem; só funções do servidor alteram | Criada (`0001`) |
 | `tasks` | id, user_id (automático), nome, duração (15/30/45/60), `repete_diariamente`, `concluida_em` | Só o dono lê e altera | Criada (`0003`); repetição e durações fixas na `0009` |
@@ -116,6 +117,11 @@ Validações no servidor: duração de 1 a 240 min; fim não pode estar no futur
 - Contrato em `src/services/focoAtivo.ts`. `src/store/sessao.ts` publica ao iniciar e encerra ao concluir ou cancelar; sair da conta também encerra. Tudo em segundo plano.
 - A aba Amigos recarrega a lista ao abrir e a cada 30 s. O tempo decorrido e o restante são calculados no aparelho de quem vê.
 - Detalhes em [status-de-foco.md](status-de-foco.md).
+
+### Banquisa do Foco
+- Na tela da sessão, `useCenaBanquisa` (`src/components/banquisa/`) usa a mesma lista (`listarFocandoAgora`) a cada 20 s, junta os níveis (`niveis_de`) e as reações recebidas (`receber_forcas`). A lógica de quem entra e sai fica em `src/domain/banquisa.ts` (funções puras).
+- Arte em `assets/banquisa/` (WebP animado, ~7 MB). Reações na tabela `reacoes_foco` (migration `0012`).
+- Detalhes em [banquisa-do-foco.md](banquisa-do-foco.md).
 
 ## Autenticação no app
 - `src/store/auth.ts` ouve as mudanças de login do Supabase e guarda a sessão e o perfil (@).

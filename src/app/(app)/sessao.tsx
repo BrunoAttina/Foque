@@ -1,19 +1,25 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AppState, BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../../components/BalaoFala';
+import { AvisoForca } from '../../components/banquisa/AvisoForca';
+import { CenaBanquisa, PROPORCAO_CENA } from '../../components/banquisa/CenaBanquisa';
+import { useCenaBanquisa } from '../../components/banquisa/useCenaBanquisa';
 import { BarraProgresso } from '../../components/BarraProgresso';
 import { Botao } from '../../components/Botao';
 import { Mascote } from '../../components/Mascote';
 import { estadoTela } from '../../../modules/foco-tela';
 import { decidirRetorno, foiBloqueio } from '../../domain/bloqueio';
 import { falas, pts } from '../../domain/mensagens';
+import { nivelPorPontos } from '../../domain/pontos';
 import { emojiDaTarefa } from '../../domain/tarefas';
 import { registrarSessaoFinalizada } from '../../services/sincronizacao';
+import { useAparenciaAtual } from '../../store/aparencia';
 import { useAuth } from '../../store/auth';
+import { useBanquisa } from '../../store/banquisa';
 import { useSessao } from '../../store/sessao';
 import { cores, espaco, fontes, raio, tipografia } from '../../theme';
 
@@ -25,6 +31,10 @@ const MASCOTE_MIN = 56; // abaixo disso o mascote some para o relógio caber
 const VAO_PALCO = espaco.sm;
 /** Altura que o palco (mascote + relógio) ocupa quando há espaço para os tamanhos ideais. */
 const PALCO_MAX = MASCOTE_MAX + VAO_PALCO + RELOGIO_MAX;
+/** Com a Banquisa do Foco no lugar do mascote, o relógio fica um pouco menor. */
+const RELOGIO_MAX_CENA = 168;
+/** Abaixo desta altura a cena fica pequena demais: volta o mascote. */
+const CENA_MIN = 110;
 /** Janelas mais baixas que isso usam margens e vãos menores. */
 const ALTURA_COMPACTA = 700;
 
@@ -36,6 +46,25 @@ function dividirPalco(altura: number) {
   const relogio = Math.min(RELOGIO_MAX, Math.max(RELOGIO_MIN, Math.round(util * 0.62)));
   const sobra = Math.min(MASCOTE_MAX, Math.floor(util - relogio));
   return { mascote: sobra >= MASCOTE_MIN ? sobra : 0, relogio: Math.min(relogio, Math.max(0, Math.floor(altura))), vao };
+}
+
+/** Altura máxima do palco com a cena: a cena na largura toda, mais o relógio. */
+function palcoMaxComCena(largura: number) {
+  return Math.floor(largura / PROPORCAO_CENA) + VAO_PALCO + RELOGIO_MAX_CENA;
+}
+
+/**
+ * Divide a altura do palco entre a Banquisa do Foco e o relógio.
+ * cena 0: não cabe; quem chama volta ao mascote.
+ */
+function dividirPalcoComCena(altura: number, largura: number) {
+  const cenaIdeal = Math.floor(largura / PROPORCAO_CENA);
+  if (altura >= palcoMaxComCena(largura)) return { cena: cenaIdeal, relogio: RELOGIO_MAX_CENA, vao: VAO_PALCO };
+  const vao = espaco.xs;
+  const util = Math.max(0, altura - vao);
+  const relogio = Math.min(RELOGIO_MAX_CENA, Math.max(RELOGIO_MIN, Math.round(util * 0.4)));
+  const cena = Math.min(cenaIdeal, Math.floor(util - relogio));
+  return { cena: cena >= CENA_MIN ? cena : 0, relogio, vao };
 }
 
 function formatarTempo(ms: number) {
@@ -55,9 +84,17 @@ export default function TelaSessao() {
 
   const [agora, setAgora] = useState(() => Date.now());
   const [fala] = useState(() => falas.duranteSessao());
+  const [falaSozinha] = useState(() => falas.banquisaVazia());
+
+  // Banquisa do Foco: amigos focando, reações recebidas e a escolha de esconder a cena.
+  const banquisa = useCenaBanquisa();
+  const recolhida = useBanquisa((s) => s.recolhida);
+  const alternarBanquisa = useBanquisa((s) => s.alternar);
+  const aparencia = useAparenciaAtual();
+  const meuNivel = nivelPorPontos(useSessao((s) => s.pontosTotais));
 
   // Altura real do palco (mascote + relógio), medida no layout. Antes da primeira medida, uma estimativa.
-  const { height: alturaJanela } = useWindowDimensions();
+  const { height: alturaJanela, width: larguraJanela } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [alturaPalco, setAlturaPalco] = useState<number | null>(null);
 
@@ -159,9 +196,20 @@ export default function TelaSessao() {
   const estimativa =
     alturaJanela - insets.top - insets.bottom - (compacta ? 2 * espaco.md : 2 * espaco.lg) - 43 - 82 -
     2 * (compacta ? espaco.sm : espaco.md) - 111 - 16 - 2 * espaco.sm;
-  const palco = dividirPalco(Math.min(PALCO_MAX, alturaPalco ?? estimativa));
+  const larguraPalco = larguraJanela - 2 * espaco.lg;
+  const comCena = !recolhida ? dividirPalcoComCena(alturaPalco ?? estimativa, larguraPalco) : null;
+  const mostrarCena = !!comCena && comCena.cena > 0;
+  const palco = mostrarCena
+    ? { mascote: 0, ...comCena }
+    : { cena: 0, ...dividirPalco(Math.min(PALCO_MAX, alturaPalco ?? estimativa)) };
   const escala = palco.relogio / RELOGIO_MAX;
   const tamanhoTempo = Math.round(46 * escala);
+
+  // Amigos na cena agora (sem contar quem está saindo) e os que não couberam.
+  const amigosFocando =
+    banquisa.cena.focas.filter((f) => !f.saida).length + banquisa.cena.foraDaCena;
+  const sozinho = banquisa.cena.carregada && banquisa.cena.focas.length === 0 && banquisa.cena.foraDaCena === 0;
+  const forcaAgora = banquisa.forcas[0] ?? null;
 
   return (
     <SafeAreaView style={[styles.tela, compacta && styles.telaCompacta]}>
@@ -173,13 +221,28 @@ export default function TelaSessao() {
       </View>
 
       <View style={styles.centro}>
-        <BalaoFala texto={fala} />
+        <BalaoFala texto={mostrarCena && sozinho ? falaSozinha : fala} />
 
         {/* Palco: ocupa o que sobra entre o balão e a barra (até o tamanho ideal) e dita os tamanhos. */}
         <View
-          style={[styles.palco, { gap: palco.vao }]}
+          style={[
+            styles.palco,
+            { gap: palco.vao, maxHeight: recolhida ? PALCO_MAX : palcoMaxComCena(larguraPalco) },
+          ]}
           onLayout={(e) => setAlturaPalco(Math.round(e.nativeEvent.layout.height))}
         >
+          {mostrarCena && endAt !== null ? (
+            <CenaBanquisa
+              largura={larguraPalco}
+              altura={palco.cena}
+              cena={banquisa.cena}
+              niveis={banquisa.niveis}
+              agora={banquisa.agora}
+              minha={{ aparencia, tarefa: tarefa.nome, fimPrevisto: endAt, nivel: meuNivel }}
+              forcaRecebida={forcaAgora?.id ?? null}
+              onRecolher={alternarBanquisa}
+            />
+          ) : null}
           {palco.mascote > 0 ? <Mascote tamanho={palco.mascote} estado="focando" /> : null}
 
           <View
@@ -207,6 +270,24 @@ export default function TelaSessao() {
         <View style={styles.barra}>
           <BarraProgresso fracao={1 - restante / totalMs} />
         </View>
+
+        {recolhida ? (
+          <Pressable
+            onPress={alternarBanquisa}
+            accessibilityRole="button"
+            accessibilityLabel={`Mostrar a banquisa${amigosFocando > 0 ? `, ${amigosFocando} focando` : ''}`}
+            style={({ pressed }) => [styles.mostrarBanquisa, pressed && { opacity: 0.6 }]}
+          >
+            <MaterialIcons name="visibility" size={16} color={cores.primary} />
+            <Text style={styles.textoMostrar}>
+              Ver a banquisa{amigosFocando > 0 ? ` · ${amigosFocando} focando` : ''}
+            </Text>
+          </Pressable>
+        ) : null}
+
+        {forcaAgora ? (
+          <AvisoForca key={forcaAgora.id} username={forcaAgora.username} onFim={banquisa.dispensarForca} />
+        ) : null}
       </View>
 
       <View style={[styles.rodape, compacta && styles.rodapeCompacto]}>
@@ -307,6 +388,21 @@ const styles = StyleSheet.create({
   },
   barra: {
     width: '100%',
+  },
+  mostrarBanquisa: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaco.xs,
+    borderRadius: raio.full,
+    borderWidth: 1.5,
+    borderColor: cores.iceBorder,
+    backgroundColor: cores.surfaceContainerLowest,
+    paddingHorizontal: espaco.md,
+    paddingVertical: 6,
+  },
+  textoMostrar: {
+    ...tipografia.labelMd,
+    color: cores.primary,
   },
   rodape: {
     gap: espaco.sm + 4,
