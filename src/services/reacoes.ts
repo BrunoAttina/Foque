@@ -32,6 +32,8 @@ export interface ForcaRecebida {
   id: string;
   /** @ de quem mandou. */
   username: string;
+  /** Aparência do Foque de quem mandou (a "foto" do perfil), se deu para buscar. */
+  aparencia: string | null;
 }
 
 /**
@@ -42,10 +44,33 @@ export async function receberForcas(): Promise<ForcaRecebida[]> {
   try {
     const { data, error } = await supabase.rpc('receber_forcas');
     if (error) return [];
-    return ((data ?? []) as { id: string; username: string | null }[])
-      .filter((linha) => !!linha.username)
-      .map((linha) => ({ id: linha.id, username: linha.username as string }));
+    const linhas = ((data ?? []) as { id: string; username: string | null }[]).filter(
+      (linha): linha is { id: string; username: string } => !!linha.username,
+    );
+    const aparencias = await buscarAparencias(linhas.map((l) => l.username));
+    return linhas.map((linha) => ({
+      id: linha.id,
+      username: linha.username,
+      aparencia: aparencias[linha.username] ?? null,
+    }));
   } catch {
     return [];
+  }
+}
+
+/** Aparência de cada @ (para a carinha na lista). Sem conexão, volta vazio: a lista mostra a inicial. */
+async function buscarAparencias(usernames: string[]): Promise<Record<string, string>> {
+  const unicos = [...new Set(usernames)];
+  if (unicos.length === 0) return {};
+  try {
+    const { data, error } = await supabase.from('profiles').select('username, aparencia').in('username', unicos);
+    if (error) return {};
+    const resultado: Record<string, string> = {};
+    for (const p of (data ?? []) as { username: string | null; aparencia: string }[]) {
+      if (p.username) resultado[p.username] = p.aparencia;
+    }
+    return resultado;
+  } catch {
+    return {};
   }
 }

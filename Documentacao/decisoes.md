@@ -85,6 +85,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-02 | Tela de foco: nome da tarefa menor; o **cronômetro vem logo abaixo dele**, com o progresso num **anel em volta do círculo** (no lugar da barra reta); depois a fala do Foque e a banquisa. Regras à esquerda e "Desistir" à direita, numa linha. O anel é feito só com Views (duas metades que giram), sem biblioteca de SVG. | Pedido do dono, para ocupar menos espaço. Sem biblioteca nova, não precisa gerar o app de novo. |
 | 2026-12-02 | "Desistir" e o botão voltar do Android **pedem confirmação** antes de encerrar o foco. | Pedido do dono: evita desistir por engano. |
 | 2026-12-02 | Abaixo da banquisa, a lista das reações "Força!" recebidas no foco atual (além do aviso que aparece quando cada uma chega). A linha fica sempre, com um texto quando não há reações. | Pedido do dono. A linha fixa evita a cena mudar de tamanho no meio do foco. |
+| 2026-12-02 | Tela de foco **rola inteira**: a banquisa fica sempre na largura toda (não encolhe para caber), o cartão "Força dos amigos" (título, contador e uma linha por reação com a carinha de quem mandou) cresce com as reações, e as regras e o "Desistir" ficam no **final do conteúdo**, não fixos. | Pedido do dono: a banquisa estava pequena e a lista precisava de espaço para crescer. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.

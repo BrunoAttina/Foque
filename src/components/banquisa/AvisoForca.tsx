@@ -49,9 +49,6 @@ export function AvisoForca({ username, onFim }: { username: string; onFim: () =>
 
 const styles = StyleSheet.create({
   aviso: {
-    position: 'absolute',
-    alignSelf: 'center',
-    top: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: espaco.xs,
@@ -68,7 +65,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.16,
     shadowRadius: 14,
     elevation: 8,
-    zIndex: 3000,
   },
   peixe: {
     width: 32,

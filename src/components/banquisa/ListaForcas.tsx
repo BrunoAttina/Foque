@@ -1,94 +1,136 @@
 import { Image } from 'expo-image';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { textoHa } from '../../domain/focoAtivo';
-import { cores, espaco, raio, tipografia } from '../../theme';
+import { cores, espaco, fontes, raio, sombraCartao, tipografia } from '../../theme';
+import { Avatar } from '../Avatar';
 import { CENARIO_DA_BANQUISA } from './imagensBanquisa';
 import type { ForcaNaLista } from './useCenaBanquisa';
 
-/** Altura da lista (uma linha), para a tela reservar o espaço. */
-export const ALTURA_LISTA_FORCAS = 30;
+/** Por quanto tempo a reação que acabou de chegar fica destacada. */
+const DESTAQUE_MS = 15_000;
 
-/**
- * Reações "Força! 🐟" recebidas neste foco, abaixo da banquisa: uma pílula por amigo,
- * da mais nova para a mais antiga, rolando para o lado se não couberem.
- */
+/** Cartão "Força dos amigos": as reações "Força! 🐟" recebidas neste foco, da mais nova para a mais antiga. */
 export function ListaForcas({ recebidas, agora }: { recebidas: ForcaNaLista[]; agora: number }) {
   return (
-    <View
-      style={styles.area}
-      accessible
-      accessibilityLabel={
-        recebidas.length === 0
-          ? 'Nenhum amigo mandou força ainda.'
-          : `Força recebida de ${recebidas.map((f) => `@${f.username}`).join(', ')}`
-      }
-    >
-      <Image source={CENARIO_DA_BANQUISA.peixeReacao} style={styles.peixe} contentFit="contain" />
-      {recebidas.length === 0 ? (
-        <Text style={styles.vazio} numberOfLines={1}>
-          Nenhum amigo mandou força ainda.
+    <View style={styles.cartao}>
+      <View style={styles.cabecalho}>
+        <Image source={CENARIO_DA_BANQUISA.peixeReacao} style={styles.peixe} contentFit="contain" />
+        <Text style={styles.titulo} accessibilityRole="header">
+          Força dos amigos
         </Text>
-      ) : (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.pilulas}
-          style={styles.rolagem}
-        >
-          {recebidas.map((f) => (
-            <View key={f.id} style={styles.pilula}>
-              <Text style={styles.nome}>@{f.username}</Text>
-              <Text style={styles.quando}>{textoHa(agora - f.em)}</Text>
-            </View>
-          ))}
-        </ScrollView>
+        {recebidas.length > 0 ? (
+          <View style={styles.contador} accessibilityLabel={`${recebidas.length} reações`}>
+            <Text style={styles.textoContador}>{recebidas.length}</Text>
+          </View>
+        ) : (
+          <Text style={styles.vazio}>nenhuma ainda</Text>
+        )}
+      </View>
+
+      {recebidas.length === 0 ? null : (
+        <View style={styles.lista}>
+          {recebidas.map((f) => {
+            const nova = agora - f.em < DESTAQUE_MS;
+            return (
+              <View
+                key={f.id}
+                style={[styles.linha, nova && styles.linhaNova]}
+                accessible
+                accessibilityLabel={`@${f.username} mandou força, ${textoHa(agora - f.em)}`}
+              >
+                <Avatar username={f.username} aparencia={f.aparencia} tamanho={36} />
+                <View style={styles.textos}>
+                  <Text style={styles.nome} numberOfLines={1}>
+                    @{f.username}
+                  </Text>
+                  <Text style={styles.acao}>mandou força! 🐟</Text>
+                </View>
+                <Text style={[styles.quando, nova && styles.quandoNova]}>{textoHa(agora - f.em)}</Text>
+              </View>
+            );
+          })}
+        </View>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  area: {
+  cartao: {
     width: '100%',
-    height: ALTURA_LISTA_FORCAS,
+    backgroundColor: cores.surfaceContainerLowest,
+    borderRadius: raio.xl,
+    borderWidth: 1.5,
+    borderColor: cores.iceBorder,
+    padding: espaco.sm + 4,
+    gap: espaco.sm,
+    ...sombraCartao,
+  },
+  cabecalho: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: espaco.xs,
+    gap: espaco.sm,
   },
   peixe: {
-    width: 24,
+    width: 28,
+    height: 28,
+  },
+  titulo: {
+    fontFamily: fontes.outfitBold,
+    fontSize: 16,
+    lineHeight: 22,
+    color: cores.primary,
+    flex: 1,
+  },
+  contador: {
+    minWidth: 24,
     height: 24,
+    borderRadius: 12,
+    paddingHorizontal: 6,
+    backgroundColor: cores.amber,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoContador: {
+    ...tipografia.labelMd,
+    color: '#ffffff',
   },
   vazio: {
     ...tipografia.bodySm,
-    color: cores.onSurfaceVariant,
-    flexShrink: 1,
+    color: cores.outline,
   },
-  rolagem: {
-    flex: 1,
-  },
-  pilulas: {
+  lista: {
     gap: espaco.xs,
-    alignItems: 'center',
   },
-  pilula: {
+  linha: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: espaco.xs,
-    backgroundColor: cores.surfaceContainerLowest,
-    borderWidth: 1.5,
-    borderColor: cores.iceBorder,
-    borderRadius: raio.full,
-    paddingHorizontal: espaco.sm + 2,
-    paddingVertical: 3,
+    gap: espaco.sm,
+    borderRadius: raio.lg,
+    paddingHorizontal: espaco.sm,
+    paddingVertical: 6,
+    backgroundColor: cores.surfaceContainerLow,
+  },
+  linhaNova: {
+    backgroundColor: '#e3fbf0',
+  },
+  textos: {
+    flex: 1,
   },
   nome: {
-    ...tipografia.labelMd,
-    color: cores.primary,
+    ...tipografia.labelLg,
+    color: cores.onSurface,
   },
-  quando: {
+  acao: {
     ...tipografia.bodySm,
     color: cores.onSurfaceVariant,
+  },
+  quando: {
+    ...tipografia.labelMd,
+    color: cores.outline,
+  },
+  quandoNova: {
+    color: cores.secondary,
   },
 });

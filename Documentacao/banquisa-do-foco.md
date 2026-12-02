@@ -22,8 +22,8 @@ Objetivo: dar a sensação de "focar junto" e mais interação social, sem virar
 - Não roda 3D no celular: mais leve, menor e gasta menos bateria.
 
 ### Onde fica (decisão 1, 2026-12-02)
-- **No lugar do mascote.** Desde 2026-12-02 a ordem da tela é: nome da tarefa, cronômetro (com o anel de progresso), fala do Foque e a cena. A cena ocupa a largura da tela (proporção da janela 1040 × 700, cerca de 3:2) e o espaço que sobra até o rodapé.
-- Em telas baixas, a cena encolhe mantendo a proporção. Se ficasse com menos de 110 pontos de altura, volta o mascote.
+- **No lugar do mascote.** A ordem da tela é: nome da tarefa, cronômetro (com o anel de progresso), fala do Foque, a cena, o cartão **"Força dos amigos"** e, no fim, as regras e o botão "Desistir".
+- A cena ocupa **sempre a largura toda** (proporção da janela 1040 × 700, cerca de 3:2). A **tela inteira rola** quando o conteúdo não cabe (celular pequeno ou muitas reações); as regras e o "Desistir" ficam no final do conteúdo, não fixos.
 
 ### Não distrair (decisão 5, 2026-12-02)
 - **Sem som.** Movimentos calmos.
@@ -101,7 +101,12 @@ As mesmas palavras do emoji da tarefa (`emojiDaTarefa`) escolhem a animação (`
 - Um peixinho sobe da foca do amigo, e o botão vira **"Força enviada ✓"**.
 - Quem recebe vê um aviso discreto **dentro do app**, no topo da tela do foco: *"@teste mandou força!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da foca dele. Sem notificação push.
 - O aviso aparece mesmo com a cena escondida.
-- **Lista das reações recebidas** logo abaixo da cena (ou do mascote, se ela estiver escondida): uma pílula por amigo com o @ e há quanto tempo chegou (*"@teste · agora mesmo"*), da mais nova para a mais antiga, rolando para o lado se não couberem. Vale só para o foco atual. Sem reações: *"Nenhum amigo mandou força ainda."* (a linha fica sempre, para a cena não mudar de tamanho quando chega a primeira).
+- **Cartão "Força dos amigos"** logo abaixo da cena (ou do mascote, se ela estiver escondida), com as reações recebidas **neste foco**:
+  - título com o peixinho e um **contador** (bolinha laranja com o número);
+  - uma linha por reação, da mais nova para a mais antiga: a **carinha da foca** de quem mandou (a aparência dele), o **@**, *"mandou força! 🐟"* e há quanto tempo (*"agora mesmo"*, *"há 3 min"*);
+  - a reação que acabou de chegar fica **destacada em verde** por 15 segundos;
+  - sem reações, o cartão fica numa linha só: *"Força dos amigos · nenhuma ainda"*;
+  - com muitas reações, o cartão cresce e a tela rola.
 - **Limite:** uma reação por amigo a cada sessão de foco dele (o servidor garante). Mandar de novo na mesma sessão não gera outro aviso.
 - Reações que chegam depois que o foco de quem recebe acabou não aparecem (o aviso só faz sentido durante o foco).
 
@@ -136,7 +141,7 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | --- | --- |
 | Tabela `reacoes_foco` | `remetente_id`, `destinatario_id`, `foco_inicio` (início da sessão de quem recebe, de `focos_ativos`), `criada_em`, `vista`. Única por (remetente, destinatário, `foco_inicio`). RLS: cada um vê as que mandou e as que recebeu; escrita só pelas funções. |
 | `mandar_forca(p_destinatario)` | Só entre amigos e só se a pessoa está focando agora. Devolve `'enviada'` ou `'repetida'`. Erros: 42501 (não são amigos), 22023 (não está focando). |
-| `receber_forcas()` | Devolve as reações novas do foco atual de quem chama (`id`, `username`, `criada_em`) e marca todas as não vistas como vistas. |
+| `receber_forcas()` | Devolve as reações novas do foco atual de quem chama (`id`, `username`, `criada_em`) e marca todas as não vistas como vistas. O app busca em seguida a aparência de quem mandou (`profiles`), para a carinha no cartão. |
 
 ---
 
@@ -149,11 +154,11 @@ Tamanho: cerca de 7 MB no app (cada WebP fica abaixo de 200 KB).
 | `src/components/banquisa/FocaNaCena.tsx` | Uma foca: sombra, arte, chegada deslizando, passinhos, saída, peixinho da reação e a área de toque. |
 | `src/components/banquisa/BalaoFoca.tsx` | O balão ao tocar numa foca. |
 | `src/components/banquisa/AvisoForca.tsx` | O aviso "@x mandou força!" de quem recebe. |
-| `src/components/banquisa/ListaForcas.tsx` | A lista das reações recebidas neste foco, abaixo da cena. |
+| `src/components/banquisa/ListaForcas.tsx` | O cartão "Força dos amigos" com as reações recebidas neste foco, abaixo da cena. |
 | `src/components/banquisa/imagensBanquisa.ts` | Os `require` de toda a arte. |
 | `src/services/reacoes.ts` | `mandarForca` e `receberForcas`. |
 | `src/store/banquisa.ts` | Cena escondida ou não (fica no aparelho). |
-| `src/app/(app)/sessao.tsx` | Dá à cena o espaço entre a fala do Foque e o rodapé; troca para o mascote quando escondida. |
+| `src/app/(app)/sessao.tsx` | Tela que rola: cronômetro, fala, cena na largura toda (ou o mascote, escondida), reações e, no fim, regras e "Desistir". |
 
 ---
 
