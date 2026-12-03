@@ -45,7 +45,7 @@
 | RF-40 | As conquistas aparecem no Perfil do usuário e no perfil que os outros veem. | Alta | Implementado |
 | RF-41 | O usuário pode criar a conta ou entrar com a conta Google. Se já existe uma conta com o mesmo e-mail, as duas viram uma só e o app avisa. Ver [login-google.md](login-google.md). | Alta | Implementado (Android) |
 | RF-42 | Na tela da sessão de foco, uma cena animada (vista de cima, a 50°) mostra a foca do usuário e até 12 amigos focando agora, cada um com a animação da tarefa; tocar numa foca mostra o que ela está focando. A cena pode ser escondida. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Média | Implementado |
-| RF-43 | Quem está focando pode dar **+1 Ponto de Foco** para um amigo que também está focando, pela cena da sessão (uma vez por sessão do amigo). Quem recebe vê um aviso e só ganha o ponto se concluir o foco; ele soma à recompensa final. | Média | Implementado |
+| RF-43 | Quem está focando pode dar **+1 Ponto de Foco** para um amigo que também está focando, pela cena da sessão (uma vez por amigo a cada foco de quem recebe; sair e começar outro foco não libera mandar de novo). Quem recebe vê um aviso e só ganha o ponto se concluir o próprio foco, mesmo que quem deu desista do dele; o ponto soma à recompensa final. | Média | Implementado |
 | RF-44 | Conta nova vê um tutorial: apresentação de 4 telas com o Foque (pode pular e rever no Perfil) e um cartão "Primeiros passos" na aba Focar. Ver [tutorial.md](tutorial.md). | Média | Planejado |
 
 **Nota:** os pontos vêm do banco (`progress`) e são somados pela função `registrar_sessao` (migration `0002`). As tarefas ficam no banco (`tasks`, migration `0003`), com cópia no aparelho.

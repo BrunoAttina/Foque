@@ -32,7 +32,7 @@ Telas que a pessoa passa para o lado (ou com o botão **"Próximo"**), com bolin
 | 1 | Acenando | **"Eu sou o Foque. Vou te ajudar a focar 🦭"** | Escolha uma tarefa, larga o celular e eu fico de olho. |
 | 2 | Focando | **"Regra do Gelo Fino 🧊"** | A cada minuto de foco você ganha 1 ponto. Pode bloquear a tela e deixar o celular de lado, mas se sair do app, você perde o foco. |
 | 3 | Comemorando | **"Pontos viram moedas 🐟"** | Cada ponto vale 1 moeda. Os pontos sobem seu nível; as moedas compram novas aparências na Loja. Ainda tem conquistas para desbloquear. |
-| 4 | Cena da Banquisa | **"Foco é melhor em bando"** | Adicione amigos e veja quem está focando junto com você na Banquisa. Enquanto vocês focam, dá para dar **+1 Ponto de Foco** para cada amigo, uma vez por foco dele. Ele só ganha o ponto se terminar o foco, e o ponto soma à recompensa final. |
+| 4 | Cena da Banquisa | **"Foco é melhor em bando"** | Adicione amigos e veja quem está focando junto com você na Banquisa. Enquanto vocês focam, dá para dar **+1 Ponto de Foco** para cada amigo, uma vez por foco dele. Seu amigo só ganha o ponto se terminar o foco dele, e você só ganha os pontos que receber se terminar o seu. Os pontos recebidos somam à recompensa final. |
 
 - Na última tela, o botão vira **"Bora focar!"** e leva para a aba Focar.
 - Os textos seguem a personalidade do Foque (ver [roteiro-foque.md](roteiro-foque.md)), sem humilhar.

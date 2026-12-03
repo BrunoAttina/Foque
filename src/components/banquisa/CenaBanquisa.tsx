@@ -95,13 +95,14 @@ export function CenaBanquisa({
       const chave = `${foca.userId}|${foca.inicio}`;
       setPontos((atuais) => {
         const atual = atuais[chave]?.estado;
-        if (atual === 'enviando' || atual === 'enviado') return atuais;
+        if (atual === 'enviando' || atual === 'enviado' || atual === 'repetido') return atuais;
         return { ...atuais, [chave]: { estado: 'enviando', em: Date.now() } };
       });
       setSelecionada({ id: foca.userId, em: Date.now() });
       try {
-        await enviarPonto(foca.userId);
-        setPontos((atuais) => ({ ...atuais, [chave]: { estado: 'enviado', em: Date.now() } }));
+        // 'repetido': este foco do amigo já recebeu ponto seu (ex.: você saiu e começou outro foco).
+        const resultado = await enviarPonto(foca.userId);
+        setPontos((atuais) => ({ ...atuais, [chave]: { estado: resultado, em: Date.now() } }));
       } catch (e) {
         const erro = e instanceof ErroPonto ? e.message : 'Não deu para enviar o ponto.';
         setPontos((atuais) => ({ ...atuais, [chave]: { estado: 'erro', erro, em: Date.now() } }));

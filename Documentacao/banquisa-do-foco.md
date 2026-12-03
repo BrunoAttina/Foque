@@ -101,8 +101,9 @@ Quem está focando pode **dar +1 Ponto de Foco** para um amigo que está focando
 
 **Regras**
 - **Só entre amigos** e **os dois precisam estar focando** naquele momento.
-- **Uma vez para cada amigo** a cada sessão de foco dele (o servidor garante; tentar de novo volta "repetido", sem outro aviso).
-- Quem recebe **só ganha o ponto se concluir** aquele foco. Se desistir ou sair do app, os pontos recebidos naquele foco não valem.
+- **Uma vez para cada amigo a cada foco de quem recebe.** O limite vale para o foco de quem **recebe**, não de quem dá: se quem deu desistir, começar outro foco e tentar dar ponto de novo para a mesma pessoa (que continua no mesmo foco), o servidor recusa ("repetido") e o balão mostra *"Já deu ponto neste foco ✓"*, sem outro aviso. Só no **próximo foco de quem recebe** dá para mandar de novo.
+- Quem recebe **só ganha o ponto se concluir o próprio foco**. Se desistir ou sair do app, os pontos recebidos naquele foco não valem.
+- **O foco de quem deu não importa:** se quem deu desistir ou sair do app, o ponto que ele já deu continua valendo para quem recebeu.
 - O ponto **soma à recompensa final** do foco: um foco de 30 min com 2 pontos de amigos vale **32 pontos**. Como todo ponto, cada um vale também **1 moeda**.
 - Ele entra no histórico, no nível e nas conquistas como qualquer ponto do foco.
 

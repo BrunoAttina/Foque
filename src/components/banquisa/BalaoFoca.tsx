@@ -2,8 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { cores, espaco, raio, tipografia } from '../../theme';
 
-/** Estado do botão "Dar +1 ponto" do balão. */
-export type EstadoPonto = 'pode' | 'enviando' | 'enviado' | 'erro';
+/** Estado do botão "Dar +1 ponto" do balão. 'repetido': este foco do amigo já recebeu ponto seu. */
+export type EstadoPonto = 'pode' | 'enviando' | 'enviado' | 'repetido' | 'erro';
 
 export const LARGURA_BALAO = 172;
 
@@ -23,6 +23,8 @@ interface BalaoFocaProps {
 
 /** Balão de fala de uma foca da banquisa: quem é, o que está focando e quanto falta. */
 export function BalaoFoca({ titulo, tarefa, situacao, ponto, erro, onPonto, left, top, onMedir }: BalaoFocaProps) {
+  const feito = ponto === 'enviado' || ponto === 'repetido';
+  const travado = feito || ponto === 'enviando';
   return (
     <View
       style={[styles.balao, { left, top }]}
@@ -39,17 +41,19 @@ export function BalaoFoca({ titulo, tarefa, situacao, ponto, erro, onPonto, left
       {ponto ? (
         <Pressable
           onPress={ponto === 'pode' || ponto === 'erro' ? onPonto : undefined}
-          disabled={ponto === 'enviando' || ponto === 'enviado'}
+          disabled={travado}
           accessibilityRole="button"
-          accessibilityState={{ disabled: ponto === 'enviando' || ponto === 'enviado' }}
-          style={({ pressed }) => [
-            styles.botao,
-            ponto === 'enviado' && styles.botaoFeito,
-            pressed && styles.botaoApertado,
-          ]}
+          accessibilityState={{ disabled: travado }}
+          style={({ pressed }) => [styles.botao, feito && styles.botaoFeito, pressed && styles.botaoApertado]}
         >
-          <Text style={[styles.textoBotao, ponto === 'enviado' && styles.textoFeito]}>
-            {ponto === 'enviando' ? 'Enviando…' : ponto === 'enviado' ? 'Ponto enviado ✓' : 'Dar +1 ponto 🐟'}
+          <Text style={[styles.textoBotao, feito && styles.textoFeito]}>
+            {ponto === 'enviando'
+              ? 'Enviando…'
+              : ponto === 'enviado'
+                ? 'Ponto enviado ✓'
+                : ponto === 'repetido'
+                  ? 'Já deu ponto neste foco ✓'
+                  : 'Dar +1 ponto 🐟'}
           </Text>
         </Pressable>
       ) : null}

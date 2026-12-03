@@ -1,0 +1,53 @@
+# Testes pendentes
+
+Testes que ainda precisam ser feitos no app. Ao fazer um, marque com a data e o resultado, ou tire da lista.
+Contas de teste: **@teste** e **@blambaa** (amigos entre si).
+
+---
+
+## Pontos de Foco entre amigos
+Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de amigos". Os dois precisam estar focando ao mesmo tempo.
+
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| P1 | **Quem mandou desiste e tenta de novo:** A dá +1 ponto para B; A desiste do foco, começa outro e tenta dar ponto para B de novo (B continua no mesmo foco). | Recusado: o balão mostra "Já deu ponto neste foco ✓", sem peixinho e sem aviso para B. B continua com só 1 ponto de A neste foco. | Pendente |
+| P2 | **No próximo foco pode de novo:** depois do P1, B conclui o foco e começa outro; A dá ponto para B. | Aceito: "Ponto enviado ✓". | Pendente |
+| P3 | **Quem mandou desistir não tira o ponto:** A dá +1 ponto para B e depois desiste do próprio foco; B conclui o dele. | B ganha o ponto: recompensa do foco + 1 ponto e + 1 moeda. | Pendente no app (conferido só pelo servidor) |
+| P4 | **Quem recebeu desiste:** A dá ponto para B; B desiste. | B não ganha nada (0 pontos); o ponto de A não é contado. | Pendente no app (conferido só pelo servidor) |
+| P5 | **Tela de resultado com pontos de amigos:** B conclui um foco depois de receber 1 ou mais pontos. | Ganhos = minutos + pontos recebidos, a mesma soma nas moedas, e a linha "🐟 Inclui +N pts que seus amigos te deram". Nível e barra de progresso batem com o servidor depois de sincronizar. | Pendente |
+| P6 | **Vários amigos dando ponto** no mesmo foco (precisa de uma terceira conta). | Cartão "Pontos dos amigos" com uma linha por amigo, contador "+N", destaque verde no mais novo e a tela rolando. | Pendente |
+| P7 | **Quem não está focando** tenta dar ponto (ex.: abre o app sem iniciar foco). | Não tem como pela tela; pelo servidor, recusado com "Você não está focando". | Conferido no servidor em 2026-12-02 |
+
+---
+
+## Banquisa do Foco
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| B1 | Amigo **conclui** o foco com a cena aberta. | A foca dele comemora e some aos poucos. | Pendente |
+| B2 | **Mais de 12 amigos** focando. | 12 focas na cena e o aviso "+N focando". | Pendente (coberto só pelo teste da lógica) |
+| B3 | **Passinhos à toa** das focas dos amigos. | De vez em quando andam um pouco e voltam ao cantinho. | Pendente |
+| B4 | **Desempenho:** 12 focas num celular simples, foco de 60 min. | Sem travar e sem esquentar demais. | Pendente |
+
+---
+
+## Login com Google
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| G1 | Entrar com o Google usando o mesmo e-mail de uma conta de e-mail e senha (a do @blambaa; precisa entrar com essa conta Google no emulador). | Aviso "Contas unidas" e a mesma conta (pontos, amigos, moedas). | Pendente |
+
+---
+
+## Amizades
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| A1 | Aceitar e recusar pelos botões da tela de **notificações**. | O pedido some; quem pediu vê a resposta. | Pendente |
+| A2 | **Cancelar** um pedido enviado. | O pedido some para os dois. | Pendente |
+
+---
+
+## Sem internet
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| O1 | Concluir um foco sem internet e voltar a ter conexão. | Os pontos aparecem na hora e são confirmados pelo servidor quando a conexão volta. | Pendente |
+| O2 | Concluir um **foco diário** e apagar um foco de "uma vez" sem internet. | Fica pendente no aparelho e é enviado depois. | Pendente |
+| O3 | Abrir as abas Amigos, Loja e Perfil sem internet. | Mensagens de erro com "Tentar de novo", sem travar. | Pendente |
