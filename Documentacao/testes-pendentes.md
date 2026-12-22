@@ -33,7 +33,17 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 ## Login com Google
 | # | Teste | Resultado esperado | Situação |
 | --- | --- | --- | --- |
+| G2 | **Conta nova pelo Google:** entrar pela primeira vez com uma conta Google que não tem cadastro. | Escolher o @, depois a apresentação do tutorial, depois a aba Focar com o cartão "Primeiros passos". | Pendente |
 | G1 | Entrar com o Google usando o mesmo e-mail de uma conta de e-mail e senha (a do @blambaa; precisa entrar com essa conta Google no emulador). | Aviso "Contas unidas" e a mesma conta (pontos, amigos, moedas). | Pendente |
+
+---
+
+## Tutorial
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| T1 | Conta nova conclui um foco **de verdade** no app (não pela API). | O passo "Conclua um foco" fica feito ao voltar para a aba Focar. | Pendente |
+| T2 | Fechar o cartão com o "x" antes de completar, depois sair e entrar de novo. | O cartão não volta. | Pendente |
+| T3 | Apresentação num celular maior (ex.: Medium_phone). | Telas sem cortes, com o Foque e a Banquisa no tamanho normal. | Pendente |
 
 ---
 

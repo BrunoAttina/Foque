@@ -11,6 +11,7 @@ import { IMAGENS_FOQUE } from '../../../components/imagensFoque';
 import { type AparenciaId, dadosDaAparencia, ehAparencia } from '../../../domain/aparencias';
 import { falas, moedas as textoMoedas } from '../../../domain/mensagens';
 import { ErroLoja, type ItemLoja } from '../../../services/loja';
+import { marcarPasso } from '../../../services/tutorial';
 import { useAparenciaAtual, useAparencias } from '../../../store/aparencia';
 import { useAuth } from '../../../store/auth';
 import { useLoja } from '../../../store/loja';
@@ -37,6 +38,14 @@ export default function TelaLoja() {
     useCallback(() => {
       if (userId) carregar(userId);
     }, [userId, carregar]),
+  );
+
+  // Primeiros passos: "Conheça a Loja" (só enquanto o cartão está aberto).
+  const passosAbertos = useAuth((s) => s.perfil?.passosDispensadosEm === null);
+  useFocusEffect(
+    useCallback(() => {
+      if (passosAbertos) void marcarPasso('conhecer_loja');
+    }, [passosAbertos]),
   );
 
   const aparencias = itens.filter(

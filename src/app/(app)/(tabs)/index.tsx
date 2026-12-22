@@ -8,10 +8,12 @@ import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { Chip } from '../../../components/Chip';
 import { Mascote } from '../../../components/Mascote';
+import { CartaoPrimeirosPassos } from '../../../components/tutorial/CartaoPrimeirosPassos';
 import { falas } from '../../../domain/mensagens';
 import { emojiDaTarefa, feitaHoje, MISSOES_SUGERIDAS, TEMPO_PADRAO } from '../../../domain/tarefas';
 import { ErroTarefas } from '../../../services/tarefas';
 import { useSessao } from '../../../store/sessao';
+import { usePrimeirosPassos } from '../../../store/primeirosPassos';
 import { useTarefas } from '../../../store/tarefas';
 import { cartao, cores, espaco, raio, rotuloSecao, tipografia } from '../../../theme';
 
@@ -29,6 +31,8 @@ export default function TelaFocar() {
   useFocusEffect(
     useCallback(() => {
       setHoje(Date.now());
+      // Primeiros passos (contas novas): o servidor confere o que já foi feito.
+      void usePrimeirosPassos.getState().carregar();
     }, []),
   );
 
@@ -66,6 +70,8 @@ export default function TelaFocar() {
     <View style={styles.tela}>
       <CabecalhoApp />
       <ScrollView contentContainerStyle={styles.conteudo}>
+        <CartaoPrimeirosPassos />
+
         <View style={styles.mascote}>
           <BalaoFala texto={fala} />
           <Mascote tamanho={150} />

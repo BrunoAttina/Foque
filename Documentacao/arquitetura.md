@@ -72,6 +72,7 @@ A migração para o Expo Router já foi feita: o entry point é `expo-router/ent
 | Tabela | Campos principais | Quem acessa (RLS) | Status |
 | --- | --- | --- | --- |
 | `profiles` | id do usuário, `username` (@) único, `aparencia` (a foca em uso) | Qualquer usuário logado lê; cada um altera só o próprio @. A aparência só muda pela função `definir_aparencia` | Criada (`0001`); `aparencia` na `0006` |
+| `passos_tutorial` | `user_id`, `passo`, `feito_em` | Só o dono lê; escrita só por `marcar_passo` | Criada (`0014`). Passos do tutorial que só o app percebe (abrir a Loja). O perfil ganhou `tutorial_visto_em`, `passos_dispensados_em` e `passos_recompensa_em`. Ver [tutorial.md](tutorial.md) |
 | `pontos_de_amigos` | `remetente_id`, `destinatario_id`, `sessao_id`, `criado_em`, `visto`, `creditado` | Cada um vê os que deu e recebeu; escrita só por `enviar_ponto`, `receber_pontos` e `registrar_sessao` | Criada (`0013`), no lugar de `reacoes_foco` (`0012`). Pontos de Foco de amigos da Banquisa do Foco |
 | `amizades` | `solicitante_id`, `destinatario_id`, `status` (pendente, aceita, recusada), `resposta_vista` | Cada um vê os pedidos em que participa; escrita só pelas funções de amizade | Criada (`0011`). Substitui `follows` (`0001`), que fica sem uso até ser apagada |
 | `progress` | user_id, `pontos_totais` | O próprio usuário e quem o segue leem; só funções do servidor alteram | Criada (`0001`) |

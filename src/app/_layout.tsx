@@ -61,13 +61,19 @@ export default function RootLayout() {
   const logado = session !== null;
   // Logado, perfil já carregado e sem @: precisa escolher antes de usar o app.
   const precisaNome = logado && perfil !== undefined && !perfil?.username;
+  // Conta nova, já com @ e sem ter visto a apresentação: mostra o tutorial (Documentacao/tutorial.md).
+  const precisaTutorial = logado && !!perfil?.username && perfil.tutorialVistoEm === null;
 
   return (
     <>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.surface } }}>
-        <Stack.Protected guard={logado && !precisaNome}>
+        <Stack.Protected guard={logado && !precisaNome && !precisaTutorial}>
           <Stack.Screen name="(app)" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={precisaTutorial}>
+          <Stack.Screen name="tutorial" />
         </Stack.Protected>
 
         <Stack.Protected guard={precisaNome}>

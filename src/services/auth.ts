@@ -7,6 +7,10 @@ export interface Perfil {
   username: string | null;
   /** Aparência do Foque em uso, como está no servidor. */
   aparencia: string;
+  /** Quando viu (ou pulou) a apresentação do tutorial. null = mostrar. Ver Documentacao/tutorial.md. */
+  tutorialVistoEm: string | null;
+  /** Quando fechou o cartão de Primeiros passos. null = mostrar. */
+  passosDispensadosEm: string | null;
 }
 
 /** Converte erros do Supabase em mensagens para a pessoa. */
@@ -66,11 +70,28 @@ export async function sair(): Promise<void> {
 export async function buscarPerfil(userId: string): Promise<Perfil | null> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('id, username, aparencia')
+    .select('id, username, aparencia, tutorial_visto_em, passos_dispensados_em')
     .eq('id', userId)
     .maybeSingle();
-  if (error) throw new ErroAuth(mensagemDeErro(error));
-  return data;
+  if (!error) {
+    if (!data) return null;
+    return {
+      id: data.id,
+      username: data.username,
+      aparencia: data.aparencia,
+      tutorialVistoEm: data.tutorial_visto_em,
+      passosDispensadosEm: data.passos_dispensados_em,
+    };
+  }
+  // Banco ainda sem a migration 0014 (coluna inexistente): carrega como antes, sem tutorial.
+  if (error.code === '42703' || error.code === 'PGRST204') {
+    const antigo = await supabase.from('profiles').select('id, username, aparencia').eq('id', userId).maybeSingle();
+    if (antigo.error) throw new ErroAuth(mensagemDeErro(antigo.error));
+    if (!antigo.data) return null;
+    const visto = new Date(0).toISOString();
+    return { ...antigo.data, tutorialVistoEm: visto, passosDispensadosEm: visto };
+  }
+  throw new ErroAuth(mensagemDeErro(error));
 }
 
 export async function definirUsername(userId: string, username: string): Promise<void> {
