@@ -66,7 +66,7 @@ Como funciona a assinatura na Play:
 - O EAS cria e guarda a chave de envio na conta da Expo. Não tem arquivo de chave para perder.
 - O build roda na nuvem da Expo: não precisa do Android Studio, nem dos ~24 minutos de build local.
 - Plano gratuito da Expo: alguns builds por mês, com fila. Dá conta do que precisamos.
-- Precisa de uma **conta na Expo** (expo.dev). O Bruno cria e faz o login no terminal uma vez (`npx eas-cli@latest login`).
+- Precisa de uma **conta na Expo** (expo.dev). ✅ Já existe, e o terminal já está conectado a ela.
 - As variáveis do `.env.local` (endereço e chave pública do Supabase, ID do cliente Web do Google) não vão para o GitHub. Elas precisam ser cadastradas como **variáveis de ambiente do EAS**, com visibilidade "texto simples" ou "sensível". A chave `service_role` nunca entra.
 
 **Alternativa sem EAS:** gerar uma chave de envio local (`keytool`) e fazer o build com `./gradlew bundleRelease`. Funciona, mas o arquivo da chave e a senha precisam de cópia de segurança fora do computador. Se a chave se perder, é preciso pedir à Google para trocá-la.
@@ -244,7 +244,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 ## 13. Ordem de trabalho proposta
 
 1. **Agora, em paralelo:**
-   - **Bruno:** criar o app na Play Console (item 2), criar a conta na Expo, escolher o e-mail de contato e começar a juntar os 12 testadores.
+   - **Bruno:** criar o app na Play Console (item 2), escolher o e-mail de contato e começar a juntar os 12 testadores.
    - **Claude:** itens 3, 4 e 5 (código e migration `0015`) e textos do item 6.
 2. **Bruno:** aplicar a migration `0015`, ligar a confirmação de e-mail, publicar as páginas web e publicar a tela de consentimento do Google.
 3. **Claude:** primeiro build AAB pelo EAS e capturas de tela para a loja.
