@@ -100,7 +100,7 @@ Pela política da Google, um app que deixa criar conta precisa:
 ### 4.3 Na web
 - Página "Excluir conta do Foque", publicada junto com a política de privacidade (item 6).
 - Explica como excluir pelo app (Perfil → Excluir minha conta) e dá um **e-mail de contato** para quem não tem mais o app.
-- **[pendente]** Qual e-mail de contato usar? Pode ser um e-mail novo só para o Foque. Ele também aparece na ficha da loja, que a Play exige.
+- **E-mail de contato do Foque:** profbrunoattina@gmail.com. É o mesmo da conta na Play Console e vale para tudo: loja, política de privacidade e pedidos de exclusão.
 
 ---
 
@@ -201,7 +201,7 @@ No **Google Cloud Console**, projeto "Foque":
 | Imagem de destaque | 1024 × 500 | Claude monta com a arte do Foque e da Banquisa |
 | Capturas de tela | de 2 a 8, de celular | Claude tira no emulador: Focar, sessão com a Banquisa, resultado, Loja, Perfil |
 | Categoria | Produtividade | Bruno |
-| E-mail de contato | obrigatório | Bruno (o mesmo do item 4.3) |
+| E-mail de contato | obrigatório | profbrunoattina@gmail.com (item 4.3) |
 
 Sugestão de descrição curta: **"Cronômetro de foco com uma foca, amigos na Banquisa e pontos que viram moedas."** (78 caracteres)
 
@@ -244,7 +244,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 ## 13. Ordem de trabalho proposta
 
 1. **Agora, em paralelo:**
-   - **Bruno:** criar o app na Play Console (item 2), escolher o e-mail de contato e começar a juntar os 12 testadores.
+   - **Bruno:** criar o app na Play Console (item 2) e começar a juntar os 12 testadores.
    - **Claude:** itens 3, 4 e 5 (código e migration `0015`) e textos do item 6.
 2. **Bruno:** aplicar a migration `0015`, ligar a confirmação de e-mail, publicar as páginas web e publicar a tela de consentimento do Google.
 3. **Claude:** primeiro build AAB pelo EAS e capturas de tela para a loja.
@@ -259,7 +259,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 | # | Decisão | Sugestão |
 | --- | --- | --- |
 | D1 | Build pelo **EAS** ou local | EAS |
-| D2 | E-mail de contato do app (loja, política de privacidade, exclusão de conta) | um e-mail novo só para o Foque |
+| D2 | E-mail de contato do app (loja, política de privacidade, exclusão de conta) | ✅ decidido: profbrunoattina@gmail.com |
 | D3 | Foco feito **sem internet**: vale pontos? (item 5.1) | não vale pontos, fica só no histórico |
 | D4 | Onde publicar a política de privacidade e a página de exclusão | GitHub Pages (repositório público, ou um repositório público separado) |
 | D5 | Idade mínima | 13 anos |
