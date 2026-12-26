@@ -130,20 +130,16 @@ Os pontos da análise de segurança que precisam estar resolvidos antes de abrir
 ### 5.1 Pontos falsos
 **Problema:** o servidor aceita o horário de início e de fim que o app informa ao registrar um foco. Alguém mal-intencionado pode chamar a função direto e "concluir" focos que nunca fez, ganhando pontos e moedas.
 
-**Correção proposta:** o servidor passa a usar o horário que **ele mesmo** registrou.
-- `iniciar_foco` já grava o início no servidor (`focos_ativos`, com `sessao_id`).
-- `registrar_sessao` só aceita uma sessão **concluída** se:
-  - houver um foco iniciado no servidor com aquele `sessao_id`;
-  - já tiver passado pelo menos a duração do foco desde esse início (com alguns segundos de folga).
-- **Limite diário de pontos** como segunda proteção: no máximo 24 horas de foco somadas por dia.
+**Correção (decidida):** o servidor confere a sessão de dois jeitos, conforme a internet.
+- **Foco iniciado com internet:** `iniciar_foco` já grava o início no servidor (`focos_ativos`, com `sessao_id`). Para valer como concluída, `registrar_sessao` confere que já passou pelo menos a duração do foco desde esse início, com alguns segundos de folga. Quem estiver mentindo o horário não ganha os pontos.
+- **Foco feito sem internet:** vale pontos também (decisão D3). O servidor não tem como saber o horário de verdade, então confere só o que dá:
+  - o fim menos o início é pelo menos a duração;
+  - o fim não está no futuro;
+  - a sessão terminou há no máximo 7 dias;
+  - não se sobrepõe a outra sessão da mesma pessoa (essa regra já existe).
+- **Limite diário** para os dois casos: no máximo **12 horas de foco** valendo pontos por dia. O que passar disso fica no histórico, sem pontos.
 
-**Efeito colateral:** hoje um foco feito **sem internet** é enviado depois e vale pontos. Com a correção, ele não teria o início registrado no servidor.
-
-**[pendente]** Escolher uma das opções:
-- (a) foco sem internet do começo ao fim **não vale pontos** (fica no histórico, com um aviso);
-- (b) aceitar sem conferência, mas só até um limite por dia.
-
-Sugestão: **(a)**. É simples, e o foco já depende da internet para a Banquisa e os Pontos de Foco.
+**O que continua possível:** alguém que chame a função direto ainda consegue inventar focos "sem internet" até o limite diário. O estrago fica limitado a pontos e moedas do próprio jogo, sem dinheiro envolvido.
 
 ### 5.2 Confirmação de e-mail (Bruno, no Supabase)
 - Hoje dá para criar conta com qualquer e-mail, sem confirmar.
@@ -163,6 +159,16 @@ Sugestão: **(a)**. É simples, e o foco já depende da internet para a Banquisa
 - Conferir que a função `sao_amigos` e as regras de acesso (RLS) não deixam uma conta descobrir os amigos de outra.
 - Restringir para responder só sobre a própria conta.
 
+### 5.6 Repositório público
+O repositório no GitHub é público e vai continuar assim (decisão D4). Conferido em 2026-12-26:
+- **Nenhum segredo no repositório:** o `.env.local` não vai para o GitHub, e não há senhas, chaves nem o e-mail pessoal do Bruno, nem no histórico. O `.env.example` só tem valores de exemplo.
+- **Chave de assinatura:** fica fora do projeto (item 3.3), então não tem como ir para o GitHub por engano.
+- **As regras do servidor ficam visíveis:** qualquer pessoa lê as migrations e sabe exatamente o que as funções aceitam. Isso não é um problema se as regras estiverem certas, mas torna as correções deste item 5 mais importantes.
+- **Licença errada:** o arquivo `LICENSE` veio do modelo da Expo. Ele diz "MIT, Copyright 650 Industries (Expo)", ou seja, que o código é da Expo e que qualquer pessoa pode copiar e reusar tudo, **inclusive as artes do Foque e da Banquisa** que estão em `assets/`. Precisa ser trocado (decisão D8):
+  - **(a) Todos os direitos reservados:** o código fica visível, mas ninguém pode copiar nem publicar um app igual sem autorização. É o mais simples para um app que vai para a loja.
+  - **(b) Código MIT, artes reservadas:** o código pode ser reusado, mas a foca, a Banquisa e as outras artes continuam do Bruno.
+  - Sugestão: **(a)**. Se alguém publicar uma cópia do Foque na Play, uma licença clara ajuda a pedir a remoção.
+
 ---
 
 ## 6. Política de privacidade (Claude escreve, o Bruno publica)
@@ -181,9 +187,7 @@ A Play exige um link público. O texto, em português e simples, conta:
 - **como excluir a conta** (item 4) e o e-mail de contato;
 - idade mínima: **[pendente]** sugestão de 13 anos.
 
-**Onde publicar:** **[pendente]**
-- **GitHub Pages** do repositório, numa pasta `site/` com `privacidade.html` e `excluir-conta.html`. É grátis, mas exige um repositório público. Num repositório privado, o GitHub Pages só funciona em plano pago.
-- Se o repositório for privado, uma alternativa grátis é um repositório público separado, só com essas duas páginas.
+**Onde publicar (decidido):** **GitHub Pages** do próprio repositório, que é público. As páginas ficam na pasta `docs/` (`privacidade.html` e `excluir-conta.html`), e o Bruno liga o Pages em **Settings → Pages → Branch `main`, pasta `/docs`**. Os links ficam no formato `https://brunoattina.github.io/Foque/privacidade.html`.
 
 ---
 
@@ -203,7 +207,7 @@ No **Google Cloud Console**, projeto "Foque":
 
 - **Confirmação de e-mail** ligada (item 5.2).
 - **Projeto pausado:** no plano gratuito, o Supabase **pausa o projeto depois de 7 dias sem uso**, e o app para de funcionar até alguém reativar no painel. Durante o teste fechado, os testadores mantêm o projeto ativo.
-  - **[pendente]** Depois de publicado, ficar no gratuito e acompanhar, ou assinar o Pro (US$ 25 por mês)?
+  - **Decidido:** fica no plano gratuito por enquanto (D6). Se o projeto pausar, reativar no painel. Rever se o app crescer.
 - **URL do site e links de redirecionamento** (Authentication → URL Configuration): conferir se apontam para o app (`foque://`) e não para `localhost`.
 - **Modelos de e-mail** (confirmação e troca de senha) em português.
 
@@ -279,8 +283,9 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 | --- | --- | --- |
 | D1 | Build pelo **EAS** ou local | ✅ decidido: **local**, no computador do Bruno |
 | D2 | E-mail de contato do app (loja, política de privacidade, exclusão de conta) | ✅ decidido: profbrunoattina@gmail.com |
-| D3 | Foco feito **sem internet**: vale pontos? (item 5.1) | não vale pontos, fica só no histórico |
-| D4 | Onde publicar a política de privacidade e a página de exclusão | GitHub Pages (repositório público, ou um repositório público separado) |
-| D5 | Idade mínima | 13 anos |
-| D6 | Supabase depois de publicado: gratuito ou Pro | gratuito no começo, acompanhando o uso |
-| D7 | Confirmar a exclusão de conta digitando o @ | sim |
+| D3 | Foco feito **sem internet**: vale pontos? (item 5.1) | ✅ decidido: **vale pontos**, com as conferências e o limite diário do item 5.1 |
+| D4 | Onde publicar a política de privacidade e a página de exclusão | ✅ decidido: GitHub Pages do repositório, que é público e continua público (item 5.6) |
+| D5 | Idade mínima | **[pendente]** o Bruno perguntou sobre 10 anos. Abaixo de 13, o app entra nas regras da Play para apps infantis e precisa do consentimento dos pais (LGPD). Sugestão: 13 anos no lançamento |
+| D6 | Supabase depois de publicado: gratuito ou Pro | ✅ decidido: gratuito por enquanto |
+| D7 | Confirmar a exclusão de conta digitando o @ | ✅ decidido: sim |
+| D8 | Licença do repositório (item 5.6) | todos os direitos reservados |
