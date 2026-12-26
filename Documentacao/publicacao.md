@@ -1,6 +1,6 @@
 # Publicação na Google Play
 
-> **Status:** plano (2026-12-26), aguardando revisão. A conta de desenvolvedor na Play Console já foi criada e paga.
+> **Status:** plano revisado (2026-12-26), com todas as decisões tomadas. Em implementação. A conta de desenvolvedor na Play Console já foi criada e paga.
 
 Este documento lista tudo o que falta para o Foque sair na Google Play, em que ordem fazer e quem faz cada parte.
 
@@ -167,7 +167,7 @@ O repositório no GitHub é público e vai continuar assim (decisão D4). Confer
 - **Licença errada:** o arquivo `LICENSE` veio do modelo da Expo. Ele diz "MIT, Copyright 650 Industries (Expo)", ou seja, que o código é da Expo e que qualquer pessoa pode copiar e reusar tudo, **inclusive as artes do Foque e da Banquisa** que estão em `assets/`. Precisa ser trocado (decisão D8):
   - **(a) Todos os direitos reservados:** o código fica visível, mas ninguém pode copiar nem publicar um app igual sem autorização. É o mais simples para um app que vai para a loja.
   - **(b) Código MIT, artes reservadas:** o código pode ser reusado, mas a foca, a Banquisa e as outras artes continuam do Bruno.
-  - Sugestão: **(a)**. Se alguém publicar uma cópia do Foque na Play, uma licença clara ajuda a pedir a remoção.
+  - **Decidido (D8): (b).** O `LICENSE` foi trocado em 2026-12-26: o código é MIT em nome do Bruno, e as artes da pasta `assets/`, o personagem e o nome Foque têm todos os direitos reservados.
 
 ---
 
@@ -185,7 +185,7 @@ A Play exige um link público. O texto, em português e simples, conta:
 - **com quem compartilha:** os amigos aceitos veem o @, a aparência, o nível e o foco atual. Os dados ficam no **Supabase**, o servidor do app;
 - o que o app **não faz:** não vende dados, não tem anúncios e não usa rastreamento;
 - **como excluir a conta** (item 4) e o e-mail de contato;
-- idade mínima: **[pendente]** sugestão de 13 anos.
+- idade mínima: **13 anos** (decisão D5).
 
 **Onde publicar (decidido):** **GitHub Pages** do próprio repositório, que é público. As páginas ficam na pasta `docs/` (`privacidade.html` e `excluir-conta.html`), e o Bruno liga o Pages em **Settings → Pages → Branch `main`, pasta `/docs`**. Os links ficam no formato `https://brunoattina.github.io/Foque/privacidade.html`.
 
@@ -285,7 +285,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 | D2 | E-mail de contato do app (loja, política de privacidade, exclusão de conta) | ✅ decidido: profbrunoattina@gmail.com |
 | D3 | Foco feito **sem internet**: vale pontos? (item 5.1) | ✅ decidido: **vale pontos**, com as conferências e o limite diário do item 5.1 |
 | D4 | Onde publicar a política de privacidade e a página de exclusão | ✅ decidido: GitHub Pages do repositório, que é público e continua público (item 5.6) |
-| D5 | Idade mínima | **[pendente]** o Bruno perguntou sobre 10 anos. Abaixo de 13, o app entra nas regras da Play para apps infantis e precisa do consentimento dos pais (LGPD). Sugestão: 13 anos no lançamento |
+| D5 | Idade mínima | ✅ decidido: **13 anos**. Abaixo de 13, o app entraria nas regras da Play para apps infantis e precisaria do consentimento dos pais (LGPD). Abrir para crianças fica para o futuro. |
 | D6 | Supabase depois de publicado: gratuito ou Pro | ✅ decidido: gratuito por enquanto |
 | D7 | Confirmar a exclusão de conta digitando o @ | ✅ decidido: sim |
-| D8 | Licença do repositório (item 5.6) | todos os direitos reservados |
+| D8 | Licença do repositório (item 5.6) | ✅ decidido: código MIT, artes com todos os direitos reservados |
