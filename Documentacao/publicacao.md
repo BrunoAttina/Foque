@@ -52,7 +52,8 @@ A loja usa dois números:
 - **versão** (`version`), que a pessoa vê: começa em `1.0.0`;
 - **código da versão** (`versionCode`), um número inteiro que precisa subir a cada envio.
 
-O EAS controla o código da versão sozinho (`autoIncrement`), então não precisamos lembrar de aumentar.
+- O `versionCode` fica no `app.json` (`android.versionCode`), começando em `1`.
+- O roteiro de build (3.3) **aumenta o número sozinho** antes de gerar o arquivo da loja e mostra a versão que saiu. Assim não depende de alguém lembrar.
 
 ### 3.3 Arquivo AAB e chave de assinatura
 A Play aceita só arquivos **AAB**. Hoje o app sai como APK, assinado com a chave de depuração, que a loja recusa.
@@ -61,15 +62,33 @@ Como funciona a assinatura na Play:
 - **Chave de envio:** nós assinamos o AAB com ela antes de mandar.
 - **Chave do app:** a Google guarda e usa para assinar o que vai para os celulares ("Assinatura de apps do Google Play").
 
-**Proposta:** usar o **EAS Build**, o serviço da Expo recomendado pelo projeto.
-- Criar o `eas.json` com o perfil `production` (gera AAB) e o perfil `preview` (gera APK para testar).
-- O EAS cria e guarda a chave de envio na conta da Expo. Não tem arquivo de chave para perder.
-- O build roda na nuvem da Expo: não precisa do Android Studio, nem dos ~24 minutos de build local.
-- Plano gratuito da Expo: alguns builds por mês, com fila. Dá conta do que precisamos.
-- Precisa de uma **conta na Expo** (expo.dev). ✅ Já existe, e o terminal já está conectado a ela.
-- As variáveis do `.env.local` (endereço e chave pública do Supabase, ID do cliente Web do Google) não vão para o GitHub. Elas precisam ser cadastradas como **variáveis de ambiente do EAS**, com visibilidade "texto simples" ou "sensível". A chave `service_role` nunca entra.
+**Decisão:** o build é feito **no computador do Bruno**, sem o EAS da Expo.
 
-**Alternativa sem EAS:** gerar uma chave de envio local (`keytool`) e fazer o build com `./gradlew bundleRelease`. Funciona, mas o arquivo da chave e a senha precisam de cópia de segurança fora do computador. Se a chave se perder, é preciso pedir à Google para trocá-la.
+#### Chave de envio (Bruno, uma vez só)
+- O Bruno gera a chave no próprio terminal com o `keytool`, que vem com o Java do Android Studio. O comando pergunta a senha na hora, e a senha **não passa pelo Claude** nem fica em nenhum arquivo do projeto. O comando exato fica no roteiro de build.
+- A chave fica **fora do projeto**, numa pasta da conta do Windows (por exemplo `C:\Users\<usuário>\foque-chaves\foque-envio.jks`).
+- As senhas ficam no arquivo **`gradle.properties` global** do usuário (`C:\Users\<usuário>\.gradle\gradle.properties`), que não faz parte do projeto nem vai para o GitHub.
+- **Cópia de segurança obrigatória:**
+  - o arquivo `.jks` num lugar fora do computador, como Google Drive ou pen drive;
+  - a senha num gerenciador de senhas.
+- Se a chave se perder, o app não está perdido. A Play Console permite pedir uma **nova chave de envio** ("Integridade do app → Redefinir chave de envio"), mas isso leva alguns dias.
+
+#### Como o build usa a chave (Claude)
+- A pasta `android/` é gerada e não pode ser editada à mão. Então a configuração da assinatura entra por um **plugin de configuração** do próprio projeto (`plugins/assinaturaLoja.js`), registrado no `app.json`.
+- O plugin coloca no `android/app/build.gradle` uma configuração `release` que lê o caminho da chave e as senhas do `gradle.properties` global.
+- Se as senhas não estiverem lá, o build de release continua usando a chave de depuração, como hoje. Assim o APK de teste continua funcionando em qualquer computador.
+
+#### Roteiro de build da loja
+Um comando só, `npm run build:loja`, que:
+1. aumenta o `versionCode` no `app.json`;
+2. regenera a pasta `android/` do zero (`npx expo prebuild --clean --platform android`), para não sair com configuração velha;
+3. gera o AAB (`./gradlew bundleRelease`);
+4. confere que o AAB foi assinado com a chave de envio e não com a de depuração. Se foi com a de depuração, avisa com erro;
+5. mostra onde está o arquivo (`android/app/build/outputs/bundle/release/app-release.aab`) e o número da versão.
+
+Depois, o Bruno sobe o AAB à mão na Play Console e faz um commit da mudança do `versionCode`.
+
+As variáveis do `.env.local` (endereço e chave pública do Supabase, ID do cliente Web do Google) continuam funcionando como hoje, porque o build roda na mesma máquina.
 
 ### 3.4 Arquivos de configuração do Android
 A pasta `android/` é gerada (não vai para o GitHub). Tudo é configurado pelo `app.json`:
@@ -175,7 +194,7 @@ No **Google Cloud Console**, projeto "Foque":
 2. **Novo ID de cliente Android:**
    - O app baixado da loja é assinado pela chave da Google, que tem outro SHA-1.
    - Pegar o SHA-1 em **Play Console → Testar e lançar → Configuração → Integridade do app → Assinatura do app** e criar um cliente Android com o pacote `com.brunoattina.foque` e esse SHA-1.
-   - Com o EAS, cadastrar também o SHA-1 da chave de envio (`eas credentials` mostra), para o APK de teste funcionar.
+   - Cadastrar também o SHA-1 da **chave de envio** do Bruno (`keytool -list -v -keystore <arquivo .jks>` mostra), para o arquivo gerado no computador funcionar antes de passar pela loja.
    - Sem isso, o "Entrar com Google" falha no app da loja.
 
 ---
@@ -247,7 +266,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
    - **Bruno:** criar o app na Play Console (item 2) e começar a juntar os 12 testadores.
    - **Claude:** itens 3, 4 e 5 (código e migration `0015`) e textos do item 6.
 2. **Bruno:** aplicar a migration `0015`, ligar a confirmação de e-mail, publicar as páginas web e publicar a tela de consentimento do Google.
-3. **Claude:** primeiro build AAB pelo EAS e capturas de tela para a loja.
+3. **Bruno:** gerar a chave de envio (item 3.3). **Claude:** primeiro build AAB no computador e capturas de tela para a loja.
 4. **Bruno:** enviar o AAB para o teste fechado, preencher os formulários, cadastrar o SHA-1 da Google e convidar os testadores.
 5. 14 dias de teste, com as correções que aparecerem.
 6. Acesso de produção e lançamento.
@@ -258,7 +277,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 
 | # | Decisão | Sugestão |
 | --- | --- | --- |
-| D1 | Build pelo **EAS** ou local | EAS |
+| D1 | Build pelo **EAS** ou local | ✅ decidido: **local**, no computador do Bruno |
 | D2 | E-mail de contato do app (loja, política de privacidade, exclusão de conta) | ✅ decidido: profbrunoattina@gmail.com |
 | D3 | Foco feito **sem internet**: vale pontos? (item 5.1) | não vale pontos, fica só no histórico |
 | D4 | Onde publicar a política de privacidade e a página de exclusão | GitHub Pages (repositório público, ou um repositório público separado) |
