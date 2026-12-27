@@ -18,7 +18,7 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | 5b | Termos de uso, denunciar e bloquear (5.7) | Claude (o Bruno aplica a migration) | ✅ migration `0016` aplicada (2026-12-26) |
 | 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | ✅ no ar (2026-12-26): https://brunoattina.github.io/Foque/privacidade.html |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
-| 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | a fazer |
+| 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | em andamento: envio de e-mail, modelos em português e Site URL prontos (2026-12-27); falta ligar a confirmação de e-mail |
 | 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | ✅ textos, ícone, imagem de destaque e as 6 capturas da pasta `loja/` enviados pelo Bruno (2026-12-27) |
 | 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | em andamento |
 | 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | a fazer |

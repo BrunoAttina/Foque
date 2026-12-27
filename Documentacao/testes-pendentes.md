@@ -70,7 +70,8 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | L1 | **Entrar com Google** no APK com o pacote novo (`com.attina.foque`), depois de criar o cliente Android no Google Cloud. | Entra normalmente. | Pendente |
 | L2 | **Excluir a conta** de quem entrou com o Google. | Volta para a tela de entrada; entrar de novo com o Google cria uma conta nova, que pede o @. | Pendente (conta de e-mail e senha: ok em 2026-12-26) |
 | L3 | **Passar de 12 h de foco** no mesmo dia. | O foco entra no histórico, sem pontos. | Conferido só no banco local em 2026-12-26 |
-| L4 | **Esqueci minha senha até o fim:** pedir o código, digitar, criar a senha nova e entrar. Precisa do e-mail configurado no Supabase. | Entra na conta; a senha antiga não vale mais; outros aparelhos são desconectados. | Pendente (tela, envio e código errado: ok em 2026-12-26) |
+| L4 | **Esqueci minha senha até o fim:** pedir o código, digitar, criar a senha nova e entrar. Precisa do e-mail configurado no Supabase. | Entra na conta; a senha antiga não vale mais; outros aparelhos são desconectados. | OK em 2026-12-27, no APK release: e-mail recebido, código aceito, senha nova criada e entrada na conta. Falta conferir a saída nos outros aparelhos |
+| L6 | **Criar conta com a confirmação de e-mail ligada:** criar, tentar entrar antes de confirmar, abrir o link e entrar. | Antes de confirmar, avisa para procurar o link; o link abre a página "E-mail confirmado"; depois entra normalmente. | Pendente |
 | L5 | **Sair no meio da troca de senha**, depois do código e antes de salvar. | Volta para o login, sem entrar na conta. | Pendente |
 
 ---
