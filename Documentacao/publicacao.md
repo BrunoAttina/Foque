@@ -131,11 +131,11 @@ Os pontos da análise de segurança que precisam estar resolvidos antes de abrir
 **Problema:** o servidor aceita o horário de início e de fim que o app informa ao registrar um foco. Alguém mal-intencionado pode chamar a função direto e "concluir" focos que nunca fez, ganhando pontos e moedas.
 
 **Correção (decidida):** o servidor confere a sessão de dois jeitos, conforme a internet.
-- **Foco iniciado com internet:** `iniciar_foco` já grava o início no servidor (`focos_ativos`, com `sessao_id`). Para valer como concluída, `registrar_sessao` confere que já passou pelo menos a duração do foco desde esse início, com alguns segundos de folga. Quem estiver mentindo o horário não ganha os pontos.
+- **Foco iniciado com internet:** `iniciar_foco` já grava o início no servidor (`focos_ativos`, com `sessao_id`). Para valer como concluída, `registrar_sessao` confere que já passou pelo menos a duração do foco desde esse início, com alguns segundos de folga. O início fica na tabela `inicios_de_foco`, porque o app apaga o `focos_ativos` assim que o foco termina. Se o tempo ainda não passou, o erro é temporário e o app envia de novo depois: ninguém perde ponto por causa de internet lenta.
 - **Foco feito sem internet:** vale pontos também (decisão D3). O servidor não tem como saber o horário de verdade, então confere só o que dá:
   - o fim menos o início é pelo menos a duração;
   - o fim não está no futuro;
-  - a sessão terminou há no máximo 7 dias;
+  - a sessão começou há no máximo 48 horas (essa regra já existe);
   - não se sobrepõe a outra sessão da mesma pessoa (essa regra já existe).
 - **Limite diário** para os dois casos: no máximo **12 horas de foco** valendo pontos por dia. O que passar disso fica no histórico, sem pontos.
 
@@ -153,7 +153,7 @@ Os pontos da análise de segurança que precisam estar resolvidos antes de abrir
 - Desligar o `allowBackup` (item 3.4) para o login salvo não ser copiado em backups.
 
 ### 5.4 Pedidos de amizade em massa
-- Limitar quantos pedidos de amizade a mesma conta pode mandar por dia, por exemplo 30, na função `pedir_amizade`.
+- Limitar quantos pedidos de amizade a mesma conta pode mandar por dia, **30 a cada 24 horas**, na função `pedir_amizade`. Pedidos cancelados também contam.
 
 ### 5.5 Quem é amigo de quem
 - Conferir que a função `sao_amigos` e as regras de acesso (RLS) não deixam uma conta descobrir os amigos de outra.

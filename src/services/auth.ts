@@ -1,3 +1,4 @@
+import { descartarPendentes } from './filaSessoes';
 import { encerrarFocoAtivo } from './focoAtivo';
 import { sairDoGoogle } from './loginGoogle';
 import { supabase } from './supabase';
@@ -51,6 +52,11 @@ export async function cadastrar(email: string, senha: string, username: string):
     options: { data: { username } },
   });
   if (error) throw new ErroAuth(mensagemDeErro(error));
+  // Com a confirmação de e-mail ligada, um e-mail já cadastrado não dá erro:
+  // o Supabase devolve um usuário sem identidades e não envia nada.
+  if (!data.session && data.user?.identities?.length === 0) {
+    throw new ErroAuth('Já existe uma conta com esse e-mail.');
+  }
   return data.session !== null;
 }
 
@@ -65,6 +71,20 @@ export async function sair(): Promise<void> {
   await supabase.auth.signOut();
   // Quem entrou com Google: na próxima vez, a escolha de conta aparece de novo.
   await sairDoGoogle();
+}
+
+/**
+ * Apaga a conta e todos os dados dela no servidor (migration 0015) e sai do app.
+ * O servidor confere o @ de novo. Lança ErroAuth se não conseguir; nesse caso nada foi apagado.
+ */
+export async function excluirConta(userId: string, username: string): Promise<void> {
+  const { error } = await supabase.rpc('excluir_minha_conta', { p_username: username });
+  if (error?.code === '22023') throw new ErroAuth('O @ digitado não confere com o da sua conta.');
+  if (error) throw new ErroAuth('Não foi possível excluir a conta. Verifique sua conexão e tente de novo.');
+  await descartarPendentes(userId);
+  await sairDoGoogle();
+  // Só neste aparelho: no servidor a conta já não existe.
+  await supabase.auth.signOut({ scope: 'local' });
 }
 
 export async function buscarPerfil(userId: string): Promise<Perfil | null> {

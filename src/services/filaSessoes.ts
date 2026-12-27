@@ -78,6 +78,16 @@ export async function pontosPendentes(userId: string): Promise<number> {
   return linha?.total ?? 0;
 }
 
+/** Apaga as sessões que esperavam envio (conta excluída). Nunca lança. */
+export async function descartarPendentes(userId: string): Promise<void> {
+  try {
+    const db = await abrirBanco();
+    await db.runAsync('DELETE FROM fila_sessoes WHERE user_id = ?', userId);
+  } catch {
+    // Sem SQLite: não havia fila para limpar.
+  }
+}
+
 let envioEmAndamento: Promise<void> | null = null;
 
 /**
@@ -103,7 +113,8 @@ export function enviarPendentes(userId: string): Promise<void> {
           p_status: linha.status,
         });
         if (error && !ERROS_DEFINITIVOS.has(error.code ?? '')) {
-          return; // Sem conexão ou erro temporário: mantém na fila.
+          // Sem conexão ou erro temporário (P0001: o tempo do foco ainda não passou no servidor): mantém na fila.
+          return;
         }
         await db.runAsync('DELETE FROM fila_sessoes WHERE id = ?', linha.id);
       }

@@ -25,6 +25,7 @@ export default function AppLayout() {
       <Stack.Screen name="historico" options={{ headerShown: true, title: 'Histórico de focos' }} />
       <Stack.Screen name="conquistas" options={{ headerShown: true, title: 'Conquistas' }} />
       <Stack.Screen name="notificacoes" options={{ headerShown: true, title: 'Notificações de amizade' }} />
+      <Stack.Screen name="excluir-conta" options={{ headerShown: true, title: 'Excluir conta' }} />
       <Stack.Screen name="apresentacao" />
     </Stack>
   );

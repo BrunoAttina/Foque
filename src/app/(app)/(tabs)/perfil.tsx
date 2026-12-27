@@ -72,7 +72,13 @@ export default function TelaMeuPerfil() {
         <Botao titulo="Histórico de focos" icone="history" variante="secundario" onPress={() => router.push('/historico')} />
         <Botao titulo="Encontrar amigos" icone="person-add" variante="secundario" onPress={() => router.push('/amigos')} />
         <Botao titulo="Ver o tutorial" icone="school" variante="secundario" onPress={() => router.push('/apresentacao')} />
-        <Botao titulo="Sair da conta" icone="logout" variante="perigo" onPress={sair} />
+        <Botao titulo="Sair da conta" icone="logout" variante="secundario" onPress={sair} />
+        <Botao
+          titulo="Excluir minha conta"
+          icone="delete-forever"
+          variante="perigo"
+          onPress={() => router.push('/excluir-conta')}
+        />
       </ScrollView>
     </View>
   );

@@ -55,6 +55,8 @@ function erroDe(error: { code?: string; message?: string } | null): never {
     );
   }
   if (error?.code === '22023') throw new ErroAmizade('Esse pedido não está mais disponível.');
+  // Limite de pedidos por dia (migration 0015).
+  if (error?.code === 'P0001') throw new ErroAmizade('Você já enviou muitos pedidos hoje. Tente de novo amanhã.');
   throw new ErroAmizade(SEM_CONEXAO);
 }
 
