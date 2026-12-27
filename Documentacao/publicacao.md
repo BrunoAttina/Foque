@@ -11,11 +11,11 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | # | Etapa | Quem faz | Situação |
 | --- | --- | --- | --- |
 | 1 | Conta de desenvolvedor na Play Console | Bruno | ✅ feito |
-| 2 | Criar o app na Play Console | Bruno | a fazer |
+| 2 | Criar o app na Play Console | Bruno | ✅ (2026-12-26) |
 | 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ código pronto; falta o Bruno gerar a chave de envio |
-| 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | app ✅ (2026-12-26); falta a página web |
+| 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | ✅ (2026-12-26) |
 | 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada; falta ligar a confirmação de e-mail (5.2) |
-| 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | a fazer |
+| 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | ✅ no ar (2026-12-26): https://brunoattina.github.io/Foque/privacidade.html |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
 | 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | a fazer |
 | 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | a fazer |
@@ -159,6 +159,15 @@ Os pontos da análise de segurança que precisam estar resolvidos antes de abrir
 - Conferir que a função `sao_amigos` e as regras de acesso (RLS) não deixam uma conta descobrir os amigos de outra.
 - Restringir para responder só sobre a própria conta.
 
+### 5.7 Conteúdo criado por usuários (pendente)
+Conferido em 2026-12-26 na [política da Google](https://support.google.com/googleplay/android-developer/answer/9876937): conteúdo de usuário é o que uma pessoa cria e **pelo menos parte das outras** vê. No Foque, isso vale para o **@** e o **nome do foco**, que aparece para os amigos e, nas conquistas por foco, para qualquer pessoa com conta. Para esses apps a Google pede:
+- **Termos de uso** aceitos antes de criar conteúdo, dizendo o que é proibido;
+- **denunciar** pessoas e conteúdo dentro do app;
+- **bloquear** pessoas dentro do app;
+- alguém que olhe as denúncias e aja.
+
+Hoje o app **não tem** nada disso. Precisa estar pronto antes de pedir a produção.
+
 ### 5.6 Repositório público
 O repositório no GitHub é público e vai continuar assim (decisão D4). Conferido em 2026-12-26:
 - **Nenhum segredo no repositório:** o `.env.local` não vai para o GitHub, e não há senhas, chaves nem o e-mail pessoal do Bruno, nem no histórico. O `.env.example` só tem valores de exemplo.
@@ -209,7 +218,9 @@ No **Google Cloud Console**, projeto "Foque":
 - **Projeto pausado:** no plano gratuito, o Supabase **pausa o projeto depois de 7 dias sem uso**, e o app para de funcionar até alguém reativar no painel. Durante o teste fechado, os testadores mantêm o projeto ativo.
   - **Decidido:** fica no plano gratuito por enquanto (D6). Se o projeto pausar, reativar no painel. Rever se o app crescer.
 - **URL do site e links de redirecionamento** (Authentication → URL Configuration): conferir se apontam para o app (`foque://`) e não para `localhost`.
-- **Modelos de e-mail** (confirmação e troca de senha) em português.
+- **Modelos de e-mail** (confirmação e troca de senha) em português. O modelo **Reset password** precisa mostrar o código `{{ .Token }}`, que a pessoa digita no app ("Esqueci minha senha").
+- **URL do site** (Authentication → URL Configuration → Site URL): `https://brunoattina.github.io/Foque/email-confirmado.html`, para onde vai quem confirma o e-mail.
+- **SMTP próprio:** o e-mail padrão do Supabase é só para testes, com poucos envios por hora e apenas para e-mails da equipe do projeto. Sem um SMTP próprio, a confirmação de e-mail e a troca de senha não chegam aos usuários. Configurar **antes** de ligar a confirmação de e-mail.
 
 ---
 

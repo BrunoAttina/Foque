@@ -27,6 +27,19 @@ export function validarEmail(email: string): string | null {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? null : 'Informe um e-mail válido.';
 }
 
+/** O tamanho do código do e-mail é configurado no Supabase (de 6 a 10 dígitos). */
+export const CODIGO_MINIMO = 6;
+export const CODIGO_MAXIMO = 10;
+
+/** Deixa só os números do código (tira espaços de quem colou). */
+export function normalizarCodigo(texto: string): string {
+  return texto.replace(/\D/g, '');
+}
+
+export function validarCodigo(codigo: string): string | null {
+  return codigo.length >= CODIGO_MINIMO ? null : 'Digite o código completo que chegou no e-mail.';
+}
+
 export function validarSenha(senha: string): string | null {
   return senha.length >= SENHA_MINIMA ? null : `A senha deve ter pelo menos ${SENHA_MINIMA} caracteres.`;
 }

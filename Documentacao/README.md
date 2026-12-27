@@ -17,6 +17,7 @@
 | [banquisa-do-foco.md](banquisa-do-foco.md) | Banquisa do Foco: cena animada com os amigos focando na tela da sessão, balão e Pontos de Foco entre amigos |
 | [tutorial.md](tutorial.md) | Tutorial para contas novas: apresentação com o Foque e Primeiros passos (plano) |
 | [publicacao.md](publicacao.md) | Publicação na Google Play: o que falta, quem faz, ordem e decisões (plano) |
+| [prompt-loja.md](prompt-loja.md) | Prompt para criar os textos e as imagens da página na Google Play |
 | [testes-pendentes.md](testes-pendentes.md) | Lista dos testes que ainda precisam ser feitos no app |
 | [status-de-foco.md](status-de-foco.md) | Status "Focando agora": quem você segue vê quando você está focando |
 | [design.md](design.md) | Design system "Glacial Focus Game": cores, tipografia, formas e componentes |

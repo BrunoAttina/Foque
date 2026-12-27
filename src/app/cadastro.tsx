@@ -7,6 +7,7 @@ import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
 import { BotaoGoogle, SeparadorOu } from '../components/BotaoGoogle';
 import { Campo } from '../components/Campo';
+import { LinkPrivacidade } from '../components/LinkPrivacidade';
 import { Mascote } from '../components/Mascote';
 import { normalizarUsername, validarEmail, validarSenha, validarUsername } from '../domain/usuario';
 import { cadastrar, ErroAuth, usernameDisponivel } from '../services/auth';
@@ -120,6 +121,7 @@ export default function TelaCadastro() {
             onPress={() => router.replace('/entrar')}
             desativado={enviando}
           />
+          <LinkPrivacidade />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

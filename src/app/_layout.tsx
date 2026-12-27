@@ -27,6 +27,8 @@ export default function RootLayout() {
   const session = useAuth((s) => s.session);
   const perfil = useAuth((s) => s.perfil);
 
+  const recuperandoSenha = useAuth((s) => s.recuperandoSenha);
+
   const [fontesProntas, erroFontes] = useFonts({
     Outfit_600SemiBold,
     Outfit_700Bold,
@@ -58,7 +60,8 @@ export default function RootLayout() {
   // A splash continua visível até aqui.
   if (!fontesProntas && !erroFontes) return null;
 
-  const logado = session !== null;
+  // Trocando a senha esquecida: já há sessão, mas continua nas telas sem login até salvar.
+  const logado = session !== null && !recuperandoSenha;
   // Logado, perfil já carregado e sem @: precisa escolher antes de usar o app.
   const precisaNome = logado && perfil !== undefined && !perfil?.username;
   // Conta nova, já com @ e sem ter visto a apresentação: mostra o tutorial (Documentacao/tutorial.md).
@@ -83,6 +86,7 @@ export default function RootLayout() {
         <Stack.Protected guard={!logado}>
           <Stack.Screen name="entrar" />
           <Stack.Screen name="cadastro" />
+          <Stack.Screen name="recuperar-senha" />
         </Stack.Protected>
       </Stack>
     </>

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BalaoFala } from '../components/BalaoFala';
@@ -71,6 +71,15 @@ export default function TelaEntrar() {
             textContentType="password"
             onSubmitEditing={enviar}
           />
+          <Pressable
+            onPress={() => router.push('/recuperar-senha')}
+            disabled={enviando}
+            accessibilityRole="button"
+            hitSlop={12}
+            style={({ pressed }) => [styles.esqueci, pressed && { opacity: 0.6 }]}
+          >
+            <Text style={styles.textoEsqueci}>Esqueci minha senha</Text>
+          </Pressable>
 
           {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
@@ -115,6 +124,13 @@ const styles = StyleSheet.create({
   mascote: {
     alignItems: 'center',
     gap: espaco.xs,
+  },
+  esqueci: {
+    alignSelf: 'flex-end',
+  },
+  textoEsqueci: {
+    ...tipografia.labelLg,
+    color: cores.primary,
   },
   erro: {
     ...tipografia.bodySm,

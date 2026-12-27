@@ -26,6 +26,10 @@ function mensagemDeErro(erro: { code?: string; message: string }): string {
       return 'Já existe uma conta com esse e-mail.';
     case 'weak_password':
       return 'Essa senha é fraca. Tente uma mais longa.';
+    case 'same_password':
+      return 'Essa já é a sua senha atual. Escolha outra, ou volte e entre com ela.';
+    case 'otp_expired':
+      return 'Código errado ou vencido. Confira os números ou peça outro.';
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit':
       return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
@@ -63,6 +67,36 @@ export async function cadastrar(email: string, senha: string, username: string):
 export async function entrar(email: string, senha: string): Promise<void> {
   const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
   if (error) throw new ErroAuth(mensagemDeErro(error));
+}
+
+/**
+ * Esqueci minha senha, passo 1: envia um código para o e-mail.
+ * O servidor não conta se o e-mail tem conta ou não.
+ */
+export async function enviarCodigoDeRecuperacao(email: string): Promise<void> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+  if (error) throw new ErroAuth(mensagemDeErro(error));
+}
+
+/**
+ * Passo 2: confere o código. Se estiver certo, o Supabase já abre a sessão.
+ * Quem chama liga useAuth.recuperandoSenha antes, para o app não abrir sem a senha nova.
+ */
+export async function confirmarCodigoDeRecuperacao(email: string, codigo: string): Promise<void> {
+  const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: codigo, type: 'recovery' });
+  if (error) throw new ErroAuth(mensagemDeErro(error));
+}
+
+/** Passo 3: salva a senha nova e desconecta os outros aparelhos. */
+export async function definirNovaSenha(senha: string): Promise<void> {
+  const { error } = await supabase.auth.updateUser({ password: senha });
+  if (error) throw new ErroAuth(mensagemDeErro(error));
+  await supabase.auth.signOut({ scope: 'others' });
+}
+
+/** Desistiu depois do código e antes da senha nova: fecha a sessão aberta pelo código. */
+export async function abandonarRecuperacao(): Promise<void> {
+  await supabase.auth.signOut({ scope: 'local' });
 }
 
 export async function sair(): Promise<void> {

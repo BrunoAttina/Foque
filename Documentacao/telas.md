@@ -7,6 +7,7 @@
 | --- | --- | --- |
 | Entrar (`src/app/entrar.tsx`) | Login com e-mail e senha. O Foque recebe a pessoa com uma provocação. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
 | Cadastro (`src/app/cadastro.tsx`) | Criar conta com @, e-mail e senha. Avisa se o @ estiver em uso e se é preciso confirmar o e-mail. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
+| Esqueci minha senha (`src/app/recuperar-senha.tsx`) | Abre pelo link abaixo da senha, no Entrar. Três etapas na mesma tela: e-mail → código recebido por e-mail → senha nova. Ao salvar, entra na conta e desconecta os outros aparelhos. | Implementado; falta configurar o e-mail no Supabase |
 | Escolher @ (`src/app/escolher-nome.tsx`) | Para quem está logado sem @. Bloqueia o app até escolher. | Implementado |
 
 ### Abas (`src/app/(app)/(tabs)/`)
@@ -31,6 +32,7 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 | Conquistas (`conquistas.tsx`) | Todas as conquistas de uma pessoa: por foco (nível, contagem e barra até o próximo) e fixas por categoria. Do usuário logado, mostra também as que faltam, em cinza, com o progresso. Abre pelo "Ver todas" da seção Conquistas do Perfil ou do perfil de outro usuário. Ver [conquistas.md](conquistas.md). | Implementado |
 | Notificações de amizade (`notificacoes.tsx`) | Abre pelo sino da aba Amigos. **Pedidos recebidos** (foto, @, nível, Aceitar / Recusar) e **Respostas** aos pedidos enviados ("@fulano aceitou" / "@fulano recusou seu pedido de amizade"). Ao abrir, as respostas novas ficam vistas. | Implementado |
 | Perfil de usuário (`usuario/[username].tsx`) | @, foto, nível e conquistas (para todos); pontos e cartão "Focando agora" só para amigos. Botão conforme a relação: **"Adicionar amigo"**, "Pedido enviado · Cancelar", "Aceitar" / "Recusar" ou "Amigos" com **"Desfazer amizade"** (com confirmação). | Implementado |
+| Excluir conta (`excluir-conta.tsx`) | Abre pelo fim do Perfil. Mostra o que some, pede para digitar o próprio @ e confirma. Apaga tudo na hora. | Implementado |
 | Perguntas iniciais | O Foque coleta profissão e rotina do usuário. | Rascunho |
 
 ## Fluxo de navegação

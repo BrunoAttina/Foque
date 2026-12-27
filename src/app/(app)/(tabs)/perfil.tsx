@@ -6,6 +6,7 @@ import { Avatar } from '../../../components/Avatar';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { CartaoNivel } from '../../../components/CartaoNivel';
+import { LinkPrivacidade } from '../../../components/LinkPrivacidade';
 import { ResumoConquistas } from '../../../components/ResumoConquistas';
 import { tituloDoNivel } from '../../../domain/niveis';
 import { nivelPorPontos } from '../../../domain/pontos';
@@ -79,6 +80,7 @@ export default function TelaMeuPerfil() {
           variante="perigo"
           onPress={() => router.push('/excluir-conta')}
         />
+        <LinkPrivacidade />
       </ScrollView>
     </View>
   );

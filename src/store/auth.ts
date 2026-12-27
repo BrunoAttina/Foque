@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 import { buscarPerfil, type Perfil } from '../services/auth';
 import { sincronizar } from '../services/sincronizacao';
-import { supabase } from '../services/supabase';
+import { lerSessaoSalva, supabase } from '../services/supabase';
 import { useAmizades } from './amizades';
 import { useLoja } from './loja';
 import { useSessao } from './sessao';
@@ -27,12 +27,39 @@ function limparDadosLocais() {
   });
 }
 
+/** Último perfil e pontos vistos, para abrir o app sem internet. */
+interface CopiaLocal {
+  perfil: Perfil;
+  pontos: number;
+}
+
+const CHAVE_COPIA = 'foque-conta';
+
+function lerCopiaLocal(userId: string): CopiaLocal | null {
+  try {
+    const copia = JSON.parse(localStorage.getItem(CHAVE_COPIA) ?? 'null') as CopiaLocal | null;
+    return copia?.perfil?.id === userId ? copia : null;
+  } catch {
+    return null;
+  }
+}
+
+function salvarCopiaLocal() {
+  const { session, perfil } = useAuth.getState();
+  // Sem @ não guarda: sem internet, a pessoa não conseguiria escolher um.
+  if (!session || !perfil?.username || perfil.id !== session.user.id) return;
+  const copia: CopiaLocal = { perfil, pontos: useSessao.getState().pontosTotais };
+  localStorage.setItem(CHAVE_COPIA, JSON.stringify(copia));
+}
+
 interface AuthState {
   /** true até a sessão salva no aparelho ser lida pela primeira vez. */
   carregando: boolean;
   session: Session | null;
   /** undefined = ainda não carregado; null = sem perfil. */
   perfil: Perfil | null | undefined;
+  /** true enquanto "Esqueci minha senha" espera a senha nova: há sessão, mas o app não abre ainda. */
+  recuperandoSenha: boolean;
   /** Começa a ouvir mudanças de login. Retorna a função para parar. */
   iniciar: () => () => void;
   recarregarPerfil: () => Promise<void>;
@@ -47,8 +74,8 @@ export const useAuth = create<AuthState>((set, get) => {
     try {
       set({ perfil: await buscarPerfil(session.user.id) });
     } catch {
-      // Sem conexão: trata como sem perfil; a tela de @ permite tentar de novo.
-      set({ perfil: null });
+      // Sem conexão: usa a cópia do aparelho. Sem ela, a tela de @ permite tentar de novo.
+      set({ perfil: lerCopiaLocal(session.user.id)?.perfil ?? null });
     }
   }
 
@@ -56,18 +83,38 @@ export const useAuth = create<AuthState>((set, get) => {
     carregando: true,
     session: null,
     perfil: undefined,
+    recuperandoSenha: false,
 
     iniciar: () => {
-      // INITIAL_SESSION chega logo ao se inscrever, com a sessão salva no aparelho (ou null).
-      const { data } = supabase.auth.onAuthStateChange((evento, session) => {
+      // Quem já usou o app neste aparelho entra na hora, com ou sem internet. Com o acesso
+      // vencido e sem rede, o Supabase levaria uns 30 s tentando renovar antes de responder.
+      const salva = lerSessaoSalva();
+      const copia = salva && lerCopiaLocal(salva.user.id);
+      if (salva && copia) {
+        useSessao.setState({ pontosTotais: copia.pontos });
+        set({ session: salva, perfil: copia.perfil, carregando: false });
+      }
+
+      // true: abriu sem conseguir renovar o acesso; ao renovar, busca tudo de novo.
+      let esperandoRede = false;
+
+      // INITIAL_SESSION chega depois de o Supabase ler (e, se preciso, renovar) a sessão salva.
+      const { data } = supabase.auth.onAuthStateChange((evento, recebida) => {
         const inicial = evento === 'INITIAL_SESSION';
-        const mudouUsuario = get().session?.user.id !== session?.user.id;
+        // Veio null, mas a sessão continua guardada: faltou internet, a pessoa não saiu da conta.
+        const session = recebida ?? (inicial ? lerSessaoSalva() : null);
+        const voltouRede = esperandoRede && recebida !== null;
+        esperandoRede = inicial && session !== null && recebida === null;
+
+        const anterior = get().session?.user.id;
+        const mudouUsuario = anterior !== session?.user.id;
         set({ session });
+        if (!session) localStorage.removeItem(CHAVE_COPIA);
 
         // Só recarrega o perfil quando muda o usuário (não a cada renovação de token).
-        if (!inicial && !mudouUsuario) return;
-        if (!inicial) limparDadosLocais();
-        set({ perfil: undefined });
+        if (!inicial && !mudouUsuario && !voltouRede) return;
+        if (mudouUsuario && (!inicial || anterior)) limparDadosLocais();
+        if (mudouUsuario) set({ perfil: undefined });
 
         // Fora do callback: o Supabase recomenda não chamar a API dentro dele.
         setTimeout(async () => {
@@ -86,4 +133,12 @@ export const useAuth = create<AuthState>((set, get) => {
 
     recarregarPerfil: () => carregarPerfil(get().session),
   };
+});
+
+// Mantém a cópia do aparelho em dia com o que está na tela.
+useAuth.subscribe((estado, antes) => {
+  if (estado.perfil !== antes.perfil) salvarCopiaLocal();
+});
+useSessao.subscribe((estado, antes) => {
+  if (estado.pontosTotais !== antes.pontosTotais) salvarCopiaLocal();
 });
