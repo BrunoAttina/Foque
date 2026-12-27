@@ -21,7 +21,7 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | ✅ envio de e-mail, modelos em português, Site URL e confirmação de e-mail ligada e testada (2026-12-27). Antes do lançamento, rever o serviço de envio (item 8) |
 | 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | ✅ textos, ícone, imagem de destaque e as 6 capturas da pasta `loja/` enviados pelo Bruno (2026-12-27) |
 | 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | em andamento |
-| 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | a fazer |
+| 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | em andamento: faixa Alpha criada e 20 testadores cadastrados em 2026-12-27; falta enviar o link a eles |
 | 12 | Pedir o acesso de produção e publicar | Bruno | a fazer |
 
 A etapa mais demorada é a **11**. A Google exige que contas pessoais novas façam um teste fechado com pelo menos **12 testadores** usando o app por **14 dias seguidos** antes de publicar para todo mundo. As etapas 3 a 8 precisam estar prontas antes do teste começar, para que os testadores usem o app como ele vai ser publicado.
@@ -204,7 +204,7 @@ A Play exige um link público. O texto, em português e simples, conta:
 ## 7. Login com Google para todo mundo (Bruno)
 
 No **Google Cloud Console**, projeto "Foque":
-1. **Tela de consentimento OAuth → Publicar app.** Hoje ela está "em teste", e só os e-mails cadastrados como testadores conseguem entrar com o Google. Como o app pede só nome, e-mail e foto, a publicação não deve precisar de revisão da Google.
+1. ✅ **Tela de consentimento OAuth → Publicar app** (publicada em 2026-12-27). Antes, em **Branding**, foi preciso preencher a página inicial, a política de privacidade, os termos e o domínio autorizado `brunoattina.github.io`. O logotipo ficou vazio de propósito: com ele, a Google exige a verificação do app.
 2. **Novo ID de cliente Android:**
    - O app baixado da loja é assinado pela chave da Google, que tem outro SHA-1.
    - Pegar o SHA-1 em **Play Console → Testar e lançar → Configuração → Integridade do app → Assinatura do app** e criar um cliente Android com o pacote `com.attina.foque` e esse SHA-1.

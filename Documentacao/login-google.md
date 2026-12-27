@@ -21,7 +21,7 @@ A pessoa pode criar a conta ou entrar no Foque com a conta Google, além de e-ma
 ## Configuração (fora do código)
 | Onde | O quê |
 | --- | --- |
-| Google Cloud Console | Projeto "Foque", tela de consentimento OAuth (tipo Externo; em teste, só os usuários de teste cadastrados entram). Dois IDs de cliente OAuth: **Aplicativo da Web** (usado pelo Supabase e pelo app) e **Android** (pacote `com.attina.foque` + SHA-1 da chave que assina o app). |
+| Google Cloud Console | Projeto "Foque", tela de consentimento OAuth (tipo Externo; publicada em 2026-12-27, qualquer conta Google entra). Dois IDs de cliente OAuth: **Aplicativo da Web** (usado pelo Supabase e pelo app) e **Android** (pacote `com.attina.foque` + SHA-1 da chave que assina o app). |
 | Supabase → Authentication → Providers → Google | Ativado, com o Client ID e o Client Secret do cliente **Web**. Em "Client IDs autorizados": o do Web primeiro, depois o do Android. |
 | `.env.local` (fora do Git) | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` = Client ID do cliente **Web**. Não é secreto. O Client Secret fica só no painel do Supabase. |
 
@@ -35,4 +35,4 @@ A pessoa pode criar a conta ou entrar no Foque com a conta Google, além de e-ma
 
 ## Em aberto
 - **Entrar com Apple** e Google no iPhone, quando houver versão iOS.
-- Tela de consentimento do Google em produção (publicar o app no Google Cloud) antes de abrir para o público.
+- Cadastrar no Google Cloud o SHA-1 da chave de assinatura da Play (novo cliente Android) e testar o login no app instalado pela loja.
