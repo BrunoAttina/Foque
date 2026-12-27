@@ -2,7 +2,7 @@
 
 O @ e o nome dos focos são escritos pelos usuários e vistos por outras pessoas. Para apps assim, a Google Play exige termos aceitos antes, um jeito de denunciar, um jeito de bloquear e alguém que cuide das denúncias ([política](https://support.google.com/googleplay/android-developer/answer/9876937)).
 
-**Status:** código pronto (2026-12-26). Falta aplicar a migration `0016_termos_denuncias_bloqueios.sql`.
+**Status:** implementado. Migration `0016_termos_denuncias_bloqueios.sql` aplicada (2026-12-26).
 
 ## Termos de uso
 - Página pública: `docs/termos.html` (https://brunoattina.github.io/Foque/termos.html).

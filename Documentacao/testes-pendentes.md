@@ -76,13 +76,13 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 ---
 
 ## Termos, denúncia e bloqueio
-Precisa da migration `0016`. Ver [moderacao.md](moderacao.md).
+Ver [moderacao.md](moderacao.md).
 
 | # | Teste | Resultado esperado | Situação |
 | --- | --- | --- | --- |
-| M1 | Abrir o app com uma conta antiga. | Aparece a tela de termos uma vez; depois de aceitar, o app abre normalmente. | Pendente (visual: ok em 2026-12-26) |
-| M2 | Criar conta com e-mail, com e sem marcar o aceite. | Sem marcar, avisa e não cria. Marcando, cria e não pede os termos de novo. | Pendente |
+| M1 | Abrir o app com uma conta antiga. | Aparece a tela de termos uma vez; depois de aceitar, o app abre normalmente. | OK em 2026-12-26 |
+| M2 | Criar conta com e-mail, com e sem marcar o aceite. | Sem marcar, avisa e não cria. Marcando, cria e não pede os termos de novo. | OK em 2026-12-26 |
 | M3 | Entrar com o Google numa conta nova. | Termos → escolher @ → tutorial. | Pendente |
-| M4 | Bloquear um amigo e procurar um pelo outro nas duas contas. | Nenhum dos dois encontra o outro; a amizade some das duas listas. | Conferido só no banco local em 2026-12-26 |
-| M5 | Desbloquear em Perfil → Pessoas bloqueadas. | A pessoa volta à busca, sem a amizade. | Conferido só no banco local em 2026-12-26 |
-| M6 | Denunciar com e sem "Bloquear também". | A denúncia aparece em `privado.denuncias_abertas`. | Conferido só no banco local em 2026-12-26 |
+| M4 | Bloquear um amigo e procurar um pelo outro nas duas contas. | Nenhum dos dois encontra o outro; a amizade some das duas listas. | OK em 2026-12-26 (no app com uma conta e pela API com a outra) |
+| M5 | Desbloquear em Perfil → Pessoas bloqueadas. | A pessoa volta à busca, sem a amizade. | OK em 2026-12-26 |
+| M6 | Denunciar com e sem "Bloquear também". | A denúncia aparece em `privado.denuncias_abertas`. | Envio com bloqueio: ok em 2026-12-26. Falta ver a denúncia no painel |

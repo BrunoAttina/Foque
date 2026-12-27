@@ -15,11 +15,11 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ código pronto; falta o Bruno gerar a chave de envio |
 | 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | ✅ (2026-12-26) |
 | 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada; falta ligar a confirmação de e-mail (5.2) |
-| 5b | Termos de uso, denunciar e bloquear (5.7) | Claude (o Bruno aplica a migration) | código pronto; falta aplicar a migration `0016` |
+| 5b | Termos de uso, denunciar e bloquear (5.7) | Claude (o Bruno aplica a migration) | ✅ migration `0016` aplicada (2026-12-26) |
 | 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | ✅ no ar (2026-12-26): https://brunoattina.github.io/Foque/privacidade.html |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
 | 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | a fazer |
-| 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | textos e ícone prontos para revisar (`loja/`); faltam a imagem de destaque e as capturas |
+| 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | nome, descrição curta e ícone aprovados; descrição completa e imagem de destaque para revisar (`loja/`); faltam as capturas |
 | 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | a fazer |
 | 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | a fazer |
 | 12 | Pedir o acesso de produção e publicar | Bruno | a fazer |
@@ -167,7 +167,7 @@ Conferido em 2026-12-26 na [política da Google](https://support.google.com/goog
 - **bloquear** pessoas dentro do app;
 - alguém que olhe as denúncias e aja.
 
-**Feito em 2026-12-26** (migration `0016`, a aplicar): termos com aceite, denunciar, bloquear e as ferramentas para cuidar das denúncias. Ver [moderacao.md](moderacao.md). O Bruno precisa olhar as denúncias com frequência.
+**Feito em 2026-12-26** (migration `0016`, aplicada): termos com aceite, denunciar, bloquear e as ferramentas para cuidar das denúncias. Ver [moderacao.md](moderacao.md). O Bruno precisa olhar as denúncias com frequência.
 
 ### 5.6 Repositório público
 O repositório no GitHub é público e vai continuar assim (decisão D4). Conferido em 2026-12-26:

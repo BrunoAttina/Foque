@@ -3,16 +3,10 @@
 ## Nome do app (até 30)
 
 1. Foque
-2. Foque: foco com uma foca
-3. Foque: cronômetro de foco
 
 ## Descrição curta (até 80)
 
-1. Escolha uma tarefa, largue o celular e foque na companhia de uma foca.
-2. Cronômetro de foco com uma foca irônica. Saiu do app? O gelo quebra.
-3. Largue o celular, termine seus focos e suba de nível com uma foca.
-4. Foque nos estudos ou no trabalho, por conta própria ou com os amigos.
-5. De 15 a 60 minutos longe do celular. A foca está de olho, humano.
+1. Escolha uma tarefa, largue o celular e foque na companhia do Foque.
 
 ## Descrição completa (de 1200 a 2000)
 

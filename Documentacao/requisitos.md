@@ -47,8 +47,8 @@
 | RF-42 | Na tela da sessão de foco, uma cena animada (vista de cima, a 50°) mostra a foca do usuário e até 12 amigos focando agora, cada um com a animação da tarefa; tocar numa foca mostra o que ela está focando. A cena pode ser escondida. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Média | Implementado |
 | RF-43 | Quem está focando pode dar **+1 Ponto de Foco** para um amigo que também está focando, pela cena da sessão (uma vez por amigo a cada foco de quem recebe; sair e começar outro foco não libera mandar de novo). Quem recebe vê um aviso e só ganha o ponto se concluir o próprio foco, mesmo que quem deu desista do dele; o ponto soma à recompensa final. | Média | Implementado |
 | RF-44 | Conta nova vê um tutorial: apresentação de 4 telas com o Foque (pode pular e rever no Perfil) e um cartão "Primeiros passos" na aba Focar. Ver [tutorial.md](tutorial.md). | Média | Implementado |
-| RF-45 | Para usar o app, a pessoa aceita os Termos de Uso e confirma ter 13 anos ou mais. Ver [moderacao.md](moderacao.md). | Alta | Implementado; falta aplicar a migration `0016` |
-| RF-46 | O usuário pode denunciar e bloquear outra pessoa pelo perfil dela, e desbloquear pelo próprio Perfil. Ver [moderacao.md](moderacao.md). | Alta | Implementado; falta aplicar a migration `0016` |
+| RF-45 | Para usar o app, a pessoa aceita os Termos de Uso e confirma ter 13 anos ou mais. Ver [moderacao.md](moderacao.md). | Alta | Implementado |
+| RF-46 | O usuário pode denunciar e bloquear outra pessoa pelo perfil dela, e desbloquear pelo próprio Perfil. Ver [moderacao.md](moderacao.md). | Alta | Implementado |
 
 **Nota:** os pontos vêm do banco (`progress`) e são somados pela função `registrar_sessao` (migration `0002`). As tarefas ficam no banco (`tasks`, migration `0003`), com cópia no aparelho.
 

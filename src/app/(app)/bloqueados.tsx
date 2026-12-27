@@ -63,12 +63,14 @@ export default function TelaBloqueados() {
       {pessoas?.length === 0 ? <Text style={styles.vazio}>Você não bloqueou ninguém. 🐟</Text> : null}
 
       {pessoas?.map((pessoa) => (
-        <View key={pessoa.id} style={[cartao, styles.linha]}>
-          <Avatar username={pessoa.username ?? '?'} aparencia={pessoa.aparencia} tamanho={44} />
-          <Text style={styles.username} numberOfLines={1}>
-            {/* Sem @ enquanto a pessoa não escolhe outro. */}
-            {pessoa.username ? `@${pessoa.username}` : 'Sem nome'}
-          </Text>
+        <View key={pessoa.id} style={[cartao, styles.pessoa]}>
+          <View style={styles.linha}>
+            <Avatar username={pessoa.username ?? '?'} aparencia={pessoa.aparencia} tamanho={44} />
+            <Text style={styles.username} numberOfLines={1}>
+              {/* Sem @ enquanto a pessoa não escolhe outro. */}
+              {pessoa.username ? `@${pessoa.username}` : 'Sem nome'}
+            </Text>
+          </View>
           <Botao
             titulo={ocupadoCom === pessoa.id ? '…' : 'Desbloquear'}
             variante="secundario"
@@ -93,6 +95,9 @@ const styles = StyleSheet.create({
   },
   bloco: {
     gap: espaco.md,
+  },
+  pessoa: {
+    gap: espaco.sm + 4,
   },
   linha: {
     flexDirection: 'row',
