@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Botao } from '../../../components/Botao';
@@ -114,31 +114,34 @@ export default function TelaAmigos() {
     }
   }
 
-  // Busca 300 ms depois que a pessoa para de digitar.
-  useEffect(() => {
-    if (!meuId || termo.length === 0) return;
-    let cancelado = false;
-    const espera = setTimeout(async () => {
-      setBuscando(true);
-      try {
-        const pessoas = await buscarPessoas(termo, meuId);
-        const novos = await buscarNiveis(pessoas.map((p) => p.id));
-        if (!cancelado) {
-          setResultados(pessoas);
-          setNiveis((atual) => ({ ...atual, ...novos }));
-          setErroBusca(null);
+  // Busca 300 ms depois que a pessoa para de digitar, e de novo ao voltar para a aba
+  // (ex.: depois de bloquear alguém no perfil).
+  useFocusEffect(
+    useCallback(() => {
+      if (!meuId || termo.length === 0) return;
+      let cancelado = false;
+      const espera = setTimeout(async () => {
+        setBuscando(true);
+        try {
+          const pessoas = await buscarPessoas(termo, meuId);
+          const novos = await buscarNiveis(pessoas.map((p) => p.id));
+          if (!cancelado) {
+            setResultados(pessoas);
+            setNiveis((atual) => ({ ...atual, ...novos }));
+            setErroBusca(null);
+          }
+        } catch (e) {
+          if (!cancelado) setErroBusca(e instanceof ErroSocial ? e.message : 'Algo deu errado.');
+        } finally {
+          if (!cancelado) setBuscando(false);
         }
-      } catch (e) {
-        if (!cancelado) setErroBusca(e instanceof ErroSocial ? e.message : 'Algo deu errado.');
-      } finally {
-        if (!cancelado) setBuscando(false);
-      }
-    }, 300);
-    return () => {
-      cancelado = true;
-      clearTimeout(espera);
-    };
-  }, [termo, meuId]);
+      }, 300);
+      return () => {
+        cancelado = true;
+        clearTimeout(espera);
+      };
+    }, [termo, meuId]),
+  );
 
   // Nível de qualquer pessoa da tela: pelos pontos dos amigos ou pelo nível público.
   const nivelDe = useMemo(() => {

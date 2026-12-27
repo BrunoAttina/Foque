@@ -1,2 +1,5 @@
 // Páginas públicas do Foque (pasta docs/, publicada no GitHub Pages).
-export const LINK_PRIVACIDADE = 'https://brunoattina.github.io/Foque/privacidade.html';
+const SITE = 'https://brunoattina.github.io/Foque';
+
+export const LINK_PRIVACIDADE = `${SITE}/privacidade.html`;
+export const LINK_TERMOS = `${SITE}/termos.html`;

@@ -95,6 +95,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-26 | **Nome do pacote trocado** de `com.brunoattina.foque` para `com.attina.foque`, antes do primeiro envio à Play (depois não muda mais). Para o Android é outro app: precisa de um cliente OAuth novo no Google Cloud, e o app antigo continua instalado até ser removido. | Decisão do dono: combinar com o nome da conta de desenvolvedor, "Attina". |
 | 2026-12-26 | **Esqueci minha senha por código**, digitado no próprio app, e não por link. | Um link teria que abrir o app certo no celular certo; o código funciona em qualquer caso. |
 | 2026-12-26 | **Abrir sem internet com o acesso vencido:** o app entra direto com a sessão, o perfil e os pontos guardados no aparelho, e renova o acesso quando a internet volta (até uns 2 minutos). Só sai da conta se o servidor recusar a renovação. | Antes aparecia a tela de login, como se a pessoa tivesse saído. |
+| 2026-12-26 | **Termos, denúncia e bloqueio** (migration `0016`): aceite obrigatório uma vez, inclusive para contas antigas; o bloqueio vale nos dois sentidos e quem foi bloqueado não é avisado; as denúncias são lidas pelo painel do Supabase, sem tela de administração no app. Ver [moderacao.md](moderacao.md). | Exigência da Google Play para conteúdo criado por usuários. Uma tela de administração só vale a pena com mais usuários. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.
@@ -102,7 +103,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 - **Biblioteca de estilização**, se necessária.
 - **Envio da fila offline:** como tratar erros, tentativas e duplicidade ao enviar sessões.
 - **Confirmação de e-mail:** o Supabase exige confirmação por padrão. O link de confirmação redireciona para a "Site URL" do projeto, que ainda não aponta para o app. Decidir se mantém a confirmação (e configura o deep link) ou desliga durante o desenvolvimento.
-- **Privacidade social:** perfil privado com aprovação, bloqueio e remoção de seguidores.
+- **Privacidade social:** perfil privado com aprovação.
 - **Bloqueio de tela no iOS:** o módulo `foco-tela` ainda não detecta bloqueio no iOS; lá, ir para segundo plano continua cancelando. Resolver quando houver iPhone para testar.
 - **Sessão longa com a tela bloqueada:** o Android pode encerrar o app em segundo plano para liberar memória; hoje a sessão em andamento fica só na memória e seria perdida. Avaliar salvar a sessão ativa no aparelho.
 - **"Peixes" do mockup:** o cabeçalho do mockup tem um terceiro contador (🐟 85) sem mecânica definida.

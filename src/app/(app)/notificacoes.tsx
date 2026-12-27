@@ -1,6 +1,6 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -59,27 +59,12 @@ export default function TelaNotificacoes() {
     }
   }, [meuId, atualizarNotificacoes]);
 
-  useEffect(() => {
-    if (!meuId) return;
-    let ativo = true;
-    (async () => {
-      try {
-        const dados = await listarNotificacoes(meuId);
-        if (!ativo) return;
-        setRecebidos(dados.recebidos);
-        setRespostas(dados.respostas);
-        const nv = await buscarNiveis(dados.recebidos.map((p) => p.pessoa.id));
-        if (ativo) setNiveis(nv);
-        if (dados.respostas.some((r) => !r.vista)) await marcarRespostasVistas();
-        atualizarNotificacoes();
-      } catch (e) {
-        if (ativo) setErro(e instanceof ErroAmizade ? e.message : 'Algo deu errado.');
-      }
-    })();
-    return () => {
-      ativo = false;
-    };
-  }, [meuId, atualizarNotificacoes]);
+  // Recarrega ao voltar para a tela (ex.: depois de bloquear alguém no perfil).
+  useFocusEffect(
+    useCallback(() => {
+      void carregar();
+    }, [carregar]),
+  );
 
   async function responder(pedido: PedidoRecebido, aceitar: boolean) {
     setRespondendo(pedido.pedidoId);

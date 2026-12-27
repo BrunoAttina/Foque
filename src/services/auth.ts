@@ -1,3 +1,4 @@
+import { VERSAO_TERMOS } from '../domain/termos';
 import { descartarPendentes } from './filaSessoes';
 import { encerrarFocoAtivo } from './focoAtivo';
 import { sairDoGoogle } from './loginGoogle';
@@ -12,6 +13,8 @@ export interface Perfil {
   tutorialVistoEm: string | null;
   /** Quando fechou o cartão de Primeiros passos. null = mostrar. */
   passosDispensadosEm: string | null;
+  /** Versão dos Termos de Uso aceita. null = nenhuma; ausente = não dá para saber (cópia ou banco antigos). */
+  termosVersao?: number | null;
 }
 
 /** Converte erros do Supabase em mensagens para a pessoa. */
@@ -48,12 +51,12 @@ export async function usernameDisponivel(username: string): Promise<boolean> {
   return data === true;
 }
 
-/** Cria a conta. Retorna true se já entrou, ou false se precisa confirmar o e-mail. */
+/** Cria a conta, já com o aceite dos termos marcado na tela. Retorna true se já entrou, ou false se precisa confirmar o e-mail. */
 export async function cadastrar(email: string, senha: string, username: string): Promise<boolean> {
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),
     password: senha,
-    options: { data: { username } },
+    options: { data: { username, termos_versao: VERSAO_TERMOS } },
   });
   if (error) throw new ErroAuth(mensagemDeErro(error));
   // Com a confirmação de e-mail ligada, um e-mail já cadastrado não dá erro:
@@ -121,31 +124,40 @@ export async function excluirConta(userId: string, username: string): Promise<vo
   await supabase.auth.signOut({ scope: 'local' });
 }
 
+const COLUNAS_PERFIL = 'id, username, aparencia, tutorial_visto_em, passos_dispensados_em';
+
+interface LinhaPerfil {
+  id: string;
+  username: string | null;
+  aparencia: string;
+  tutorial_visto_em: string | null;
+  passos_dispensados_em: string | null;
+  termos_versao?: number | null;
+}
+
 export async function buscarPerfil(userId: string): Promise<Perfil | null> {
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('id, username, aparencia, tutorial_visto_em, passos_dispensados_em')
-    .eq('id', userId)
-    .maybeSingle();
-  if (!error) {
-    if (!data) return null;
-    return {
-      id: data.id,
-      username: data.username,
-      aparencia: data.aparencia,
-      tutorialVistoEm: data.tutorial_visto_em,
-      passosDispensadosEm: data.passos_dispensados_em,
-    };
-  }
-  // Banco ainda sem a migration 0014 (coluna inexistente): carrega como antes, sem tutorial.
-  if (error.code === '42703' || error.code === 'PGRST204') {
-    const antigo = await supabase.from('profiles').select('id, username, aparencia').eq('id', userId).maybeSingle();
-    if (antigo.error) throw new ErroAuth(mensagemDeErro(antigo.error));
-    if (!antigo.data) return null;
-    const visto = new Date(0).toISOString();
-    return { ...antigo.data, tutorialVistoEm: visto, passosDispensadosEm: visto };
-  }
-  throw new ErroAuth(mensagemDeErro(error));
+  const buscar = (colunas: string) =>
+    supabase.from('profiles').select(colunas).eq('id', userId).maybeSingle<LinhaPerfil>();
+
+  let { data, error } = await buscar(`${COLUNAS_PERFIL}, termos_versao`);
+  // Banco ainda sem a migration 0016 (coluna inexistente): carrega como antes, sem pedir o aceite.
+  if (error?.code === '42703' || error?.code === 'PGRST204') ({ data, error } = await buscar(COLUNAS_PERFIL));
+  if (error) throw new ErroAuth(mensagemDeErro(error));
+  if (!data) return null;
+  return {
+    id: data.id,
+    username: data.username,
+    aparencia: data.aparencia,
+    tutorialVistoEm: data.tutorial_visto_em,
+    passosDispensadosEm: data.passos_dispensados_em,
+    termosVersao: data.termos_versao,
+  };
+}
+
+/** Registra no servidor que a pessoa aceitou os termos atuais (migration 0016). */
+export async function aceitarTermos(): Promise<void> {
+  const { error } = await supabase.rpc('aceitar_termos', { p_versao: VERSAO_TERMOS });
+  if (error) throw new ErroAuth(mensagemDeErro(error));
 }
 
 export async function definirUsername(userId: string, username: string): Promise<void> {

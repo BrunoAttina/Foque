@@ -6,7 +6,7 @@ import { Avatar } from '../../../components/Avatar';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { CartaoNivel } from '../../../components/CartaoNivel';
-import { LinkPrivacidade } from '../../../components/LinkPrivacidade';
+import { LinksLegais } from '../../../components/LinksLegais';
 import { ResumoConquistas } from '../../../components/ResumoConquistas';
 import { tituloDoNivel } from '../../../domain/niveis';
 import { nivelPorPontos } from '../../../domain/pontos';
@@ -72,6 +72,7 @@ export default function TelaMeuPerfil() {
 
         <Botao titulo="Histórico de focos" icone="history" variante="secundario" onPress={() => router.push('/historico')} />
         <Botao titulo="Encontrar amigos" icone="person-add" variante="secundario" onPress={() => router.push('/amigos')} />
+        <Botao titulo="Pessoas bloqueadas" icone="block" variante="secundario" onPress={() => router.push('/bloqueados')} />
         <Botao titulo="Ver o tutorial" icone="school" variante="secundario" onPress={() => router.push('/apresentacao')} />
         <Botao titulo="Sair da conta" icone="logout" variante="secundario" onPress={sair} />
         <Botao
@@ -80,7 +81,7 @@ export default function TelaMeuPerfil() {
           variante="perigo"
           onPress={() => router.push('/excluir-conta')}
         />
-        <LinkPrivacidade />
+        <LinksLegais />
       </ScrollView>
     </View>
   );

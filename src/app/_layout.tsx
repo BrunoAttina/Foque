@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { VERSAO_TERMOS } from '../domain/termos';
 import { sincronizar } from '../services/sincronizacao';
 import { useAuth } from '../store/auth';
 import { cores } from '../theme';
@@ -62,21 +63,27 @@ export default function RootLayout() {
 
   // Trocando a senha esquecida: já há sessão, mas continua nas telas sem login até salvar.
   const logado = session !== null && !recuperandoSenha;
+  // Ainda não aceitou os Termos de Uso atuais: vem antes de criar o @ (Documentacao/moderacao.md).
+  const precisaTermos = logado && !!perfil && perfil.termosVersao !== undefined && (perfil.termosVersao ?? 0) < VERSAO_TERMOS;
   // Logado, perfil já carregado e sem @: precisa escolher antes de usar o app.
-  const precisaNome = logado && perfil !== undefined && !perfil?.username;
+  const precisaNome = logado && !precisaTermos && perfil !== undefined && !perfil?.username;
   // Conta nova, já com @ e sem ter visto a apresentação: mostra o tutorial (Documentacao/tutorial.md).
-  const precisaTutorial = logado && !!perfil?.username && perfil.tutorialVistoEm === null;
+  const precisaTutorial = logado && !precisaTermos && !!perfil?.username && perfil.tutorialVistoEm === null;
 
   return (
     <>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.surface } }}>
-        <Stack.Protected guard={logado && !precisaNome && !precisaTutorial}>
+        <Stack.Protected guard={logado && !precisaTermos && !precisaNome && !precisaTutorial}>
           <Stack.Screen name="(app)" />
         </Stack.Protected>
 
         <Stack.Protected guard={precisaTutorial}>
           <Stack.Screen name="tutorial" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={precisaTermos}>
+          <Stack.Screen name="termos" />
         </Stack.Protected>
 
         <Stack.Protected guard={precisaNome}>

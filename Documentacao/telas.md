@@ -6,8 +6,9 @@
 | Tela | Objetivo | Status |
 | --- | --- | --- |
 | Entrar (`src/app/entrar.tsx`) | Login com e-mail e senha. O Foque recebe a pessoa com uma provocação. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
-| Cadastro (`src/app/cadastro.tsx`) | Criar conta com @, e-mail e senha. Avisa se o @ estiver em uso e se é preciso confirmar o e-mail. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
+| Cadastro (`src/app/cadastro.tsx`) | Criar conta com @, e-mail e senha. Pede para marcar o aceite dos termos e da idade mínima. Avisa se o @ estiver em uso e se é preciso confirmar o e-mail. Botão **"Entrar com Google"** abaixo do principal, separado por "ou" (ver [login-google.md](login-google.md)). | Implementado |
 | Esqueci minha senha (`src/app/recuperar-senha.tsx`) | Abre pelo link abaixo da senha, no Entrar. Três etapas na mesma tela: e-mail → código recebido por e-mail → senha nova. Ao salvar, entra na conta e desconecta os outros aparelhos. | Implementado; falta configurar o e-mail no Supabase |
+| Termos de Uso (`src/app/termos.tsx`) | Para quem está logado e ainda não aceitou os termos atuais (Google e contas antigas). Resumo das regras, caixa de aceite e "Sair da conta". Vem antes de escolher o @. Ver [moderacao.md](moderacao.md). | Implementado |
 | Escolher @ (`src/app/escolher-nome.tsx`) | Para quem está logado sem @. Bloqueia o app até escolher. | Implementado |
 
 ### Abas (`src/app/(app)/(tabs)/`)
@@ -31,13 +32,15 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 | Histórico de focos (`historico.tsx`) | Os focos concluídos, do mais recente para o mais antigo, agrupados por dia ("Hoje", "Ontem", "Quarta, 12 de nov.") com o total de minutos do dia. Cada linha: emoji, nome, horário de início e fim, duração e pontos. Carrega 30 por vez ("Ver mais antigos"). Abre pelo Perfil. | Implementado |
 | Conquistas (`conquistas.tsx`) | Todas as conquistas de uma pessoa: por foco (nível, contagem e barra até o próximo) e fixas por categoria. Do usuário logado, mostra também as que faltam, em cinza, com o progresso. Abre pelo "Ver todas" da seção Conquistas do Perfil ou do perfil de outro usuário. Ver [conquistas.md](conquistas.md). | Implementado |
 | Notificações de amizade (`notificacoes.tsx`) | Abre pelo sino da aba Amigos. **Pedidos recebidos** (foto, @, nível, Aceitar / Recusar) e **Respostas** aos pedidos enviados ("@fulano aceitou" / "@fulano recusou seu pedido de amizade"). Ao abrir, as respostas novas ficam vistas. | Implementado |
-| Perfil de usuário (`usuario/[username].tsx`) | @, foto, nível e conquistas (para todos); pontos e cartão "Focando agora" só para amigos. Botão conforme a relação: **"Adicionar amigo"**, "Pedido enviado · Cancelar", "Aceitar" / "Recusar" ou "Amigos" com **"Desfazer amizade"** (com confirmação). | Implementado |
+| Perfil de usuário (`usuario/[username].tsx`) | @, foto, nível e conquistas (para todos); pontos e cartão "Focando agora" só para amigos. Botão conforme a relação: **"Adicionar amigo"**, "Pedido enviado · Cancelar", "Aceitar" / "Recusar" ou "Amigos" com **"Desfazer amizade"** (com confirmação). No fim, **"Denunciar"** e **"Bloquear"**. | Implementado |
+| Denunciar (`denunciar.tsx`) | Abre pelo perfil da pessoa. Motivo, texto opcional e "Bloquear também". Ver [moderacao.md](moderacao.md). | Implementado |
+| Pessoas bloqueadas (`bloqueados.tsx`) | Abre pelo Perfil. Lista com "Desbloquear". | Implementado |
 | Excluir conta (`excluir-conta.tsx`) | Abre pelo fim do Perfil. Mostra o que some, pede para digitar o próprio @ e confirma. Apaga tudo na hora. | Implementado |
 | Perguntas iniciais | O Foque coleta profissão e rotina do usuário. | Rascunho |
 
 ## Fluxo de navegação
 1. Sem login: **Entrar** ↔ **Cadastro**.
-2. Logado sem @: **Escolher @**.
+2. Logado sem aceitar os termos: **Termos de Uso**. Depois, sem @: **Escolher @**.
 3. Logado com @: abas, começando em **Focar**.
 4. **Focar** (ou **Focos**) → **Sessão de foco** → **Resultado** → volta para a aba de origem.
 5. **Amigos** → "Adicionar amigo" direto na busca, ou tocar em alguém (na busca, na lista de amigos ou em "Focando agora") → **Perfil de usuário** (onde também dá para desfazer a amizade).

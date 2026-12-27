@@ -72,3 +72,17 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | L3 | **Passar de 12 h de foco** no mesmo dia. | O foco entra no histórico, sem pontos. | Conferido só no banco local em 2026-12-26 |
 | L4 | **Esqueci minha senha até o fim:** pedir o código, digitar, criar a senha nova e entrar. Precisa do e-mail configurado no Supabase. | Entra na conta; a senha antiga não vale mais; outros aparelhos são desconectados. | Pendente (tela, envio e código errado: ok em 2026-12-26) |
 | L5 | **Sair no meio da troca de senha**, depois do código e antes de salvar. | Volta para o login, sem entrar na conta. | Pendente |
+
+---
+
+## Termos, denúncia e bloqueio
+Precisa da migration `0016`. Ver [moderacao.md](moderacao.md).
+
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| M1 | Abrir o app com uma conta antiga. | Aparece a tela de termos uma vez; depois de aceitar, o app abre normalmente. | Pendente (visual: ok em 2026-12-26) |
+| M2 | Criar conta com e-mail, com e sem marcar o aceite. | Sem marcar, avisa e não cria. Marcando, cria e não pede os termos de novo. | Pendente |
+| M3 | Entrar com o Google numa conta nova. | Termos → escolher @ → tutorial. | Pendente |
+| M4 | Bloquear um amigo e procurar um pelo outro nas duas contas. | Nenhum dos dois encontra o outro; a amizade some das duas listas. | Conferido só no banco local em 2026-12-26 |
+| M5 | Desbloquear em Perfil → Pessoas bloqueadas. | A pessoa volta à busca, sem a amizade. | Conferido só no banco local em 2026-12-26 |
+| M6 | Denunciar com e sem "Bloquear também". | A denúncia aparece em `privado.denuncias_abertas`. | Conferido só no banco local em 2026-12-26 |

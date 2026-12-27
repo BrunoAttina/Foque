@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AceiteTermos, FALTA_ACEITE } from '../components/AceiteTermos';
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
 import { BotaoGoogle, SeparadorOu } from '../components/BotaoGoogle';
 import { Campo } from '../components/Campo';
-import { LinkPrivacidade } from '../components/LinkPrivacidade';
 import { Mascote } from '../components/Mascote';
 import { normalizarUsername, validarEmail, validarSenha, validarUsername } from '../domain/usuario';
 import { cadastrar, ErroAuth, usernameDisponivel } from '../services/auth';
@@ -18,13 +18,14 @@ export default function TelaCadastro() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [aceitouTermos, setAceitouTermos] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [confirmarEmail, setConfirmarEmail] = useState(false);
 
   async function enviar() {
     const nome = normalizarUsername(username);
-    const erroValidacao = validarUsername(nome) ?? validarEmail(email) ?? validarSenha(senha);
+    const erroValidacao = validarUsername(nome) ?? validarEmail(email) ?? validarSenha(senha) ?? (aceitouTermos ? null : FALTA_ACEITE);
     if (erroValidacao) {
       setErro(erroValidacao);
       return;
@@ -110,6 +111,8 @@ export default function TelaCadastro() {
             onSubmitEditing={enviar}
           />
 
+          <AceiteTermos aceito={aceitouTermos} onMudar={setAceitouTermos} desativado={enviando} />
+
           {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
           <Botao titulo={enviando ? 'Criando conta…' : 'Criar conta'} icone="pets" onPress={enviar} desativado={enviando} />
@@ -121,7 +124,6 @@ export default function TelaCadastro() {
             onPress={() => router.replace('/entrar')}
             desativado={enviando}
           />
-          <LinkPrivacidade />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

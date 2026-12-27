@@ -82,5 +82,4 @@ Na migration:
 
 ## Em aberto
 - **Notificação push** (com o app fechado) para pedidos e respostas.
-- **Bloquear** uma pessoa para ela não poder pedir amizade de novo.
 - Limite de pedidos por dia, se aparecer abuso.

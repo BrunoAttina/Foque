@@ -89,6 +89,8 @@ Ao criar um usuário no Auth, um trigger (`criar_perfil_novo_usuario`) cria o pe
 
 Regras de acesso: a chave pública do Supabase fica no app, e cada tabela tem RLS. A chave de serviço nunca vai para o app.
 
+`bloqueios`, `denuncias` e o esquema interno `privado` (migration `0016`): ver [moderacao.md](moderacao.md).
+
 **Migrations:** os arquivos em `supabase/migrations/` são aplicados em ordem, colando no SQL Editor do Supabase.
 
 **Limite conhecido:** o horário da sessão vem do relógio do celular. Para o MVP, isso é aceitável. Uma pessoa que altere a hora do aparelho poderia ganhar pontos extras.
@@ -126,7 +128,7 @@ Validações no servidor: duração de 1 a 240 min; fim não pode estar no futur
 
 ## Autenticação no app
 - `src/store/auth.ts` ouve as mudanças de login do Supabase e guarda a sessão e o perfil (@).
-- `src/app/_layout.tsx` usa `Stack.Protected` para mostrar entrar/cadastro (sem login), escolher-nome (logado sem @) ou o grupo `(app)` (logado com @).
+- `src/app/_layout.tsx` usa `Stack.Protected` para mostrar entrar/cadastro (sem login), termos (sem o aceite atual), escolher-nome (logado sem @) ou o grupo `(app)` (logado com @).
 - `src/services/auth.ts` concentra as chamadas ao Supabase Auth e traduz os erros para mensagens em português.
 
 ## Loja e moedas

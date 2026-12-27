@@ -24,6 +24,7 @@ import {
   SEM_RELACAO,
 } from '../../../services/amizades';
 import { buscarFocoAtivo, type FocoAtivo } from '../../../services/focoAtivo';
+import { bloquearPessoa, ErroModeracao } from '../../../services/moderacao';
 import { buscarNiveis, buscarPessoaPorUsername, buscarPontos, ErroSocial, type Pessoa } from '../../../services/social';
 import { useAmizades } from '../../../store/amizades';
 import { useAuth } from '../../../store/auth';
@@ -142,6 +143,30 @@ export default function TelaUsuario() {
     );
   }
 
+  async function bloquear(pessoa: Pessoa) {
+    setSalvando(true);
+    try {
+      await bloquearPessoa(pessoa.id);
+      atualizarNotificacoes();
+      // O perfil não aparece mais para quem bloqueou.
+      router.back();
+    } catch (e) {
+      setErroAcao(e instanceof ErroModeracao ? e.message : 'Algo deu errado.');
+      setSalvando(false);
+    }
+  }
+
+  function confirmarBloqueio(pessoa: Pessoa) {
+    Alert.alert(
+      `Bloquear @${pessoa.username}?`,
+      'Vocês deixam de ser amigos e um não vê mais o outro. A pessoa não é avisada. Para desbloquear, vá em Perfil > Pessoas bloqueadas.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Bloquear', style: 'destructive', onPress: () => void bloquear(pessoa) },
+      ],
+    );
+  }
+
   /** Botões conforme a relação de amizade com a pessoa. */
   function botoesDeAmizade(pessoa: Pessoa, relacao: Relacao) {
     if (salvando) return <Botao titulo="Aguarde…" variante="secundario" onPress={() => undefined} desativado />;
@@ -252,7 +277,34 @@ export default function TelaUsuario() {
             {estado.pessoa.id === meuId ? (
               <Botao titulo="Este é você · ver meu perfil" variante="secundario" onPress={() => router.push('/perfil')} />
             ) : (
-              botoesDeAmizade(estado.pessoa, estado.relacao)
+              <>
+                {botoesDeAmizade(estado.pessoa, estado.relacao)}
+                <View style={styles.botoes}>
+                  <View style={styles.botao}>
+                    <Botao
+                      titulo="Denunciar"
+                      icone="flag"
+                      variante="secundario"
+                      onPress={() =>
+                        router.push({
+                          pathname: '/denunciar',
+                          params: { id: estado.pessoa.id, username: estado.pessoa.username },
+                        })
+                      }
+                      desativado={salvando}
+                    />
+                  </View>
+                  <View style={styles.botao}>
+                    <Botao
+                      titulo="Bloquear"
+                      icone="block"
+                      variante="perigo"
+                      onPress={() => confirmarBloqueio(estado.pessoa)}
+                      desativado={salvando}
+                    />
+                  </View>
+                </View>
+              </>
             )}
           </View>
         ) : null}
