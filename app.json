@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "foque",
+    "name": "Foque",
     "slug": "foque",
     "scheme": "foque",
     "version": "1.0.0",
@@ -11,14 +11,19 @@
       "supportsTablet": true
     },
     "android": {
+      "versionCode": 1,
+      "package": "com.brunoattina.foque",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.brunoattina.foque"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -27,7 +32,8 @@
       "expo-router",
       "expo-sqlite",
       "expo-font",
-      "expo-image"
+      "expo-image",
+      "./plugins/assinaturaLoja.js"
     ]
   }
 }
