@@ -19,8 +19,8 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | ✅ no ar (2026-12-26): https://brunoattina.github.io/Foque/privacidade.html |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
 | 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | a fazer |
-| 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | ✅ tudo pronto na pasta `loja/`: textos, `icone-512.png`, `destaque-1024x500.png` e `capturas/1.png` a `6.png`; falta o Bruno enviar na Play Console |
-| 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | a fazer |
+| 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | ✅ textos, ícone, imagem de destaque e as 6 capturas da pasta `loja/` enviados pelo Bruno (2026-12-27) |
+| 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | em andamento |
 | 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | a fazer |
 | 12 | Pedir o acesso de produção e publicar | Bruno | a fazer |
 
@@ -222,6 +222,9 @@ No **Google Cloud Console**, projeto "Foque":
 - **Modelos de e-mail** (confirmação e troca de senha) em português. O modelo **Reset password** precisa mostrar o código `{{ .Token }}`, que a pessoa digita no app ("Esqueci minha senha").
 - **URL do site** (Authentication → URL Configuration → Site URL): `https://brunoattina.github.io/Foque/email-confirmado.html`, para onde vai quem confirma o e-mail.
 - **SMTP próprio:** o e-mail padrão do Supabase é só para testes, com poucos envios por hora e apenas para e-mails da equipe do projeto. Sem um SMTP próprio, a confirmação de e-mail e a troca de senha não chegam aos usuários. Configurar **antes** de ligar a confirmação de e-mail.
+  - **Teste fechado (sugestão):** um Gmail criado só para o app, com verificação em duas etapas e uma **senha de app** (`smtp.gmail.com`, porta `465`). Não usar a conta da Play Console: um bloqueio por envio automático tiraria o acesso ao painel.
+  - **Lançamento (sugestão):** domínio próprio com um serviço como o Resend. Só mudam os campos no Supabase; o app fica igual.
+  - A senha vai direto no painel do Supabase, nunca no repositório.
 
 ---
 
@@ -244,17 +247,27 @@ Sugestão de descrição curta: **"Cronômetro de foco com uma foca, amigos na B
 
 ## 10. Formulários da Play Console (Bruno)
 
-Roteiro de respostas, em **Painel → Configurar o app**:
+Roteiro de respostas. Os formulários ficam em **Monitorar e melhorar → Política e programas → Conteúdo do app** (ou nos links de **Painel → Configurar o app**):
 
 | Formulário | Resposta |
 | --- | --- |
 | Acesso ao app | "Todas ou algumas funcionalidades são restritas": informar uma **conta de teste para os revisores** (e-mail e senha, sem Google). Criar uma conta só para isso, por exemplo @revisor. |
 | Anúncios | Não tem anúncios. |
-| Classificação do conteúdo | Questionário: categoria "Utilitário/produtividade". Tem interação entre usuários? **Sim** (amigos veem o @ e mandam Pontos de Foco), mas sem chat nem texto livre. |
+| Classificação do conteúdo | Questionário: categoria "Utilitário/produtividade". Tem interação entre usuários? **Sim**: os amigos veem o @ e o nome do foco, que a pessoa escreve, e mandam Pontos de Foco. Não tem chat nem envio de fotos. Tem denúncia, bloqueio e termos de uso. |
 | Público-alvo | 13 anos ou mais (ver item 6). Não é voltado para crianças. |
-| Segurança dos dados | Coleta: **e-mail**, **nome de usuário**, **atividade no app** (focos e pontos). Finalidade: funcionalidade do app e gerenciamento da conta; no e-mail, também **mensagens do desenvolvedor** (marcado pelo Bruno na Play Console). Não compartilha com terceiros. Dados criptografados em trânsito: **sim**. Usuário pode pedir exclusão: **sim** (link do item 4.3). |
+| Segurança dos dados | Ver a tabela "Tipos de dados" abaixo. Não compartilha com terceiros. Dados criptografados em trânsito: **sim**. Usuário pode pedir exclusão: **sim** (link do item 4.3). |
 | App de órgão do governo, financeiro, de saúde | Não. |
 | Política de privacidade | Link do item 6. |
+
+**Tipos de dados** (formulário "Segurança dos dados"). Em todos: coletado, **não** compartilhado.
+
+| Grupo | Tipo | Obrigatório? | Finalidade |
+| --- | --- | --- | --- |
+| Informações pessoais | Nome | Opcional (só quem entra com o Google) | Gerenciamento da conta |
+| Informações pessoais | Endereço de e-mail | Obrigatório | Funcionalidade do app, gerenciamento da conta e comunicações do desenvolvedor |
+| Informações pessoais | IDs de usuário (o @) | Obrigatório | Funcionalidade do app e gerenciamento da conta |
+| Fotos e vídeos | Fotos (a do perfil do Google) | Opcional | Gerenciamento da conta |
+| Atividade no app | Interações no app e outro conteúdo gerado pelo usuário (focos e pontos) | Obrigatório | Funcionalidade do app |
 
 ---
 

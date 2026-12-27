@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AreaComTeclado } from '../../../components/AreaComTeclado';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { Campo } from '../../../components/Campo';
@@ -216,7 +217,7 @@ export default function TelaAmigos() {
   }
 
   return (
-    <View style={styles.tela}>
+    <AreaComTeclado>
       <CabecalhoApp />
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
         <View style={styles.topo}>
@@ -312,15 +313,11 @@ export default function TelaAmigos() {
           })}
         </View>
       </ScrollView>
-    </View>
+    </AreaComTeclado>
   );
 }
 
 const styles = StyleSheet.create({
-  tela: {
-    flex: 1,
-    backgroundColor: cores.surface,
-  },
   conteudo: {
     padding: espaco.margemMobile,
     gap: espaco.lg,

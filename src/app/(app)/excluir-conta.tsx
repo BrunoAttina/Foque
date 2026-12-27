@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AreaComTeclado } from '../../components/AreaComTeclado';
 import { Botao } from '../../components/Botao';
 import { Campo } from '../../components/Campo';
 import { normalizarUsername } from '../../domain/usuario';
@@ -47,7 +48,7 @@ export default function TelaExcluirConta() {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.tela} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <AreaComTeclado>
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
         <View style={[cartao, styles.aviso]}>
           <Text style={styles.titulo}>Isto some para sempre:</Text>
@@ -81,15 +82,11 @@ export default function TelaExcluirConta() {
           desativado={!confere || excluindo}
         />
       </ScrollView>
-    </KeyboardAvoidingView>
+    </AreaComTeclado>
   );
 }
 
 const styles = StyleSheet.create({
-  tela: {
-    flex: 1,
-    backgroundColor: cores.surface,
-  },
   conteudo: {
     padding: espaco.margemMobile,
     gap: espaco.md,

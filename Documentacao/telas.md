@@ -58,6 +58,7 @@ O visual segue o design system "Glacial Focus Game" ([design.md](design.md)). Os
 | --- | --- |
 | `Botao` | Botão "3D chunky": face colorida sobre base em relevo, que afunda ao tocar. Variantes primário, acento, secundário e perigo. |
 | `Campo` | Campo de texto em "placa de gelo", com rótulo em caixa alta. |
+| `AreaComTeclado` | Base de toda tela com campo de texto. Encolhe a área rolável quando o teclado abre, para o campo e os botões não ficarem embaixo dele. Desconta sozinha a altura do cabeçalho. **Toda tela nova com `Campo` deve usar.** |
 | `Chip` | Pílula com ícone ou emoji (atalhos de missão). |
 | `CabecalhoApp` | Cabeçalho das abas: "Nv.N" com a barra de progresso até o próximo nível ("1 pt / 30 pts"), o saldo de moedas (tocar abre a Loja); o @ e o avatar são clicáveis e levam ao Perfil. |
 | `CartaoNivel` | "Nível 4: Foca Ártica", com a barra até o próximo nível. Usado no Perfil, no Resultado e no Perfil de usuário. No Resultado recebe `ganhos` (pontos e moedas da sessão, barra em duas cores) e `semProximoTitulo` (esconde "Rumo a ..."). |

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AreaComTeclado } from '../components/AreaComTeclado';
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
 import { Campo } from '../components/Campo';
@@ -46,35 +47,37 @@ export default function TelaEscolherNome() {
 
   return (
     <SafeAreaView style={styles.tela}>
-      <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
-        <View style={styles.mascote}>
-          <BalaoFala texto="Sem @ eu nem sei como te chamar. Escolhe um aí. 🦭" />
-          <Mascote tamanho={120} estado="acenando" />
-        </View>
+      <AreaComTeclado>
+        <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
+          <View style={styles.mascote}>
+            <BalaoFala texto="Sem @ eu nem sei como te chamar. Escolhe um aí. 🦭" />
+            <Mascote tamanho={120} estado="acenando" />
+          </View>
 
-        <View>
-          <Text style={styles.titulo}>Escolha seu @</Text>
-          <Text style={styles.texto}>É assim que outras pessoas vão te encontrar e te adicionar como amigo no Foque.</Text>
-        </View>
+          <View>
+            <Text style={styles.titulo}>Escolha seu @</Text>
+            <Text style={styles.texto}>É assim que outras pessoas vão te encontrar e te adicionar como amigo no Foque.</Text>
+          </View>
 
-        <Campo
-          rotulo="Nome de usuário"
-          prefixo="@"
-          value={username}
-          onChangeText={(texto) => setUsername(normalizarUsername(texto))}
-          placeholder="seu.nome"
-          autoCapitalize="none"
-          autoCorrect={false}
-          maxLength={20}
-          onSubmitEditing={salvar}
-        />
+          <Campo
+            rotulo="Nome de usuário"
+            prefixo="@"
+            value={username}
+            onChangeText={(texto) => setUsername(normalizarUsername(texto))}
+            placeholder="seu.nome"
+            autoCapitalize="none"
+            autoCorrect={false}
+            maxLength={20}
+            onSubmitEditing={salvar}
+          />
 
-        {erro ? <Text style={styles.erro}>{erro}</Text> : null}
+          {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
-        <Botao titulo={enviando ? 'Salvando…' : 'Continuar'} onPress={salvar} desativado={enviando} />
-        <Botao titulo="Tentar carregar de novo" variante="secundario" onPress={recarregarPerfil} desativado={enviando} />
-        <Botao titulo="Sair" icone="logout" variante="perigo" onPress={sair} desativado={enviando} />
-      </ScrollView>
+          <Botao titulo={enviando ? 'Salvando…' : 'Continuar'} onPress={salvar} desativado={enviando} />
+          <Botao titulo="Tentar carregar de novo" variante="secundario" onPress={recarregarPerfil} desativado={enviando} />
+          <Botao titulo="Sair" icone="logout" variante="perigo" onPress={sair} desativado={enviando} />
+        </ScrollView>
+      </AreaComTeclado>
     </SafeAreaView>
   );
 }

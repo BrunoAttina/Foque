@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AreaComTeclado } from '../components/AreaComTeclado';
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
 import { BotaoGoogle, SeparadorOu } from '../components/BotaoGoogle';
@@ -39,7 +40,7 @@ export default function TelaEntrar() {
 
   return (
     <SafeAreaView style={styles.tela}>
-      <KeyboardAvoidingView style={styles.tela} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <AreaComTeclado>
         <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
           <View style={styles.topo}>
             <Text style={styles.marca}>Foque</Text>
@@ -93,7 +94,7 @@ export default function TelaEntrar() {
             desativado={enviando}
           />
         </ScrollView>
-      </KeyboardAvoidingView>
+      </AreaComTeclado>
     </SafeAreaView>
   );
 }

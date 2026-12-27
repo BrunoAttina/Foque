@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AreaComTeclado } from '../components/AreaComTeclado';
 import { BalaoFala } from '../components/BalaoFala';
 import { Botao } from '../components/Botao';
 import { Campo } from '../components/Campo';
@@ -141,7 +142,7 @@ export default function TelaRecuperarSenha() {
 
   return (
     <SafeAreaView style={styles.tela}>
-      <KeyboardAvoidingView style={styles.tela} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <AreaComTeclado>
         <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
           <View style={styles.mascote}>
             <BalaoFala texto={textos.fala} />
@@ -224,7 +225,7 @@ export default function TelaRecuperarSenha() {
             desativado={enviando}
           />
         </ScrollView>
-      </KeyboardAvoidingView>
+      </AreaComTeclado>
     </SafeAreaView>
   );
 }

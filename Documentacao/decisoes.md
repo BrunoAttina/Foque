@@ -96,6 +96,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-26 | **Esqueci minha senha por código**, digitado no próprio app, e não por link. | Um link teria que abrir o app certo no celular certo; o código funciona em qualquer caso. |
 | 2026-12-26 | **Abrir sem internet com o acesso vencido:** o app entra direto com a sessão, o perfil e os pontos guardados no aparelho, e renova o acesso quando a internet volta (até uns 2 minutos). Só sai da conta se o servidor recusar a renovação. | Antes aparecia a tela de login, como se a pessoa tivesse saído. |
 | 2026-12-26 | **Termos, denúncia e bloqueio** (migration `0016`): aceite obrigatório uma vez, inclusive para contas antigas; o bloqueio vale nos dois sentidos e quem foi bloqueado não é avisado; as denúncias são lidas pelo painel do Supabase, sem tela de administração no app. Ver [moderacao.md](moderacao.md). | Exigência da Google Play para conteúdo criado por usuários. Uma tela de administração só vale a pena com mais usuários. |
+| 2026-12-27 | **Teclado:** todas as telas com campo de texto usam o componente `AreaComTeclado` (`KeyboardAvoidingView` com `padding` nos dois sistemas e a altura do cabeçalho descontada). | No Android a janela não encolhe mais sozinha quando o teclado abre (tela de ponta a ponta), e ele cobria a senha e o botão "Entrar". É o que a documentação do Expo recomenda, sem biblioteca nova. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.

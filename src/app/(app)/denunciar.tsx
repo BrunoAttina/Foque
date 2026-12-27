@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AreaComTeclado } from '../../components/AreaComTeclado';
 import { Botao } from '../../components/Botao';
 import { Campo } from '../../components/Campo';
 import { Opcao } from '../../components/Opcao';
@@ -44,7 +45,7 @@ export default function TelaDenunciar() {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.tela} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <AreaComTeclado>
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
         <Text style={styles.texto}>
           O que há de errado com @{username}? A pessoa não fica sabendo que você denunciou.
@@ -96,15 +97,11 @@ export default function TelaDenunciar() {
           desativado={!motivo || enviando}
         />
       </ScrollView>
-    </KeyboardAvoidingView>
+    </AreaComTeclado>
   );
 }
 
 const styles = StyleSheet.create({
-  tela: {
-    flex: 1,
-    backgroundColor: cores.surface,
-  },
   conteudo: {
     padding: espaco.margemMobile,
     gap: espaco.md,

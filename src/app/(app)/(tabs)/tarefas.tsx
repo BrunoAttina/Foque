@@ -3,6 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { AreaComTeclado } from '../../../components/AreaComTeclado';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { Campo } from '../../../components/Campo';
@@ -70,7 +71,7 @@ export default function TelaTarefas() {
   }
 
   return (
-    <View style={styles.tela}>
+    <AreaComTeclado>
       <CabecalhoApp />
       <FlatList
         data={tarefas}
@@ -178,15 +179,11 @@ export default function TelaTarefas() {
           </View>
         )}
       />
-    </View>
+    </AreaComTeclado>
   );
 }
 
 const styles = StyleSheet.create({
-  tela: {
-    flex: 1,
-    backgroundColor: cores.surface,
-  },
   conteudo: {
     padding: espaco.margemMobile,
     gap: espaco.sm + 4,
