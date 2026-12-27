@@ -61,3 +61,12 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | O1 | Concluir um foco sem internet e voltar a ter conexão. | Os pontos aparecem na hora e são confirmados pelo servidor quando a conexão volta. | Pendente |
 | O2 | Concluir um **foco diário** e apagar um foco de "uma vez" sem internet. | Fica pendente no aparelho e é enviado depois. | Pendente |
 | O3 | Abrir as abas Amigos, Loja e Perfil sem internet. | Mensagens de erro com "Tentar de novo", sem travar. | Pendente |
+
+---
+
+## Preparação para a loja
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| L1 | **Entrar com Google** no APK com o pacote novo (`com.attina.foque`), depois de criar o cliente Android no Google Cloud. | Entra normalmente. | Pendente |
+| L2 | **Excluir a conta** de quem entrou com o Google. | Volta para a tela de entrada; entrar de novo com o Google cria uma conta nova, que pede o @. | Pendente (conta de e-mail e senha: ok em 2026-12-26) |
+| L3 | **Passar de 12 h de foco** no mesmo dia. | O foco entra no histórico, sem pontos. | Conferido só no banco local em 2026-12-26 |

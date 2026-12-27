@@ -12,9 +12,9 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | --- | --- | --- | --- |
 | 1 | Conta de desenvolvedor na Play Console | Bruno | ✅ feito |
 | 2 | Criar o app na Play Console | Bruno | a fazer |
-| 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | a fazer |
-| 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | a fazer |
-| 5 | Correções de segurança | Claude (o Bruno aplica a migration) | a fazer |
+| 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ código pronto; falta o Bruno gerar a chave de envio |
+| 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | app ✅ (2026-12-26); falta a página web |
+| 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada; falta ligar a confirmação de e-mail (5.2) |
 | 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | a fazer |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
 | 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | a fazer |
@@ -37,7 +37,7 @@ Em **Play Console → Criar app**:
 - **Gratuito ou pago:** Gratuito. Não dá para mudar depois de publicado.
 - Marcar as declarações (políticas do programa e leis de exportação dos EUA).
 
-O **nome do pacote** (`com.brunoattina.foque`) fica preso ao app no primeiro envio e nunca mais muda.
+O **nome do pacote** (`com.attina.foque`) fica preso ao app no primeiro envio e nunca mais muda.
 
 ---
 
@@ -197,7 +197,7 @@ No **Google Cloud Console**, projeto "Foque":
 1. **Tela de consentimento OAuth → Publicar app.** Hoje ela está "em teste", e só os e-mails cadastrados como testadores conseguem entrar com o Google. Como o app pede só nome, e-mail e foto, a publicação não deve precisar de revisão da Google.
 2. **Novo ID de cliente Android:**
    - O app baixado da loja é assinado pela chave da Google, que tem outro SHA-1.
-   - Pegar o SHA-1 em **Play Console → Testar e lançar → Configuração → Integridade do app → Assinatura do app** e criar um cliente Android com o pacote `com.brunoattina.foque` e esse SHA-1.
+   - Pegar o SHA-1 em **Play Console → Testar e lançar → Configuração → Integridade do app → Assinatura do app** e criar um cliente Android com o pacote `com.attina.foque` e esse SHA-1.
    - Cadastrar também o SHA-1 da **chave de envio** do Bruno (`keytool -list -v -keystore <arquivo .jks>` mostra), para o arquivo gerado no computador funcionar antes de passar pela loja.
    - Sem isso, o "Entrar com Google" falha no app da loja.
 

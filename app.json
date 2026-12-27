@@ -12,7 +12,7 @@
     },
     "android": {
       "versionCode": 1,
-      "package": "com.brunoattina.foque",
+      "package": "com.attina.foque",
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
