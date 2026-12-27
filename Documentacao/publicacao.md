@@ -12,7 +12,7 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | --- | --- | --- | --- |
 | 1 | Conta de desenvolvedor na Play Console | Bruno | ✅ feito |
 | 2 | Criar o app na Play Console | Bruno | ✅ (2026-12-26) |
-| 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ código pronto; falta o Bruno gerar a chave de envio |
+| 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ chave de envio criada e primeiro AAB gerado (2026-12-27, versionCode 2); falta enviar na Play Console |
 | 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | ✅ (2026-12-26) |
 | 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada; falta ligar a confirmação de e-mail (5.2) |
 | 5b | Termos de uso, denunciar e bloquear (5.7) | Claude (o Bruno aplica a migration) | ✅ migration `0016` aplicada (2026-12-26) |

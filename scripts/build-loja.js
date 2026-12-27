@@ -83,7 +83,8 @@ if (!rodar('npx', ['expo', 'prebuild', '--clean', '--platform', 'android', '--no
 
 // 4. Gera o AAB.
 if (fs.existsSync(AAB)) fs.rmSync(AAB);
-const gradlew = WINDOWS ? 'gradlew.bat' : './gradlew';
+// Com a pasta explícita: alguns terminais do Windows não procuram programas na pasta atual.
+const gradlew = WINDOWS ? '.\\gradlew.bat' : './gradlew';
 if (!rodar(gradlew, ['bundleRelease'], { cwd: ANDROID, env })) {
   desfazer('O build do AAB falhou.');
 }
