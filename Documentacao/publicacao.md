@@ -14,11 +14,11 @@ Este documento lista tudo o que falta para o Foque sair na Google Play, em que o
 | 2 | Criar o app na Play Console | Bruno | ✅ (2026-12-26) |
 | 3 | Ajustes no app para a loja: nome, versão, AAB, chave de assinatura | Claude | ✅ chave de envio criada e primeiro AAB gerado (2026-12-27, versionCode 2); falta enviar na Play Console |
 | 4 | Excluir a conta pelo app e pela web | Claude (o Bruno aplica a migration) | ✅ (2026-12-26) |
-| 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada; falta ligar a confirmação de e-mail (5.2) |
+| 5 | Correções de segurança | Claude (o Bruno aplica a migration) | ✅ migration `0015` aplicada e confirmação de e-mail ligada (2026-12-27) |
 | 5b | Termos de uso, denunciar e bloquear (5.7) | Claude (o Bruno aplica a migration) | ✅ migration `0016` aplicada (2026-12-26) |
 | 6 | Política de privacidade publicada num link | Claude escreve e o Bruno publica | ✅ no ar (2026-12-26): https://brunoattina.github.io/Foque/privacidade.html |
 | 7 | Login com Google funcionando para qualquer pessoa | Bruno (Google Cloud) | a fazer |
-| 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | em andamento: envio de e-mail, modelos em português e Site URL prontos (2026-12-27); falta ligar a confirmação de e-mail |
+| 8 | Supabase pronto para usuários de verdade | Bruno (painel do Supabase) | ✅ envio de e-mail, modelos em português, Site URL e confirmação de e-mail ligada e testada (2026-12-27). Antes do lançamento, rever o serviço de envio (item 8) |
 | 9 | Página da loja: textos, ícone e imagens | Claude prepara e o Bruno revisa e envia | ✅ textos, ícone, imagem de destaque e as 6 capturas da pasta `loja/` enviados pelo Bruno (2026-12-27) |
 | 10 | Formulários da Play Console | Bruno, com o roteiro deste documento | em andamento |
 | 11 | Teste fechado: 12 testadores por 14 dias | Bruno e os testadores | a fazer |
