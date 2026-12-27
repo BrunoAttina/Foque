@@ -191,7 +191,7 @@ A Play exige um link público. O texto, em português e simples, conta:
   - pontos, moedas e compras da loja;
   - amizades e Pontos de Foco;
   - o nome e o e-mail vindos do Google, quando a pessoa entra com o Google;
-- **para quê:** fazer o app funcionar, mostrar o progresso e mostrar aos amigos quem está focando;
+- **para quê:** fazer o app funcionar, mostrar o progresso, mostrar aos amigos quem está focando e enviar mensagens do desenvolvedor por e-mail (quem pedir para não receber precisa ser retirado dos envios);
 - **com quem compartilha:** os amigos aceitos veem o @, a aparência, o nível e o foco atual. Os dados ficam no **Supabase**, o servidor do app;
 - o que o app **não faz:** não vende dados, não tem anúncios e não usa rastreamento;
 - **como excluir a conta** (item 4) e o e-mail de contato;
@@ -252,7 +252,7 @@ Roteiro de respostas, em **Painel → Configurar o app**:
 | Anúncios | Não tem anúncios. |
 | Classificação do conteúdo | Questionário: categoria "Utilitário/produtividade". Tem interação entre usuários? **Sim** (amigos veem o @ e mandam Pontos de Foco), mas sem chat nem texto livre. |
 | Público-alvo | 13 anos ou mais (ver item 6). Não é voltado para crianças. |
-| Segurança dos dados | Coleta: **e-mail**, **nome de usuário**, **atividade no app** (focos e pontos). Finalidade: funcionalidade do app e gerenciamento da conta. Não compartilha com terceiros. Dados criptografados em trânsito: **sim**. Usuário pode pedir exclusão: **sim** (link do item 4.3). |
+| Segurança dos dados | Coleta: **e-mail**, **nome de usuário**, **atividade no app** (focos e pontos). Finalidade: funcionalidade do app e gerenciamento da conta; no e-mail, também **mensagens do desenvolvedor** (marcado pelo Bruno na Play Console). Não compartilha com terceiros. Dados criptografados em trânsito: **sim**. Usuário pode pedir exclusão: **sim** (link do item 4.3). |
 | App de órgão do governo, financeiro, de saúde | Não. |
 | Política de privacidade | Link do item 6. |
 
