@@ -1,0 +1,25 @@
+/* Design system "Glacial Focus Game" (Documentacao/design.md), nas páginas web. */
+@font-face { font-family: Outfit; font-weight: 700; font-display: swap; src: url(fontes/Outfit_700Bold.ttf); }
+@font-face { font-family: Jakarta; font-weight: 500; font-display: swap; src: url(fontes/PlusJakartaSans_500Medium.ttf); }
+@font-face { font-family: Jakarta; font-weight: 700; font-display: swap; src: url(fontes/PlusJakartaSans_700Bold.ttf); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf8ff; color: #131b2e; font: 500 16px/1.6 Jakarta, system-ui, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+header { text-align: center; margin-bottom: 24px; }
+header img { width: 112px; height: 112px; border-radius: 28px; border: 1.5px solid #e0f2fe; }
+h1, h2 { font-family: Outfit, system-ui, sans-serif; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 32px; color: #00668a; margin: 16px 0 4px; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+.suave { color: #3e484f; margin: 0; }
+section { background: #fff; border: 1.5px solid #e0f2fe; border-radius: 16px; padding: 20px; margin-top: 16px; box-shadow: 0 8px 24px rgb(2 132 199 / 8%); }
+section p { margin: 0 0 8px; }
+section > :last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 8px; padding-left: 22px; }
+li { margin: 4px 0; }
+strong { font-weight: 700; }
+a { color: #00668a; font-weight: 700; }
+a:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
+.botao { display: inline-block; background: #38bdf8; color: #004965; border-radius: 999px; padding: 12px 24px; text-decoration: none; box-shadow: 0 4px 0 #0284c7; margin: 4px 0 8px; }
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 #0284c7; }
+footer { text-align: center; margin-top: 32px; font-size: 14px; }
+footer a { display: inline-block; margin: 4px 10px; }
