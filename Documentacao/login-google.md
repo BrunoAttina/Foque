@@ -21,11 +21,21 @@ A pessoa pode criar a conta ou entrar no Foque com a conta Google, além de e-ma
 ## Configuração (fora do código)
 | Onde | O quê |
 | --- | --- |
-| Google Cloud Console | Projeto "Foque", tela de consentimento OAuth (tipo Externo; publicada em 2026-12-27, qualquer conta Google entra). Dois IDs de cliente OAuth: **Aplicativo da Web** (usado pelo Supabase e pelo app) e **Android** (pacote `com.attina.foque` + SHA-1 da chave que assina o app). |
+| Google Cloud Console | Projeto "Foque", tela de consentimento OAuth (tipo Externo; publicada em 2026-12-27, qualquer conta Google entra). IDs de cliente OAuth: um **Aplicativo da Web** (usado pelo Supabase e pelo app) e um **Android** para cada chave que assina o app (pacote `com.attina.foque` + SHA-1; ver a tabela abaixo). |
 | Supabase → Authentication → Providers → Google | Ativado, com o Client ID e o Client Secret do cliente **Web**. Em "Client IDs autorizados": o do Web primeiro, depois o do Android. |
 | `.env.local` (fora do Git) | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` = Client ID do cliente **Web**. Não é secreto. O Client Secret fica só no painel do Supabase. |
 
-**SHA-1 da chave:** hoje o app (emulador e APK de release) é assinado com a chave de depuração padrão, SHA-1 `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25`. Ao publicar na Play Store, cadastrar também o SHA-1 da chave da loja em um novo cliente Android.
+**SHA-1 das chaves:** cada chave precisa do seu próprio cliente Android no Google Cloud. A Play assina o app com **três chaves** (assinatura pronta para criptografia pós-quântica), conforme a versão do Android do aparelho. As três ficam em **Play Console → Assinatura de apps**.
+
+| Chave | Quando é usada | SHA-1 |
+| --- | --- | --- |
+| Depuração | app de desenvolvimento e APKs de teste antigos | `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25` |
+| Envio (do Bruno) | builds de release feitos no computador | `90:F2:4A:6A:B7:0E:BD:72:79:45:C5:D7:BB:E5:31:1C:A5:CD:11:86` |
+| Play, clássica | app da loja no Android 17 ou mais novo | `5F:4A:BA:81:7F:F6:87:EB:B0:7B:5B:37:6B:D3:32:02:76:2B:86:46` |
+| Play, pós-quântica | app da loja no Android 17 ou mais novo | `09:CC:A6:A9:C9:63:72:8B:98:47:4A:52:57:E9:8A:2C:2D:F8:3C:01` |
+| Play, Android 16 ou anterior | app da loja no Android 16 ou anterior | `78:31:E3:28:1E:CB:1C:73:78:95:8F:8F:EC:E3:AB:0B:89:30:E1:0C` |
+
+Se faltar alguma, o login falha só nos aparelhos que usam aquela chave, com a mensagem "Não foi possível entrar com o Google. Verifique sua conexão e tente de novo". Foi o que aconteceu em 2026-12-27, com só a clássica cadastrada; resolvido ao cadastrar as outras duas.
 
 ## No app
 - Biblioteca `@react-native-google-signin/google-signin` (módulo "Original", gratuito). Tem código nativo: exige gerar o app de novo (`npx expo run:android` ou um APK novo).
@@ -35,4 +45,3 @@ A pessoa pode criar a conta ou entrar no Foque com a conta Google, além de e-ma
 
 ## Em aberto
 - **Entrar com Apple** e Google no iPhone, quando houver versão iOS.
-- Cadastrar no Google Cloud o SHA-1 da chave de assinatura da Play (novo cliente Android) e testar o login no app instalado pela loja.

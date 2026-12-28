@@ -34,7 +34,7 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | # | Teste | Resultado esperado | Situação |
 | --- | --- | --- | --- |
 | G2 | **Conta nova pelo Google:** entrar pela primeira vez com uma conta Google que não tem cadastro. | Escolher o @, depois a apresentação do tutorial, depois a aba Focar com o cartão "Primeiros passos". | Pendente |
-| G1 | Entrar com o Google usando o mesmo e-mail de uma conta de e-mail e senha (a do @blambaa; precisa entrar com essa conta Google no emulador). | Aviso "Contas unidas" e a mesma conta (pontos, amigos, moedas). | Pendente |
+| G1 | Entrar com o Google usando o mesmo e-mail de uma conta de e-mail e senha (a do @blambaa; precisa entrar com essa conta Google no emulador). | Aviso "Contas unidas" e a mesma conta (pontos, amigos, moedas). | Login ok em 2026-12-27 pelo app da Play; falta confirmar o aviso e os dados mantidos |
 
 ---
 
@@ -67,7 +67,7 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 ## Preparação para a loja
 | # | Teste | Resultado esperado | Situação |
 | --- | --- | --- | --- |
-| L1 | **Entrar com Google** no APK com o pacote novo (`com.attina.foque`), depois de criar o cliente Android no Google Cloud. | Entra normalmente. | Pendente |
+| L1 | **Entrar com Google** no APK com o pacote novo (`com.attina.foque`), depois de criar o cliente Android no Google Cloud. | Entra normalmente. | ✅ ok em 2026-12-27, no app instalado pela Play, com duas contas Google |
 | L2 | **Excluir a conta** de quem entrou com o Google. | Volta para a tela de entrada; entrar de novo com o Google cria uma conta nova, que pede o @. | Pendente (conta de e-mail e senha: ok em 2026-12-26) |
 | L3 | **Passar de 12 h de foco** no mesmo dia. | O foco entra no histórico, sem pontos. | Conferido só no banco local em 2026-12-26 |
 | L4 | **Esqueci minha senha até o fim:** pedir o código, digitar, criar a senha nova e entrar. Precisa do e-mail configurado no Supabase. | Entra na conta; a senha antiga não vale mais; outros aparelhos são desconectados. | OK em 2026-12-27, no APK release: e-mail recebido, código aceito, senha nova criada e entrada na conta. Falta conferir a saída nos outros aparelhos |
