@@ -75,9 +75,9 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | L6 | **Criar conta com a confirmação de e-mail ligada:** criar, tentar entrar antes de confirmar, abrir o link e entrar. | Antes de confirmar, avisa para procurar o link; o link abre a página "E-mail confirmado"; depois entra normalmente. | OK em 2026-12-27 (e-mail, link, página e entrada). Falta tentar entrar antes de confirmar |
 | L5 | **Sair no meio da troca de senha**, depois do código e antes de salvar. | Volta para o login, sem entrar na conta. | Pendente |
 | L7 | **Janela de novidades:** abrir o app, fechar com e sem a caixa marcada, reabrir e mudar a versão. | Sem marcar, volta ao reabrir. Marcada, só volta na versão nova. | OK em 2026-12-28, no app de desenvolvimento. Falta ver numa conta nova (depois do tutorial) |
-| L8 | **Tempos e tipos de foco**, depois de aplicar a migration `0017`: criar focos de 5 e 25 minutos e concluir um de 5. | Os dois são criados, a lista mostra o tipo e o foco concluído soma 1 em "Foca Ligeira". | Banco local: ok em 2026-12-28. Falta no app, com a migration aplicada |
-| L9 | **Conquistas por tipo de quem já usava o app**, depois da migration `0017`. | Aparecem na tela Conquistas com as moedas na carteira, sem destaque no próximo foco. | Banco local: ok em 2026-12-28. Falta no app |
-| L10 | **Versão 1.0.0 do app** com a migration `0017` aplicada: criar e concluir um foco. | Continua funcionando como antes. | Pendente |
+| L8 | **Tempos e tipos de foco**, depois de aplicar a migration `0017`: criar focos de 5 e 25 minutos e concluir um de 5. | Os dois são criados, a lista mostra o tipo e o foco concluído soma 1 em "Foca Ligeira". | OK em 2026-12-28, no app de desenvolvimento, com o banco real |
+| L9 | **Conquistas por tipo de quem já usava o app**, depois da migration `0017`. | Aparecem na tela Conquistas com as moedas na carteira, sem destaque no próximo foco. | Contagem do histórico: ok no app em 2026-12-28. Conquista obtida e moedas: ok só no banco local |
+| L10 | **Versão 1.0.0 do app** com a migration `0017` aplicada: criar e concluir um foco. | Continua funcionando como antes. | Criar, listar, apagar e ler conquistas: ok em 2026-12-28, repetindo as chamadas da 1.0.0 ao servidor. Falta concluir um foco no app 1.0.0 |
 
 ---
 
