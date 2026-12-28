@@ -10,7 +10,7 @@ module.exports = defineConfig([
   },
   {
     // Rodam no Node, e não no app.
-    files: ['app.config.js', 'scripts/*.js'],
+    files: ['app.config.js', 'scripts/*.js', 'loja/*.js'],
     languageOptions: { globals: { __dirname: 'readonly', Buffer: 'readonly' } },
   },
 ]);
