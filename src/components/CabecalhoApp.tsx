@@ -33,8 +33,8 @@ export function CabecalhoApp() {
         <Text style={styles.textoNivel}>Nv.{p.nivel}</Text>
         <View style={styles.progresso}>
           <BarraProgresso fracao={p.fracao} altura={12} />
-          <Text style={styles.textoPontos} numberOfLines={1}>
-            {pts(pontos)} / {pts(p.proximo)}
+          <Text style={styles.textoPontos} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            {pontos}/{pts(p.proximo)}
           </Text>
         </View>
       </View>
