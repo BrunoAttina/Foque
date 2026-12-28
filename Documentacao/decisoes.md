@@ -101,7 +101,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-28 | **Conquistas por tipo de foco:** Foca Ligeira, Foca Constante e Foca de Fôlego, em 7 níveis, 10 moedas cada e retroativas. As por tarefa passam a contar a partir de 5 minutos. | Sem isso, quem faz focos curtos ficaria sem conquistas. As metas são menores nos longos, que pedem mais tempo. |
 | 2026-12-28 | Os **Pontos de Foco de amigos** valem em qualquer foco, sem duração mínima. | Decisão do dono: não limitar. |
 | 2026-12-28 | **Sem focos prontos na tela Focar:** os botões de sugestão ("Ler um livro", "Codar"...) saem. O Foque só fala a sugestão, e um botão "Criar meu foco" leva ao cadastro. | Pedido do dono, depois de ver a prévia: o foco deve ser da própria pessoa, com o tempo que ela escolher. |
-| 2026-12-28 | **Ícone da moeda é um biscoito de peixe** (`assets/moeda/`, componente `IconeMoeda`), no lugar do cifrão. O nome continua "moedas". Dourado e com furinhos, para não ser confundido com o peixinho laranja dos Pontos de Foco de amigos. | Pedido do dono. |
+| 2026-12-28 | **Ícone da moeda é um biscoito de peixe** (`assets/moeda/`, componente `IconeMoeda`), no lugar do cifrão. O nome continua "moedas". Silhueta lisa em marrom, com o olho vazado, escolhida pelo dono entre 15 versões. A cor evita a confusão com o peixinho laranja dos Pontos de Foco de amigos. | Pedido do dono. |
 | 2026-12-28 | **Faixas dos tipos de foco** (migration `0018`): curto de 5 a 15 min (botões 5, 10 e 15), médio de 20 a 35 (20, 25 e 30) e longo a partir de 40 (40, 50 e 60). Quem já tinha ganho um nível não perde. | O dono escolheu os tempos de cada coluna; as faixas acompanham, para o tipo bater com o botão. |
 
 ## Decisões em aberto
