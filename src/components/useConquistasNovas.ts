@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react';
 import {
   CORES_DAS_CATEGORIAS,
   corDoNivel,
+  ICONES_DOS_TIPOS,
   MOEDAS_POR_CONQUISTA,
   niveisDoFoco,
+  niveisDoTipo,
   tituloDaConquistaFoco,
+  tituloDaConquistaTipo,
 } from '../domain/conquistas';
 import { buscarConquistasNovas, type ConquistaNova, marcarConquistasVistas } from '../services/conquistas';
 import { enviarPendentes } from '../services/filaSessoes';
@@ -31,11 +34,22 @@ export function useConquistasNovas(userId: string | undefined, ativo: boolean): 
       for (let tentativa = 0; tentativa < TENTATIVAS && !cancelado; tentativa++) {
         if (tentativa > 0) await new Promise((r) => setTimeout(r, INTERVALO_MS));
         await enviarPendentes(userId).catch(() => undefined);
-        const { fixas, porFoco, niveis } = await buscarConquistasNovas(userId);
+        const { fixas, porFoco, niveis, porTipo, niveisTipo } = await buscarConquistasNovas(userId);
         if (cancelado) return;
-        if (fixas.length === 0 && porFoco.length === 0) continue;
+        if (fixas.length === 0 && porFoco.length === 0 && porTipo.length === 0) continue;
 
         const lista: ConquistaNova[] = [
+          ...porTipo.flatMap((conquista) => {
+            const { atual } = niveisDoTipo(niveisTipo, conquista);
+            if (!atual) return [];
+            return {
+              chave: `tipo-${conquista.tipo}`,
+              titulo: tituloDaConquistaTipo(atual),
+              icone: ICONES_DOS_TIPOS[conquista.tipo],
+              cor: corDoNivel(atual),
+              moedas: MOEDAS_POR_CONQUISTA,
+            };
+          }),
           ...porFoco.map((foco) => {
             const { atual } = niveisDoFoco(niveis, foco);
             return {
@@ -55,7 +69,7 @@ export function useConquistasNovas(userId: string | undefined, ativo: boolean): 
           })),
         ];
         setNovas(lista);
-        await marcarConquistasVistas();
+        await marcarConquistasVistas(porTipo.length > 0);
         // As moedas das conquistas entraram na carteira no servidor.
         void useLoja.getState().carregar(userId);
         return;

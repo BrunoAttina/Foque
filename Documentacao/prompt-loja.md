@@ -20,7 +20,7 @@ ANEXOS
 O APP
 O Foque ajuda a largar o celular e focar. O nome junta "foco" e "foca": o mascote é uma foca simpática, irônica e carinhosa, que chama a pessoa de "humano".
 Como funciona:
-- A pessoa cadastra tarefas ("focos") com 15, 30, 45 ou 60 minutos, uma vez ou todo dia.
+- A pessoa cadastra tarefas ("focos") de 5 minutos a 2 horas, uma vez ou todo dia.
 - Começa o cronômetro e deixa o celular de lado. Pode bloquear a tela, mas se sair do app, "o gelo quebra" e o foco se perde (Regra do Gelo Fino).
 - Cada minuto concluído vale 1 ponto e 1 moeda. Com pontos, sobe de nível.
 - Com moedas, troca a aparência da foca: Clássico, Bebê, Careca, Ninja e Princesa. As moedas são ganhas focando; não há compra com dinheiro.

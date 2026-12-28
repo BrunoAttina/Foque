@@ -8,9 +8,9 @@ import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
 import { Campo } from '../../../components/Campo';
 import { Chip } from '../../../components/Chip';
-import { OpcaoTempo } from '../../../components/OpcaoTempo';
+import { EscolhaTempo } from '../../../components/EscolhaTempo';
 import { pts } from '../../../domain/mensagens';
-import { emojiDaTarefa, feitaHoje, TEMPO_PADRAO, TEMPOS_SUGERIDOS, validarTarefa } from '../../../domain/tarefas';
+import { emojiDaTarefa, feitaHoje, TEMPO_PADRAO, tipoDoFoco, validarTarefa } from '../../../domain/tarefas';
 import { ErroTarefas } from '../../../services/tarefas';
 import { useSessao } from '../../../store/sessao';
 import { type Tarefa, useTarefas } from '../../../store/tarefas';
@@ -97,16 +97,7 @@ export default function TelaTarefas() {
 
               <View style={styles.grupo}>
                 <Text style={rotuloSecao}>Duração</Text>
-                <View style={styles.duracoes} accessibilityRole="radiogroup">
-                  {TEMPOS_SUGERIDOS.map((minutos) => (
-                    <OpcaoTempo
-                      key={minutos}
-                      minutos={minutos}
-                      ativa={duracao === minutos}
-                      onPress={() => setDuracao(minutos)}
-                    />
-                  ))}
-                </View>
+                <EscolhaTempo minutos={duracao} onMudar={setDuracao} />
               </View>
 
               <View style={styles.grupo}>
@@ -117,7 +108,7 @@ export default function TelaTarefas() {
                 </View>
                 <Text style={styles.ajuda}>
                   {repete
-                    ? 'O foco fica na lista e volta todo dia. Bom para um hábito, como ler 30 minutos por dia.'
+                    ? 'O foco fica na lista e volta todo dia. Bom para um hábito, como ler um pouco por dia.'
                     : 'O foco some da lista assim que você concluir. Bom para uma tarefa de uma vez só.'}
                 </Text>
               </View>
@@ -158,6 +149,7 @@ export default function TelaTarefas() {
                   color={feitaHoje(item, hoje) ? cores.secondary : cores.onSurfaceVariant}
                 />
                 <Text style={[styles.textoSelo, feitaHoje(item, hoje) && { color: cores.secondary }]}>
+                  {tipoDoFoco(item.duracaoMinutos).nome} ·{' '}
                   {feitaHoje(item, hoje)
                     ? 'Todo dia · feito hoje'
                     : item.repeteDiariamente
@@ -205,10 +197,6 @@ const styles = StyleSheet.create({
     gap: espaco.md,
   },
   grupo: {
-    gap: espaco.sm,
-  },
-  duracoes: {
-    flexDirection: 'row',
     gap: espaco.sm,
   },
   opcoes: {

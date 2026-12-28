@@ -1,9 +1,32 @@
 // Regras de validação de tarefas. Funções puras.
 
 export const NOME_MAXIMO = 60;
-/** Durações possíveis de um foco, em minutos (cadastro na aba Focos). */
-export const TEMPOS_SUGERIDOS = [15, 30, 45, 60] as const;
-export const TEMPO_PADRAO = 30;
+
+/** Duração de um foco, em minutos: de 5 em 5 (restrição tasks_duracao_permitida, migration 0017). */
+export const TEMPO_MINIMO = 5;
+export const TEMPO_MAXIMO = 120;
+export const PASSO_TEMPO = 5;
+/** Curto de propósito: o primeiro foco de quem aceita o padrão precisa ser fácil de concluir. */
+export const TEMPO_PADRAO = 10;
+
+/** O tipo sai da duração; a pessoa escolhe só o tempo. As mesmas faixas estão na função tipo_do_foco (0017). */
+export type TipoFoco = 'curto' | 'medio' | 'longo';
+
+export const TIPOS_DE_FOCO: { id: TipoFoco; nome: string; plural: string; faixa: string; tempos: readonly number[] }[] = [
+  { id: 'curto', nome: 'Curto', plural: 'curtos', faixa: '5 a 14 min', tempos: [5, 10] },
+  { id: 'medio', nome: 'Médio', plural: 'médios', faixa: '15 a 44 min', tempos: [15, 30] },
+  { id: 'longo', nome: 'Longo', plural: 'longos', faixa: '45 min ou mais', tempos: [45, 60] },
+];
+
+export function tipoDoFoco(minutos: number) {
+  const id: TipoFoco = minutos >= 45 ? 'longo' : minutos >= 15 ? 'medio' : 'curto';
+  return TIPOS_DE_FOCO.find((t) => t.id === id) ?? TIPOS_DE_FOCO[0];
+}
+
+/** Próximo tempo do botão + ou −, sem sair dos limites. */
+export function ajustarTempo(minutos: number, direcao: 1 | -1): number {
+  return Math.min(TEMPO_MAXIMO, Math.max(TEMPO_MINIMO, minutos + direcao * PASSO_TEMPO));
+}
 
 /** Missões sugeridas para quem ainda não tem tarefas. */
 export const MISSOES_SUGERIDAS = ['Ler um livro', 'Codar', 'Estudar', 'Foco profundo'] as const;
@@ -36,8 +59,8 @@ export function validarTarefa(nomeTexto: string, duracaoMinutos: number): Result
     return { ok: false, erro: `O nome pode ter até ${NOME_MAXIMO} caracteres.` };
   }
 
-  if (!(TEMPOS_SUGERIDOS as readonly number[]).includes(duracaoMinutos)) {
-    return { ok: false, erro: `Escolha uma duração: ${TEMPOS_SUGERIDOS.join(', ')} minutos.` };
+  if (duracaoMinutos < TEMPO_MINIMO || duracaoMinutos > TEMPO_MAXIMO || duracaoMinutos % PASSO_TEMPO !== 0) {
+    return { ok: false, erro: `Escolha um tempo de ${TEMPO_MINIMO} a ${TEMPO_MAXIMO} minutos.` };
   }
 
   return { ok: true, nome, duracaoMinutos };

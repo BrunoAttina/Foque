@@ -76,7 +76,7 @@ A migração para o Expo Router já foi feita: o entry point é `expo-router/ent
 | `pontos_de_amigos` | `remetente_id`, `destinatario_id`, `sessao_id`, `criado_em`, `visto`, `creditado` | Cada um vê os que deu e recebeu; escrita só por `enviar_ponto`, `receber_pontos` e `registrar_sessao` | Criada (`0013`), no lugar de `reacoes_foco` (`0012`). Pontos de Foco de amigos da Banquisa do Foco |
 | `amizades` | `solicitante_id`, `destinatario_id`, `status` (pendente, aceita, recusada), `resposta_vista` | Cada um vê os pedidos em que participa; escrita só pelas funções de amizade | Criada (`0011`). Substitui `follows` (`0001`), que fica sem uso até ser apagada |
 | `progress` | user_id, `pontos_totais` | O próprio usuário e quem o segue leem; só funções do servidor alteram | Criada (`0001`) |
-| `tasks` | id, user_id (automático), nome, duração (15/30/45/60), `repete_diariamente`, `concluida_em` | Só o dono lê e altera | Criada (`0003`); repetição e durações fixas na `0009` |
+| `tasks` | id, user_id (automático), nome, duração (5 a 120, de 5 em 5), `repete_diariamente`, `concluida_em` | Só o dono lê e altera | Criada (`0003`); repetição na `0009`; tempos na `0017` |
 | `focus_sessions` | id (gerado no aparelho), user_id, tarefa, duração, início, fim, status, pontos | Só o dono lê; só a função `registrar_sessao` escreve | Criada (`0002`) |
 | `focos_ativos` | `user_id` (chave), `tarefa`, `duracao_minutos`, `inicio`, `fim_previsto`, `atualizado_em` | O próprio usuário e quem o segue leem; só as funções `iniciar_foco`, `encerrar_foco` e `registrar_sessao` escrevem | Criada (`0004`) |
 | `carteiras` | user_id, `moedas` | Só o dono lê; só as funções alteram | Criada (`0005`) |

@@ -1,5 +1,7 @@
 // Conquistas de Foco: textos, cores e progresso. Funções puras.
-// Regras em Documentacao/conquistas.md; quem dá as conquistas é o servidor (migration 0010).
+// Regras em Documentacao/conquistas.md; quem dá as conquistas é o servidor (migrations 0010 e 0017).
+
+import { TIPOS_DE_FOCO, type TipoFoco } from './tarefas';
 
 /** Moedas de cada conquista (fixa ou nível de personalizada). Igual à constante da migration 0010. */
 export const MOEDAS_POR_CONQUISTA = 10;
@@ -36,6 +38,16 @@ export const CORES_DOS_NIVEIS: Record<string, string> = {
   'arco-iris': '#ec4899',
 };
 
+const NOMES_DOS_NIVEIS: Record<string, string> = {
+  gelo: 'Gelo',
+  bronze: 'Bronze',
+  prata: 'Prata',
+  ouro: 'Ouro',
+  diamante: 'Diamante',
+  aurora: 'Aurora',
+  'arco-iris': 'Arco-íris Polar',
+};
+
 /** Faixas do selo "arco-íris polar" (nível 7). */
 export const FAIXAS_ARCO_IRIS = ['#38bdf8', '#10b981', '#eab308', '#ec4899', '#8b5cf6'];
 
@@ -66,6 +78,30 @@ export interface ConquistaFoco {
   nivelEm: string | null;
 }
 
+/** Nível de uma conquista por tipo de foco (tabela niveis_conquista_tipo, migration 0017). */
+export interface NivelTipo {
+  tipo: TipoFoco;
+  nivel: number;
+  meta: number;
+  /** "Foca Ligeira". O nível aparece depois, pela cor: "Foca Ligeira · Prata". */
+  titulo: string;
+  cor: string;
+}
+
+export interface ConquistaTipo {
+  tipo: TipoFoco;
+  quantidade: number;
+  /** 0 = ainda sem conquista. */
+  nivel: number;
+  nivelEm: string | null;
+}
+
+export const ICONES_DOS_TIPOS: Record<TipoFoco, string> = {
+  curto: 'bolt',
+  medio: 'timelapse',
+  longo: 'scuba-diving',
+};
+
 /** Valores do usuário que as conquistas fixas usam (função meu_progresso_conquistas). */
 export interface ProgressoConquistas {
   pontos: number;
@@ -87,7 +123,29 @@ export function descricaoDaConquistaFoco(quantidade: number, nomeDoFoco: string)
   return `Concluiu ${quantidade} ${quantidade === 1 ? 'foco' : 'focos'} de ${nomeDoFoco.toLowerCase()}`;
 }
 
-export function corDoNivel(nivel: NivelFoco | undefined): string {
+/** Nome da conquista por tipo: "Foca Ligeira · Prata". */
+export function tituloDaConquistaTipo(nivel: NivelTipo): string {
+  return `${nivel.titulo} · ${NOMES_DOS_NIVEIS[nivel.cor] ?? `Nível ${nivel.nivel}`}`;
+}
+
+/** "Concluiu 32 focos curtos (5 a 14 min)". */
+export function descricaoDaConquistaTipo({ tipo, quantidade }: ConquistaTipo): string {
+  const t = TIPOS_DE_FOCO.find((x) => x.id === tipo) ?? TIPOS_DE_FOCO[0];
+  if (quantidade === 0) return `Nenhum foco ${t.nome.toLowerCase()} ainda (${t.faixa})`;
+  const focos = quantidade === 1 ? `1 foco ${t.nome.toLowerCase()}` : `${quantidade} focos ${t.plural}`;
+  return `Concluiu ${focos} (${t.faixa})`;
+}
+
+/** O nível atual e o próximo de uma conquista por tipo. */
+export function niveisDoTipo(niveis: NivelTipo[], conquista: ConquistaTipo) {
+  const ordenados = niveis.filter((n) => n.tipo === conquista.tipo).sort((a, b) => a.nivel - b.nivel);
+  return {
+    atual: ordenados.find((n) => n.nivel === conquista.nivel),
+    proximo: ordenados.find((n) => n.nivel > conquista.nivel),
+  };
+}
+
+export function corDoNivel(nivel: { cor: string } | undefined): string {
   return (nivel && CORES_DOS_NIVEIS[nivel.cor]) ?? CORES_DOS_NIVEIS.gelo;
 }
 

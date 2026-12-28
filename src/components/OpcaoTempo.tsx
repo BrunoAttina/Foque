@@ -27,8 +27,10 @@ export function OpcaoTempo({ minutos, ativa, onPress }: OpcaoTempoProps) {
             pressed ? { marginTop: 2, marginBottom: 1 } : { marginBottom: ativa ? 4 : 3 },
           ]}
         >
-          <Text style={[styles.minutos, ativa && { color: cores.onPrimaryContainer }]}>{minutos}</Text>
-          <Text style={[styles.min, ativa && { color: cores.onPrimaryContainer }]}>min</Text>
+          <Text style={[styles.minutos, ativa && { color: cores.onPrimaryContainer }]}>
+            {minutos}
+            <Text style={[styles.min, ativa && { color: cores.onPrimaryContainer }]}> min</Text>
+          </Text>
           <Text style={[styles.pts, ativa && styles.ptsAtivo]}>+{pts(minutos)}</Text>
         </View>
       )}
@@ -38,13 +40,12 @@ export function OpcaoTempo({ minutos, ativa, onPress }: OpcaoTempoProps) {
 
 const styles = StyleSheet.create({
   base: {
-    flex: 1,
     borderRadius: raio.md,
   },
   face: {
     borderRadius: raio.md,
     alignItems: 'center',
-    paddingVertical: espaco.sm + 2,
+    paddingVertical: espaco.xs + 2,
     borderWidth: 1,
     borderColor: cores.iceBorder,
   },
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
   pts: {
     ...tipografia.labelSm,
     color: cores.primary,
-    marginTop: espaco.xs,
     paddingHorizontal: 6,
     paddingVertical: 1,
   },

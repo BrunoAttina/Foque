@@ -190,7 +190,8 @@ export default function TelaSessao() {
   const vao = compacta ? espaco.sm : espaco.md;
   const relogio = tamanhoDoRelogio(alturaJanela);
   const escala = relogio / RELOGIO_MAX;
-  const tamanhoTempo = Math.round(46 * escala);
+  // Focos de 100 min ou mais mostram três dígitos ("108:00"), que precisam caber no anel.
+  const tamanhoTempo = Math.round((tarefa.duracaoMinutos >= 100 ? 39 : 46) * escala);
   // A banquisa ocupa sempre a largura toda; se a tela não couber, ela rola.
   const larguraPalco = larguraJanela - 2 * espaco.lg;
   const alturaCena = Math.floor(larguraPalco / PROPORCAO_CENA);

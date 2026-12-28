@@ -9,6 +9,16 @@ export const NOVIDADES = {
   versao: '1.0.1',
   itens: [
     {
+      icone: 'timer',
+      titulo: 'Focos no seu tempo',
+      texto: 'Comece com 5 minutos ou vá até 2 horas. Você escolhe.',
+    },
+    {
+      icone: 'emoji-events',
+      titulo: 'Conquistas por tipo de foco',
+      texto: 'Focos curtos, médios e longos agora têm conquistas próprias, com 7 níveis cada.',
+    },
+    {
       icone: 'wifi-off',
       titulo: 'Mensagens de erro mais claras',
       texto: 'O app avisa se o problema é a sua internet ou se é do nosso lado.',

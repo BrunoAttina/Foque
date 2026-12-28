@@ -5,8 +5,11 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import {
   CORES_DAS_CATEGORIAS,
   corDoNivel,
+  ICONES_DOS_TIPOS,
   niveisDoFoco,
+  niveisDoTipo,
   tituloDaConquistaFoco,
+  tituloDaConquistaTipo,
 } from '../domain/conquistas';
 import { buscarConquistas, type ConquistasDaPessoa } from '../services/conquistas';
 import { cartao, cores, espaco, rotuloSecao, tipografia } from '../theme';
@@ -69,6 +72,18 @@ export function ResumoConquistas({ userId, username, meu }: ResumoConquistasProp
         cor: corDoNivel(atual),
         arcoIris: atual.cor === 'arco-iris',
         data: foco.nivelEm ?? '',
+      });
+    }
+    for (const conquista of dados.porTipo) {
+      const { atual } = niveisDoTipo(dados.niveisTipo, conquista);
+      if (!atual) continue;
+      itens.push({
+        chave: `tipo-${conquista.tipo}`,
+        titulo: tituloDaConquistaTipo(atual),
+        icone: ICONES_DOS_TIPOS[conquista.tipo],
+        cor: corDoNivel(atual),
+        arcoIris: atual.cor === 'arco-iris',
+        data: conquista.nivelEm ?? '',
       });
     }
     for (const obtida of dados.obtidas) {

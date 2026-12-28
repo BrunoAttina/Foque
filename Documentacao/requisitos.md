@@ -37,11 +37,11 @@
 | RF-32 | O Perfil mostra quantos amigos o usuário tem. Tocar no número abre a aba Amigos. (Antes: números de seguindo e seguidores.) | Alta | Implementado |
 | RF-33 | A aba Amigos tem a lista de amigos e um botão de sino com o número de notificações de amizade (pedidos recebidos e respostas novas). O sino abre a tela de notificações, onde o usuário aceita ou recusa pedidos e vê se os pedidos que enviou foram aceitos ou recusados. (Antes: listas "Seguindo" e "Seguidores".) | Alta | Implementado |
 | RF-34 | O nível de foco de cada pessoa aparece em toda a aba Amigos e no perfil dela, mesmo sem ser amigo. Os pontos e o "Focando agora" ficam visíveis só para amigos. | Alta | Implementado |
-| RF-35 | Um foco só pode ter 15, 30, 45 ou 60 minutos, no cadastro e na tela Focar. | Alta | Implementado |
+| RF-35 | Um foco dura de 5 minutos a 2 horas, de 5 em 5, e o app mostra o tipo (curto, médio ou longo). Ver [focos.md](focos.md). | Alta | Implementado |
 | RF-36 | Ao cadastrar um foco, o usuário escolhe se ele é apagado ao ser concluído (uma vez) ou se repete todo dia. O foco diário fica marcado como "feito hoje" e volta no dia seguinte. Ver [focos.md](focos.md). | Alta | Implementado |
 | RF-37 | O usuário vê o histórico dos focos concluídos (nome, horário, duração e pontos), do mais recente para o mais antigo, agrupado por dia com o total de minutos. Abre pelo Perfil. | Alta | Implementado |
 | RF-38 | O usuário ganha conquistas fixas (pontos, focos concluídos, variedade e loja), cada uma com 10 moedas de recompensa. Ver [conquistas.md](conquistas.md). | Alta | Implementado |
-| RF-39 | O usuário ganha conquistas personalizadas por foco (ex.: "Bom em ler livros"), que sobem de nível com a quantidade de focos concluídos daquela tarefa. | Alta | Implementado |
+| RF-39 | O usuário ganha conquistas personalizadas por foco (ex.: "Bom em ler livros"), que sobem de nível com a quantidade de focos concluídos daquela tarefa, e conquistas por tipo de foco (curto, médio e longo), também em níveis. | Alta | Implementado |
 | RF-40 | As conquistas aparecem no Perfil do usuário e no perfil que os outros veem. | Alta | Implementado |
 | RF-41 | O usuário pode criar a conta ou entrar com a conta Google. Se já existe uma conta com o mesmo e-mail, as duas viram uma só e o app avisa. Ver [login-google.md](login-google.md). | Alta | Implementado (Android) |
 | RF-42 | Na tela da sessão de foco, uma cena animada (vista de cima, a 50°) mostra a foca do usuário e até 12 amigos focando agora, cada um com a animação da tarefa; tocar numa foca mostra o que ela está focando. A cena pode ser escondida. Ver [banquisa-do-foco.md](banquisa-do-foco.md). | Média | Implementado |

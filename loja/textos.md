@@ -17,7 +17,7 @@ A foca também se chama Foque. Ela é simpática, um pouco irônica e chama voc�
 
 COMO FUNCIONA
 • Crie um foco: estudar, ler, trabalhar, arrumar o quarto.
-• Escolha 15, 30, 45 ou 60 minutos, uma vez só ou todo dia.
+• Escolha de 5 minutos a 2 horas, uma vez só ou todo dia.
 • Comece o cronômetro e deixe o celular de lado.
 
 A REGRA DO GELO FINO
@@ -42,16 +42,13 @@ Para quem tem 13 anos ou mais, estuda ou trabalha e já pegou o celular "só um 
 O Foque é gratuito e não tem anúncios. A foca trabalha por peixe.
 <!-- /completa -->
 
-## Novidades da versão 1.0.0 (até 500)
+## Novidades da versão 1.0.1 (até 500)
 
 <!-- novidades -->
-Primeira versão do Foque!
+Novidades da versão 1.0.1:
 
-• Crie focos de 15, 30, 45 ou 60 minutos.
-• Termine o foco sem sair do app, ou o gelo quebra.
-• Ganhe pontos e moedas, suba de nível e desbloqueie conquistas.
-• Foque junto com os amigos na banquisa.
-• Troque a aparência da sua foca.
-
-Bom foco, humano.
+• Focos no seu tempo: comece com 5 minutos ou vá até 2 horas.
+• Conquistas para focos curtos, médios e longos, com 7 níveis cada. Os focos que você já fez contam.
+• Mensagens de erro mais claras: o app avisa se o problema é a sua internet ou se é do nosso lado.
+• Janela de novidades: a cada atualização, você vê o que mudou ao abrir o app.
 <!-- /novidades -->

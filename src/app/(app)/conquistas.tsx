@@ -10,17 +10,24 @@ import {
   CORES_DAS_CATEGORIAS,
   corDoNivel,
   descricaoDaConquistaFoco,
+  descricaoDaConquistaTipo,
+  ICONES_DOS_TIPOS,
   MOEDAS_POR_CONQUISTA,
   NOMES_DAS_CATEGORIAS,
   niveisDoFoco,
+  niveisDoTipo,
   progressoDaFixa,
   tituloDaConquistaFoco,
+  tituloDaConquistaTipo,
   unidadeDaCategoria,
   type ConquistaFixa,
   type ConquistaFoco,
+  type ConquistaTipo,
   type NivelFoco,
+  type NivelTipo,
   type ProgressoConquistas,
 } from '../../domain/conquistas';
+import { TIPOS_DE_FOCO } from '../../domain/tarefas';
 import { buscarConquistas, type ConquistasDaPessoa, ErroConquistas } from '../../services/conquistas';
 import { useAuth } from '../../store/auth';
 import { cartao, cores, espaco, rotuloSecao, tipografia } from '../../theme';
@@ -77,6 +84,15 @@ export default function TelaConquistas() {
   // Personalizadas: do dono, também as que ainda não viraram conquista (progresso para o nível 1).
   const porFoco = (dados?.porFoco ?? []).filter((f) => f.nivel >= 1 || (meu && f.quantidade > 0));
 
+  // Por tipo: do dono, os três sempre aparecem, mesmo sem nenhum foco ainda.
+  const porTipo: ConquistaTipo[] =
+    dados && dados.niveisTipo.length > 0
+      ? TIPOS_DE_FOCO.map(
+          ({ id: tipo }) =>
+            dados.porTipo.find((c) => c.tipo === tipo) ?? { tipo, quantidade: 0, nivel: 0, nivelEm: null },
+        ).filter((c) => meu || c.nivel >= 1)
+      : [];
+
   // Fixas agrupadas por categoria (as três da loja ficam juntas).
   const grupos: { nome: string; itens: ConquistaFixa[] }[] = [];
   for (const c of dados?.catalogo ?? []) {
@@ -107,13 +123,22 @@ export default function TelaConquistas() {
 
         {dados ? (
           <>
+            {porTipo.length > 0 ? (
+              <View style={styles.secao}>
+                <Text style={rotuloSecao}>Por tipo de foco</Text>
+                {porTipo.map((c) => (
+                  <CartaoTipo key={c.tipo} conquista={c} niveis={dados.niveisTipo} />
+                ))}
+              </View>
+            ) : null}
+
             <View style={styles.secao}>
-              <Text style={rotuloSecao}>Por foco</Text>
+              <Text style={rotuloSecao}>Por tarefa</Text>
               {porFoco.length === 0 ? (
                 <Text style={styles.vazio}>
                   {meu
-                    ? 'Conclua 5 focos com o mesmo nome para ganhar a primeira conquista desse foco.'
-                    : 'Nenhuma conquista por foco ainda.'}
+                    ? 'Conclua 5 focos com o mesmo nome para ganhar a primeira conquista dessa tarefa.'
+                    : 'Nenhuma conquista por tarefa ainda.'}
                 </Text>
               ) : null}
               {porFoco.map((foco) => (
@@ -144,18 +169,56 @@ export default function TelaConquistas() {
 
 function CartaoFoco({ foco, niveis }: { foco: ConquistaFoco; niveis: NivelFoco[] }) {
   const { atual, proximo } = niveisDoFoco(niveis, foco);
-  const titulo = atual ? tituloDaConquistaFoco(atual, foco.nome) : foco.nome;
+  return (
+    <CartaoNiveis
+      icone="emoji-events"
+      cor={atual?.cor}
+      titulo={atual ? tituloDaConquistaFoco(atual, foco.nome) : foco.nome}
+      descricao={descricaoDaConquistaFoco(foco.quantidade, foco.nome)}
+      quantidade={foco.quantidade}
+      proximo={proximo && { meta: proximo.meta, titulo: tituloDaConquistaFoco(proximo, foco.nome) }}
+    />
+  );
+}
+
+function CartaoTipo({ conquista, niveis }: { conquista: ConquistaTipo; niveis: NivelTipo[] }) {
+  const { atual, proximo } = niveisDoTipo(niveis, conquista);
+  return (
+    <CartaoNiveis
+      icone={ICONES_DOS_TIPOS[conquista.tipo]}
+      cor={atual?.cor}
+      titulo={atual ? tituloDaConquistaTipo(atual) : (proximo?.titulo ?? '')}
+      descricao={descricaoDaConquistaTipo(conquista)}
+      quantidade={conquista.quantidade}
+      proximo={proximo && { meta: proximo.meta, titulo: tituloDaConquistaTipo(proximo) }}
+    />
+  );
+}
+
+interface CartaoNiveisProps {
+  icone: string;
+  /** Cor do nível atual. Sem ela, a conquista ainda não foi obtida. */
+  cor: string | undefined;
+  titulo: string;
+  descricao: string;
+  quantidade: number;
+  /** undefined: já está no último nível. */
+  proximo: { meta: number; titulo: string } | undefined;
+}
+
+/** Conquista que sobe de nível, com a barra até o próximo. */
+function CartaoNiveis({ icone, cor, titulo, descricao, quantidade, proximo }: CartaoNiveisProps) {
   return (
     <View style={[cartao, styles.cartao]}>
-      <SeloConquista icone="emoji-events" cor={corDoNivel(atual)} bloqueada={!atual} arcoIris={atual?.cor === 'arco-iris'} />
+      <SeloConquista icone={icone} cor={corDoNivel(cor ? { cor } : undefined)} bloqueada={!cor} arcoIris={cor === 'arco-iris'} />
       <View style={styles.textos}>
         <Text style={styles.titulo}>{titulo}</Text>
-        <Text style={styles.descricao}>{descricaoDaConquistaFoco(foco.quantidade, foco.nome)}</Text>
+        <Text style={styles.descricao}>{descricao}</Text>
         {proximo ? (
           <>
-            <BarraProgresso fracao={foco.quantidade / proximo.meta} altura={8} />
+            <BarraProgresso fracao={quantidade / proximo.meta} altura={8} />
             <Text style={styles.proximo}>
-              {foco.quantidade} de {proximo.meta} para {`"${tituloDaConquistaFoco(proximo, foco.nome)}"`}
+              {quantidade} de {proximo.meta} para {`"${proximo.titulo}"`}
             </Text>
           </>
         ) : (
