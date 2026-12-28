@@ -19,6 +19,11 @@ export const NOVIDADES = {
       texto: 'Focos curtos, médios e longos agora têm conquistas próprias, com 7 níveis cada.',
     },
     {
+      icone: 'cookie',
+      titulo: 'Moedas de cara nova',
+      texto: 'Agora elas são biscoitos de peixe.',
+    },
+    {
       icone: 'wifi-off',
       titulo: 'Mensagens de erro mais claras',
       texto: 'O app avisa se o problema é a sua internet ou se é do nosso lado.',

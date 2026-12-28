@@ -49,6 +49,7 @@ Novidades da versão 1.0.1:
 
 • Focos no seu tempo: comece com 5 minutos ou vá até 2 horas.
 • Conquistas para focos curtos, médios e longos, com 7 níveis cada. Os focos que você já fez contam.
+• Moedas de cara nova: agora elas são biscoitos de peixe.
 • Mensagens de erro mais claras: o app avisa se o problema é a sua internet ou se é do nosso lado.
 • Janela de novidades: a cada atualização, você vê o que mudou ao abrir o app.
 <!-- /novidades -->
