@@ -5,6 +5,7 @@ import { moedas, pts } from '../domain/mensagens';
 import { progressoNoNivel } from '../domain/niveis';
 import { cartao, cores, espaco, tipografia } from '../theme';
 import { BarraProgresso } from './BarraProgresso';
+import { IconeMoeda } from './IconeMoeda';
 
 interface CartaoNivelProps {
   pontos: number;
@@ -44,7 +45,7 @@ export function CartaoNivel({ pontos, semProximoTitulo, ganhos }: CartaoNivelPro
           <MaterialIcons name="diamond" size={18} color={cores.primaryContainer} />
           <Text style={styles.textoGanhos}>+{pts(ganhos)}</Text>
           <View style={styles.divisor} />
-          <MaterialIcons name="paid" size={18} color={cores.amber} />
+          <IconeMoeda />
           <Text style={styles.textoGanhos}>+{moedas(ganhos)}</Text>
         </View>
       ) : null}

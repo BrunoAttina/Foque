@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BalaoFala } from '../../components/BalaoFala';
 import { Botao } from '../../components/Botao';
 import { CartaoNivel } from '../../components/CartaoNivel';
+import { IconeMoeda } from '../../components/IconeMoeda';
 import { Mascote } from '../../components/Mascote';
 import { SeloConquista } from '../../components/SeloConquista';
 import { useConquistasNovas } from '../../components/useConquistasNovas';
@@ -72,7 +73,7 @@ export default function TelaResultado() {
               <Text style={styles.tituloConquista}>{c.titulo}</Text>
             </View>
             <Text style={styles.moedasConquista}>+{c.moedas}</Text>
-            <MaterialIcons name="paid" size={18} color={cores.amber} />
+            <IconeMoeda />
           </View>
         ))}
 

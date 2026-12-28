@@ -1,6 +1,6 @@
 # Loja e moedas
 
-A pessoa ganha **moedas** focando e troca por aparências do Foque na **Loja**. A Loja fica no menu inferior, no lugar onde ficava o Perfil. O Perfil continua acessível pelo @ e pela foto no cabeçalho.
+A pessoa ganha **moedas** (com o ícone de um biscoito de peixe) focando e troca por aparências do Foque na **Loja**. A Loja fica no menu inferior, no lugar onde ficava o Perfil. O Perfil continua acessível pelo @ e pela foto no cabeçalho.
 
 **Status:** primeira versão implementada. Migration `0005_loja_e_moedas.sql` aplicada. O preço do Careca mudou na `0008_preco_careca.sql`.
 

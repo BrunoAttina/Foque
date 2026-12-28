@@ -1,4 +1,3 @@
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +11,7 @@ import { useSessao } from '../store/sessao';
 import { cores, espaco, fontes, raio, tipografia } from '../theme';
 import { Avatar } from './Avatar';
 import { BarraProgresso } from './BarraProgresso';
+import { IconeMoeda } from './IconeMoeda';
 
 /** Cabeçalho das abas: nível com a barra até o próximo, saldo de moedas (leva à Loja); @ e avatar levam ao Perfil. */
 export function CabecalhoApp() {
@@ -46,7 +46,7 @@ export function CabecalhoApp() {
         accessibilityLabel={`${textoMoedas(moedas)}, abrir a loja`}
         hitSlop={6}
       >
-        <MaterialIcons name="paid" size={18} color={cores.amber} />
+        <IconeMoeda />
         <Text style={styles.textoMoedas} numberOfLines={1}>
           {moedas}
         </Text>

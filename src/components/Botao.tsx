@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { cores, espaco, raio, tipografia } from '../theme';
+import { IconeMoeda } from './IconeMoeda';
 
 type NomeIcone = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -12,7 +13,8 @@ interface BotaoProps {
   /** primario: azul ártico · acento: âmbar (urgência) · secundario: gelo · perigo: vermelho suave */
   variante?: 'primario' | 'acento' | 'secundario' | 'perigo';
   desativado?: boolean;
-  icone?: NomeIcone;
+  /** Ícone do MaterialIcons, ou 'moeda' para o biscoito de peixe. */
+  icone?: NomeIcone | 'moeda';
   /** Botão grande, como o "Congelar tempo & focar". */
   grande?: boolean;
 }
@@ -52,7 +54,11 @@ export function Botao({ titulo, onPress, variante = 'primario', desativado = fal
               : { marginTop: 0, marginBottom: RELEVO },
           ]}
         >
-          {icone ? <MaterialIcons name={icone} size={grande ? 24 : 20} color={cor.texto} /> : null}
+          {icone === 'moeda' ? (
+            <IconeMoeda tamanho={grande ? 28 : 24} />
+          ) : icone ? (
+            <MaterialIcons name={icone} size={grande ? 24 : 20} color={cor.texto} />
+          ) : null}
           <Text
             style={[grande ? styles.textoGrande : styles.texto, { color: cor.texto }]}
             numberOfLines={2}

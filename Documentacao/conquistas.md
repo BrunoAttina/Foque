@@ -1,6 +1,6 @@
 # Conquistas de Foco
 
-> **Status:** implementado. Migration `0010_conquistas.sql` aplicada. Conquistas por tipo de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28.
+> **Status:** implementado. Migration `0010_conquistas.sql` aplicada. Conquistas por tipo de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28. Faixas atuais dos tipos: `0018_faixas_dos_tipos_de_foco.sql`, **a aplicar**.
 > Nomes, metas e níveis ficam em tabelas do banco e podem ser ajustados com um `update` no SQL Editor.
 
 A pessoa ganha **conquistas** ao focar. Elas aparecem no Perfil dela e no perfil que os outros veem. Há três grupos:
@@ -94,7 +94,7 @@ A descrição de cada nível diz a contagem: "Concluiu 25 focos de ler livros". 
 
 O tipo sai da duração do foco (ver [focos.md](focos.md)). Cada tipo tem uma conquista que sobe **7 níveis**, com 10 moedas em cada um: 21 no total, 210 moedas.
 
-| Nível | Foca Ligeira (curtos, 5 a 14 min) | Foca Constante (médios, 15 a 44 min) | Foca de Fôlego (longos, 45 min ou mais) |
+| Nível | Foca Ligeira (curtos, 5 a 15 min) | Foca Constante (médios, 20 a 35 min) | Foca de Fôlego (longos, 40 min ou mais) |
 | --- | --- | --- | --- |
 | Gelo | 15 | 10 | 5 |
 | Bronze | 30 | 20 | 10 |
@@ -104,7 +104,7 @@ O tipo sai da duração do foco (ver [focos.md](focos.md)). Cada tipo tem uma co
 | Aurora | 225 | 150 | 75 |
 | Arco-íris Polar | 300 | 200 | 100 |
 
-- O nome aparece com o nível: "Foca Ligeira · Prata". A descrição diz a contagem: "Concluiu 32 focos curtos (5 a 14 min)".
+- O nome aparece com o nível: "Foca Ligeira · Prata". A descrição diz a contagem: "Concluiu 32 focos curtos (5 a 15 min)".
 - Conta qualquer foco **concluído** daquele tipo, com qualquer nome.
 - Um mesmo foco conta para a tarefa, para o tipo e para as fixas ao mesmo tempo.
 
@@ -165,7 +165,7 @@ Funções:
 | `chave_do_foco(nome)` | Nome normalizado de um foco (minúsculas, sem acentos e espaços sobrando). |
 | `marcar_conquistas_vistas()` | O app chama depois de mostrar o destaque "Conquista desbloqueada". |
 | `marcar_conquistas_tipo_vistas()` | O mesmo, para as por tipo. É separada porque a versão 1.0.0 do app chama a outra sem mostrar as por tipo. |
-| `tipo_do_foco(minutos)` | Interna. As mesmas faixas de `tipoDoFoco` no app. |
+| `tipo_do_foco(minutos)` | Interna. As mesmas faixas de `tipoDoFoco` no app (migration `0018`). |
 
 Ao aplicar cada migration, a verificação roda uma vez para todos os usuários (retroativo).
 

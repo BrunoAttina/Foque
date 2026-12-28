@@ -7,6 +7,7 @@ import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BalaoFala } from '../../../components/BalaoFala';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
+import { IconeMoeda } from '../../../components/IconeMoeda';
 import { IMAGENS_FOQUE } from '../../../components/imagensFoque';
 import { type AparenciaId, dadosDaAparencia, ehAparencia } from '../../../domain/aparencias';
 import { falas, moedas as textoMoedas } from '../../../domain/mensagens';
@@ -92,7 +93,7 @@ export default function TelaLoja() {
           accessibilityLabel={`Você tem ${textoMoedas(saldo)}. Cada ponto de foco vale 1 moeda.`}
         >
           <View style={styles.moedaGrande}>
-            <MaterialIcons name="paid" size={34} color={cores.amber} />
+            <IconeMoeda tamanho={42} />
           </View>
           <View style={styles.textosSaldo}>
             <Text style={styles.valorSaldo}>{saldo}</Text>
@@ -148,7 +149,7 @@ export default function TelaLoja() {
                     <>
                       <Botao
                         titulo={comprando === item.id ? 'Comprando...' : `${item.preco}`}
-                        icone="paid"
+                        icone="moeda"
                         onPress={() => pedirCompra(item)}
                         desativado={falta > 0 || comprando !== null}
                       />
@@ -202,7 +203,7 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,107,74,0.12)',
+    backgroundColor: 'rgba(253,190,87,0.2)',
   },
   textosSaldo: {
     flex: 1,

@@ -9,17 +9,17 @@ export const PASSO_TEMPO = 5;
 /** Curto de propósito: o primeiro foco de quem aceita o padrão precisa ser fácil de concluir. */
 export const TEMPO_PADRAO = 10;
 
-/** O tipo sai da duração; a pessoa escolhe só o tempo. As mesmas faixas estão na função tipo_do_foco (0017). */
+/** O tipo sai da duração; a pessoa escolhe só o tempo. As mesmas faixas estão na função tipo_do_foco (0018). */
 export type TipoFoco = 'curto' | 'medio' | 'longo';
 
 export const TIPOS_DE_FOCO: { id: TipoFoco; nome: string; plural: string; faixa: string; tempos: readonly number[] }[] = [
-  { id: 'curto', nome: 'Curto', plural: 'curtos', faixa: '5 a 14 min', tempos: [5, 10] },
-  { id: 'medio', nome: 'Médio', plural: 'médios', faixa: '15 a 44 min', tempos: [15, 30] },
-  { id: 'longo', nome: 'Longo', plural: 'longos', faixa: '45 min ou mais', tempos: [45, 60] },
+  { id: 'curto', nome: 'Curto', plural: 'curtos', faixa: '5 a 15 min', tempos: [5, 10, 15] },
+  { id: 'medio', nome: 'Médio', plural: 'médios', faixa: '20 a 35 min', tempos: [20, 25, 30] },
+  { id: 'longo', nome: 'Longo', plural: 'longos', faixa: '40 min ou mais', tempos: [40, 50, 60] },
 ];
 
 export function tipoDoFoco(minutos: number) {
-  const id: TipoFoco = minutos >= 45 ? 'longo' : minutos >= 15 ? 'medio' : 'curto';
+  const id: TipoFoco = minutos >= 40 ? 'longo' : minutos >= 20 ? 'medio' : 'curto';
   return TIPOS_DE_FOCO.find((t) => t.id === id) ?? TIPOS_DE_FOCO[0];
 }
 

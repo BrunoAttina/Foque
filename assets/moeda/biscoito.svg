@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="192" height="192">
+  <!-- Moeda do Foque: biscoito de peixe. O biscoito.png do app sai deste desenho, em 192 x 192. -->
+  <defs>
+    <linearGradient id="massa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDD94"/>
+      <stop offset="0.6" stop-color="#FDBE57"/>
+      <stop offset="1" stop-color="#F3A03F"/>
+    </linearGradient>
+    <path id="peixe" d="M33 36 C41 22 54 14 67 14 C84 14 97 29 97 47 C97 65 84 80 67 80 C54 80 41 72 33 58 C28 67 20 75 11 77 C5 78 2 73 4 67 C7 59 8 53 8 47 C8 41 7 35 4 27 C2 21 5 16 11 17 C20 19 28 27 33 36 Z"/>
+  </defs>
+  <use href="#peixe" y="6" fill="#B5651D" stroke="#B5651D" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#peixe" fill="url(#massa)" stroke="#B5651D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M49 28 C56 22 65 21 72 23" fill="none" stroke="#FFF3D2" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#C97A2B">
+    <circle cx="41" cy="47" r="4"/>
+    <circle cx="55" cy="38" r="4"/>
+    <circle cx="55" cy="57" r="4"/>
+  </g>
+  <circle cx="77" cy="40" r="6.5" fill="#5A2E0C"/>
+  <path d="M71 58 C75 65 84 64 87 56" fill="none" stroke="#5A2E0C" stroke-width="5" stroke-linecap="round"/>
+</svg>

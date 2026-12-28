@@ -128,7 +128,7 @@ export function tituloDaConquistaTipo(nivel: NivelTipo): string {
   return `${nivel.titulo} · ${NOMES_DOS_NIVEIS[nivel.cor] ?? `Nível ${nivel.nivel}`}`;
 }
 
-/** "Concluiu 32 focos curtos (5 a 14 min)". */
+/** "Concluiu 32 focos curtos (5 a 15 min)". */
 export function descricaoDaConquistaTipo({ tipo, quantidade }: ConquistaTipo): string {
   const t = TIPOS_DE_FOCO.find((x) => x.id === tipo) ?? TIPOS_DE_FOCO[0];
   if (quantidade === 0) return `Nenhum foco ${t.nome.toLowerCase()} ainda (${t.faixa})`;
