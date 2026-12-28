@@ -72,6 +72,7 @@ export default function TelaMeuPerfil() {
 
         <Botao titulo="Histórico de focos" icone="history" variante="secundario" onPress={() => router.push('/historico')} />
         <Botao titulo="Encontrar amigos" icone="person-add" variante="secundario" onPress={() => router.push('/amigos')} />
+        <Botao titulo="Notificações" icone="notifications" variante="secundario" onPress={() => router.push('/avisos')} />
         <Botao titulo="Pessoas bloqueadas" icone="block" variante="secundario" onPress={() => router.push('/bloqueados')} />
         <Botao titulo="Ver o tutorial" icone="school" variante="secundario" onPress={() => router.push('/apresentacao')} />
         <Botao titulo="Sair da conta" icone="logout" variante="secundario" onPress={sair} />

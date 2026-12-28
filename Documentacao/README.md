@@ -13,6 +13,8 @@
 | [focos.md](focos.md) | Focos (tarefas): durações, foco de uma vez ou diário, dados |
 | [conquistas.md](conquistas.md) | Conquistas de Foco (fixas e personalizadas): regras, telas e dados |
 | [amizades.md](amizades.md) | Amizades: pedir, aceitar ou recusar, notificações de amizade e o que amigos veem |
+| [notificacoes.md](notificacoes.md) | Notificações do celular e som do peixe: o que avisa, limites e como ligar o Firebase |
+| [contagem-tela-bloqueada.md](contagem-tela-bloqueada.md) | Tempo que falta para acabar o foco, na tela bloqueada |
 | [moderacao.md](moderacao.md) | Termos de uso, denunciar e bloquear pessoas, e como cuidar das denúncias |
 | [login-google.md](login-google.md) | Entrar com Google: como funciona, contas unidas pelo mesmo e-mail e configuração |
 | [banquisa-do-foco.md](banquisa-do-foco.md) | Banquisa do Foco: cena animada com os amigos focando na tela da sessão, balão e Pontos de Foco entre amigos |

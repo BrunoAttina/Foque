@@ -12,14 +12,15 @@ import { useCenaBanquisa } from '../../components/banquisa/useCenaBanquisa';
 import { Botao } from '../../components/Botao';
 import { Mascote } from '../../components/Mascote';
 import { RelogioCircular } from '../../components/RelogioCircular';
-import { estadoTela } from '../../../modules/foco-tela';
-import { decidirRetorno, foiBloqueio } from '../../domain/bloqueio';
+import { cancelarContagem, estadoTela, prepararContagem } from '../../../modules/foco-tela';
+import { decidirRetorno, inicioDoBloqueio } from '../../domain/bloqueio';
 import { falas, pts } from '../../domain/mensagens';
 import { nivelPorPontos } from '../../domain/pontos';
 import { emojiDaTarefa } from '../../domain/tarefas';
 import { registrarSessaoFinalizada } from '../../services/sincronizacao';
 import { useAparenciaAtual } from '../../store/aparencia';
 import { useAuth } from '../../store/auth';
+import { useAvisos } from '../../store/avisos';
 import { useBanquisa } from '../../store/banquisa';
 import { useSessao } from '../../store/sessao';
 import { cores, espaco, fontes, raio, tipografia } from '../../theme';
@@ -96,6 +97,21 @@ export default function TelaSessao() {
 
   // Horário em que a tela foi bloqueada durante a sessão (null = não está bloqueada).
   const bloqueadoEm = useRef<number | null>(null);
+  // O mesmo horário, guardado também depois da volta: ver inicioDoBloqueio.
+  const ultimoBloqueio = useRef<number | null>(null);
+
+  // Contagem na tela bloqueada: o módulo nativo a mostra quando a tela apagar.
+  const comContagem = useAvisos((s) => s.contagem);
+  useEffect(() => {
+    if (status !== 'running' || endAt === null || !tarefa || !comContagem) return;
+    prepararContagem({
+      fim: endAt,
+      tarefa: `${emojiDaTarefa(tarefa.nome)} ${tarefa.nome}`,
+      pontos: `+${pts(tarefa.duracaoMinutos + pontosDeAmigos)} ao final`,
+      aparencia,
+    });
+  }, [status, endAt, tarefa, comContagem, pontosDeAmigos, aparencia]);
+  useEffect(() => cancelarContagem, []);
 
   // Bloquear a tela pode: o timer continua (ele usa o horário final, não um contador).
   // Sair do app (home, trocar de app) cancela a sessão e não dá pontos.
@@ -122,8 +138,10 @@ export default function TelaSessao() {
       // Saindo do primeiro plano.
       if (bloqueadoEm.current !== null) return; // já registrado como bloqueio
       const tela = estadoTela();
-      if (foiBloqueio(tela, momento)) {
-        bloqueadoEm.current = momento;
+      const bloqueio = inicioDoBloqueio(tela, momento, ultimoBloqueio.current);
+      if (bloqueio !== null) {
+        bloqueadoEm.current = bloqueio;
+        ultimoBloqueio.current = bloqueio;
         return;
       }
       // Onde a detecção existe (Android), "inactive" é passageiro: decide no "background".

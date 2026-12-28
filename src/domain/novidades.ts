@@ -6,32 +6,32 @@
 export const EMAIL_CONTATO = 'profbrunoattina@gmail.com';
 
 export const NOVIDADES = {
-  versao: '1.0.1',
+  versao: '1.1.0',
   itens: [
     {
-      icone: 'timer',
-      titulo: 'Focos no seu tempo',
-      texto: 'Comece com 5 minutos ou vá até 2 horas. Você escolhe.',
+      icone: 'lock-clock',
+      titulo: 'Tempo na tela bloqueada',
+      texto: 'Bloqueou a tela no foco? Veja quanto falta sem desbloquear.',
     },
     {
-      icone: 'emoji-events',
-      titulo: 'Conquistas por tipo de foco',
-      texto: 'Focos curtos, médios e longos agora têm conquistas próprias, com 7 níveis cada.',
+      icone: 'notifications-active',
+      titulo: 'Notificações',
+      texto: 'Saiba quando seu foco acabou, quem pediu sua amizade e quando seus amigos estão focando.',
     },
     {
-      icone: 'cookie',
-      titulo: 'Moedas de cara nova',
-      texto: 'Agora elas são biscoitos de peixe.',
+      icone: 'alarm',
+      titulo: 'Lembrete para focar',
+      texto: 'A foca te chama dia sim, dia não, no horário que você escolher. Ligue no Perfil.',
     },
     {
-      icone: 'wifi-off',
-      titulo: 'Mensagens de erro mais claras',
-      texto: 'O app avisa se o problema é a sua internet ou se é do nosso lado.',
+      icone: 'volume-up',
+      titulo: 'Peixe com som',
+      texto: 'Ganhou um ponto de um amigo durante o foco? Agora dá para ouvir.',
     },
     {
-      icone: 'campaign',
-      titulo: 'Tela de novidades',
-      texto: 'A cada atualização, você vê aqui o que mudou.',
+      icone: 'tune',
+      titulo: 'Você no controle',
+      texto: 'Em Perfil → Notificações, ligue só o que quiser.',
     },
   ],
 } as const;

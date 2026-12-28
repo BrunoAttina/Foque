@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contagem na tela bloqueada, recolhida. As cores do texto seguem o tema do sistema. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:gravity="center_vertical"
+  android:orientation="horizontal">
+
+  <LinearLayout
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+    <Chronometer
+      android:id="@+id/foque_relogio"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:includeFontPadding="false"
+      android:maxLines="1"
+      android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+      android:textSize="18dp"
+      android:textStyle="bold"
+      tools:ignore="SpUsage" />
+
+    <TextView
+      android:id="@+id/foque_tarefa"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:textAppearance="@style/TextAppearance.Compat.Notification" />
+  </LinearLayout>
+
+  <ImageView
+    android:id="@+id/foque_foca"
+    android:layout_width="44dp"
+    android:layout_height="44dp"
+    android:layout_marginStart="8dp"
+    android:background="@drawable/foque_contagem_quadro"
+    android:contentDescription="@null"
+    android:padding="3dp"
+    android:scaleType="fitCenter" />
+</LinearLayout>

@@ -30,7 +30,7 @@ Seguir sem aprovação não combinou com o app: o Foque mostra o que a pessoa es
 - Tocar no sino abre a tela **Notificações de amizade**:
   - **Pedidos recebidos:** foto, @ e nível de quem pediu, com **Aceitar** e **Recusar**.
   - **Respostas:** "@fulano aceitou seu pedido de amizade" ou "@fulano recusou seu pedido de amizade", com a data. Ao abrir a tela, as respostas novas são marcadas como vistas (somem do número, mas continuam na lista por 30 dias).
-- O número é atualizado ao abrir o app, ao abrir a aba Amigos e ao voltar das notificações. Não há notificação push (no celular, com o app fechado) por enquanto.
+- O número é atualizado ao abrir o app, ao abrir a aba Amigos e ao voltar das notificações. Com o app fechado, pedidos e aceites chegam como notificação do celular: ver [notificacoes.md](notificacoes.md).
 
 ## Telas que mudam
 | Tela | Antes | Depois |
@@ -81,5 +81,4 @@ Na migration:
 - `src/services/social.ts`: perde as funções de seguir; mantém a busca de pessoas, o nível público e os pontos.
 
 ## Em aberto
-- **Notificação push** (com o app fechado) para pedidos e respostas.
 - Limite de pedidos por dia, se aparecer abuso.

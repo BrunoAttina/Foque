@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BalaoFala } from '../../../components/BalaoFala';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
+import { CartaoAvisos } from '../../../components/CartaoAvisos';
 import { Mascote } from '../../../components/Mascote';
 import { CartaoPrimeirosPassos } from '../../../components/tutorial/CartaoPrimeirosPassos';
 import { falas } from '../../../domain/mensagens';
@@ -56,6 +57,7 @@ export default function TelaFocar() {
       <CabecalhoApp />
       <ScrollView contentContainerStyle={styles.conteudo}>
         <CartaoPrimeirosPassos />
+        <CartaoAvisos />
 
         <View style={styles.mascote}>
           <BalaoFala texto={fala} />

@@ -41,6 +41,7 @@ Janela sobreposta às abas ao abrir o app (`src/components/JanelaNovidades.tsx`)
 | Notificações de amizade (`notificacoes.tsx`) | Abre pelo sino da aba Amigos. **Pedidos recebidos** (foto, @, nível, Aceitar / Recusar) e **Respostas** aos pedidos enviados ("@fulano aceitou" / "@fulano recusou seu pedido de amizade"). Ao abrir, as respostas novas ficam vistas. | Implementado |
 | Perfil de usuário (`usuario/[username].tsx`) | @, foto, nível e conquistas (para todos); pontos e cartão "Focando agora" só para amigos. Botão conforme a relação: **"Adicionar amigo"**, "Pedido enviado · Cancelar", "Aceitar" / "Recusar" ou "Amigos" com **"Desfazer amizade"** (com confirmação). No fim, **"Denunciar"** e **"Bloquear"**. | Implementado |
 | Denunciar (`denunciar.tsx`) | Abre pelo perfil da pessoa. Motivo, texto opcional e "Bloquear também". Ver [moderacao.md](moderacao.md). | Implementado |
+| Notificações (`avisos.tsx`) | Abre pelo Perfil. Liga e desliga cada aviso e o som do peixe, e escolhe o horário do lembrete. Se a permissão foi negada, mostra como ligar. Ver [notificacoes.md](notificacoes.md). | Implementado |
 | Pessoas bloqueadas (`bloqueados.tsx`) | Abre pelo Perfil. Lista com "Desbloquear". | Implementado |
 | Excluir conta (`excluir-conta.tsx`) | Abre pelo fim do Perfil. Mostra o que some, pede para digitar o próprio @ e confirma. Apaga tudo na hora. | Implementado |
 | Perguntas iniciais | O Foque coleta profissão e rotina do usuário. | Rascunho |

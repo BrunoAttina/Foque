@@ -101,5 +101,5 @@ Quem não é amigo da pessoa não vê o cartão. O RLS esconde a linha.
 ## Futuro
 - **Privacidade:** opção de esconder o status ou só o nome da tarefa. Hoje o nome da tarefa fica visível para os amigos. Decisão em aberto.
 - **Incentivo:** reagir ou mandar um "🐟" para quem está focando.
-- **Notificação:** avisar quando um amigo começa a focar.
+- **Notificação** quando um amigo começa a focar: feita na versão 1.1.0. Ver [notificacoes.md](notificacoes.md).
 - **Tempo real:** trocar a recarga a cada 30 s pelo Supabase Realtime.

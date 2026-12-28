@@ -5,6 +5,7 @@ import { atualizarCena, avancarCena, CENA_VAZIA, type EstadoCena } from '../../d
 import { listarFocandoAgora } from '../../services/focoAtivo';
 import { type PontoRecebido, receberPontos } from '../../services/pontosDeAmigos';
 import { buscarNiveis } from '../../services/social';
+import { tocarPeixe } from '../../services/sons';
 import { useSessao } from '../../store/sessao';
 
 /** De quanto em quanto tempo a lista de amigos focando é buscada de novo. */
@@ -61,6 +62,8 @@ export function useCenaBanquisa(): CenaBanquisa {
           // Entram na recompensa se o foco for concluído.
           useSessao.getState().somarPontosDeAmigos(novas.length);
           setAvisos((fila) => [...fila, ...novas]);
+          // Um som por chegada, mesmo que venham vários peixes juntos.
+          void tocarPeixe();
           const em = Date.now();
           setRecebidos((lista) => [...novas.map((p) => ({ ...p, em })).reverse(), ...lista]);
         }

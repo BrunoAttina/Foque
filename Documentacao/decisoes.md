@@ -103,6 +103,12 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-28 | **Sem focos prontos na tela Focar:** os botões de sugestão ("Ler um livro", "Codar"...) saem. O Foque só fala a sugestão, e um botão "Criar meu foco" leva ao cadastro. | Pedido do dono, depois de ver a prévia: o foco deve ser da própria pessoa, com o tempo que ela escolher. |
 | 2026-12-28 | **Ícone da moeda é um biscoito de peixe** (`assets/moeda/`, componente `IconeMoeda`), no lugar do cifrão. O nome continua "moedas". Silhueta lisa em marrom, com o olho vazado, escolhida pelo dono entre 15 versões. A cor evita a confusão com o peixinho laranja dos Pontos de Foco de amigos. | Pedido do dono. |
 | 2026-12-28 | **Faixas dos tipos de foco** (migration `0018`): curto de 5 a 15 min (botões 5, 10 e 15), médio de 20 a 35 (20, 25 e 30) e longo a partir de 40 (40, 50 e 60). Quem já tinha ganho um nível não perde. | O dono escolheu os tempos de cada coluna; as faixas acompanham, para o tipo bater com o botão. |
+| 2026-12-28 | **Notificações do celular** (versão 1.1.0, migration `0019`): fim do foco, lembrete, amizades e amigos focando. Os dois primeiros são agendados no aparelho; os outros saem do servidor pelo Firebase, sem o serviço da Expo. | Pedido do dono. O Firebase é gratuito e não exige conta na Expo. |
+| 2026-12-28 | **Limites:** lembrete dia sim, dia não; amigos focando no máximo 2 por dia, agrupados e só das 8h às 22h; pedidos de amizade no máximo 5 por dia. | Pedido do dono: 20 amigos focando não podem virar 20 avisos. |
+| 2026-12-28 | O aviso de fim do foco usa `SCHEDULE_EXACT_ALARM`, que a pessoa libera se quiser, e não `USE_EXACT_ALARM`. | A segunda exige declaração na Play Console e pode atrasar a revisão. Sem a permissão, o aviso só pode atrasar alguns minutos. |
+| 2026-12-28 | **Som do peixe** ao receber Ponto de Foco, respeitando o silencioso e sem parar a música. | Pedido do dono; o silencioso evita barulho em aula ou biblioteca. |
+| 2026-12-28 | **Contagem na tela bloqueada** (versão 1.1.0): notificação nativa com relógio e a foca, sem botão e sem a bola da Clássica. A reta final em laranja fica para depois. | Pedido e aprovação do dono sobre a prévia. Sem serviço em primeiro plano: não exige declaração na Play Console. |
+| 2026-12-28 | **Duas correções no bloqueio de tela:** (1) o receptor do `foco-tela` passa a ser `RECEIVER_EXPORTED`; (2) uma pausa do app logo após o desbloqueio (até 4 s) ainda conta como parte do bloqueio (`inicioDoBloqueio` em `src/domain/bloqueio.ts`). | (1) No Android 13 ou mais novo, quem avisa "desbloqueado" é a interface do sistema, e um receptor não exportado nunca recebia. A regra de perder o foco ao desbloquear e usar outro app não valia nesses casos. Só o sistema consegue enviar esses avisos, então não há risco. (2) Ao tocar na notificação do foco, o Android abre, pausa e reabre o app em 0,3 s, e o foco era perdido. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.
@@ -117,7 +123,6 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 - **Personalização do Foque:** acessórios e cores. Os acessórios serão vendidos na loja. Ver [aparencia-foque.md](aparencia-foque.md) e [loja.md](loja.md).
 - **Loja:** preços definitivos, melhorias de layout e novos tipos de item, depois de avaliar a primeira versão.
 - **Privacidade do status de foco:** opção de esconder o status "Focando agora" ou só o nome da tarefa. Ver [status-de-foco.md](status-de-foco.md).
-- **Interação com quem está focando:** reagir ou mandar um incentivo ("🐟"), e notificação quando um amigo começa a focar.
 - **Realtime no status de foco:** trocar a recarga a cada 30 s pelo Supabase Realtime.
 - **Status preso depois de cancelar offline:** se a pessoa cancela sem internet, os amigos a veem "focando" até o `fim_previsto` ou até a fila enviar a sessão. Avaliar se é aceitável.
 - **Relógio de quem vê:** o tempo restante é calculado com o relógio do aparelho de quem vê, comparado a horários do servidor. Um relógio adiantado ou atrasado mostra o tempo errado.

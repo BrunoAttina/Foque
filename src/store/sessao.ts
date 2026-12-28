@@ -1,8 +1,12 @@
 import { create } from 'zustand';
 
+import { cancelarContagem } from '../../modules/foco-tela';
 import { novoUuid } from '../domain/id';
 import { pontosDaSessao } from '../domain/pontos';
+import { diaLocal } from '../domain/tarefas';
 import { encerrarFocoAtivo, publicarFocoAtivo } from '../services/focoAtivo';
+import { agendarFimDoFoco, agendarLembretes, cancelarFimDoFoco } from '../services/notificacoes';
+import { useAvisos } from './avisos';
 import { useLoja } from './loja';
 import { type Tarefa, useTarefas } from './tarefas';
 
@@ -65,6 +69,7 @@ export const useSessao = create<SessaoState>((set, get) => ({
     });
     // Avisa os amigos, em segundo plano. Nunca lança e não segura a tela.
     void publicarFocoAtivo(tarefa.nome, tarefa.duracaoMinutos, sessaoId);
+    agendarFimDoFoco(agora + tarefa.duracaoMinutos * 60 * 1000);
   },
 
   somarPontosDeAmigos: (quantidade) => {
@@ -82,6 +87,8 @@ export const useSessao = create<SessaoState>((set, get) => ({
       pontosUltimaSessao: 0,
     });
     void encerrarFocoAtivo();
+    cancelarFimDoFoco();
+    cancelarContagem();
   },
 
   concluir: () => {
@@ -102,5 +109,10 @@ export const useSessao = create<SessaoState>((set, get) => ({
     // O foco de uma vez sai da lista; o diário fica marcado como feito hoje.
     useTarefas.getState().concluir(tarefa.id, Date.now());
     void encerrarFocoAtivo();
+    cancelarFimDoFoco();
+    cancelarContagem();
+    // Já focou hoje: o lembrete de hoje não precisa mais tocar.
+    useAvisos.setState({ ultimoFoco: diaLocal(Date.now()) });
+    void agendarLembretes();
   },
 }));

@@ -269,6 +269,7 @@ Roteiro de respostas. Os formulários ficam em **Monitorar e melhorar → Polít
 | Informações pessoais | IDs de usuário (o @) | Obrigatório | Funcionalidade do app e gerenciamento da conta |
 | Fotos e vídeos | Fotos (a do perfil do Google) | Opcional | Gerenciamento da conta |
 | Atividade no app | Interações no app e outro conteúdo gerado pelo usuário (focos e pontos) | Obrigatório | Funcionalidade do app |
+| IDs do dispositivo ou outros (**a partir da 1.1.0**) | IDs do dispositivo ou outros (endereço do aparelho para notificações) | Opcional | Funcionalidade do app |
 
 ---
 

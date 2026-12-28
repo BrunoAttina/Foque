@@ -113,7 +113,7 @@ Quem está focando pode **dar +1 Ponto de Foco** para um amigo que está focando
 - Mensagens de erro: *"Esse foco já acabou."*, *"Só dá para enviar pontos para amigos."*, *"Você precisa estar focando para enviar pontos."*, *"Seu amigo precisa atualizar o app para receber pontos."* (app antigo, que não manda o id da sessão).
 
 **Receber o ponto**
-- Aviso discreto **dentro do app**, no topo da tela do foco: *"@teste te deu +1 ponto de foco!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da sua foca. Sem notificação push. Aparece mesmo com a cena escondida.
+- Aviso discreto **dentro do app**, no topo da tela do foco: *"@teste te deu +1 ponto de foco!"*, com o peixinho, por 4 segundos (um de cada vez). Um peixinho também sobe da sua foca. Com um som curto, se o celular não estiver no silencioso (ver [notificacoes.md](notificacoes.md)). Sem notificação push. Aparece mesmo com a cena escondida.
 - O cronômetro passa a mostrar a recompensa com os pontos dos amigos: *"+31 pts ao final"*.
 - **Cartão "Pontos dos amigos"** logo abaixo da cena (ou do mascote, se ela estiver escondida), com os pontos recebidos **neste foco**:
   - título com o peixinho e um **contador** (bolinha laranja, *"+2"*);

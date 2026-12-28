@@ -8,11 +8,21 @@ export const JANELA_BLOQUEIO_MS = 2_000;
 /** Depois de desbloquear, o Foque volta sozinho para a frente. Mais que isso = usou o celular. */
 export const TOLERANCIA_DESBLOQUEIO_MS = 4_000;
 
-/** Ao ir para segundo plano: foi bloqueio de tela (e não saída do app)? */
-export function foiBloqueio(tela: EstadoTela, agora: number): boolean {
-  if (!tela.suportado) return false;
-  if (!tela.telaAcesa) return true;
-  return tela.telaDesligadaEm > 0 && agora - tela.telaDesligadaEm <= JANELA_BLOQUEIO_MS;
+/**
+ * Ao ir para segundo plano: quando começou o bloqueio de tela? null = saiu do app.
+ *
+ * Enquanto a tela desbloqueia (principalmente tocando na notificação do foco), o Android
+ * abre o app, pausa por um instante e abre de novo. Essa pausa ainda faz parte do último
+ * bloqueio: quem decide é decidirRetorno, contando o tempo desde o desbloqueio.
+ */
+export function inicioDoBloqueio(tela: EstadoTela, agora: number, ultimoBloqueio: number | null): number | null {
+  if (!tela.suportado) return null;
+  if (!tela.telaAcesa) return agora;
+  if (tela.telaDesligadaEm > 0 && agora - tela.telaDesligadaEm <= JANELA_BLOQUEIO_MS) return agora;
+  if (ultimoBloqueio === null) return null;
+  const acabouDeDesbloquear =
+    tela.desbloqueadoEm > ultimoBloqueio && agora - tela.desbloqueadoEm <= TOLERANCIA_DESBLOQUEIO_MS;
+  return tela.bloqueada || acabouDeDesbloquear ? ultimoBloqueio : null;
 }
 
 export type DecisaoRetorno = 'continuar' | 'concluir' | 'cancelar';

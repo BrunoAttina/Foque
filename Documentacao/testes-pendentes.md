@@ -81,6 +81,23 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 
 ---
 
+## Notificações e contagem na tela bloqueada (versão 1.1.0)
+Ver [notificacoes.md](notificacoes.md) e [contagem-tela-bloqueada.md](contagem-tela-bloqueada.md). Os "OK" são de 2026-12-28, no emulador (Android 16), com o app de desenvolvimento.
+
+| # | Teste | Resultado esperado | Situação |
+| --- | --- | --- | --- |
+| N1 | Bloquear a tela durante um foco e acender. | Aparece o tempo que falta, recolhido e aberto, sem corte, também no tema escuro e com letra 30% maior. | OK. Falta em celulares de outras marcas e com foco de 1 h ou mais |
+| N2 | Desbloquear deslizando, com PIN e **tocando na notificação**. | O foco continua e a notificação some. | OK |
+| N3 | Desbloquear, ir para outro app e voltar depois de 10 s. | O foco é perdido. | OK |
+| N4 | Esconder o conteúdo das notificações na tela bloqueada. | Só "Foco em andamento" e o tempo. | OK |
+| N5 | Deixar o foco acabar com a tela apagada e tocar no aviso. | O aviso aparece, e o app abre no resultado com os pontos. | OK. Sem a permissão de hora exata, atrasou 3min23. Com ela, o alarme fica marcado sem margem de atraso |
+| N6 | Desistir do foco. | Nem contagem nem aviso de fim. | OK |
+| N7 | Ligar o lembrete e sair da conta. | Avisos dia sim, dia não; sair apaga todos. | OK no agendamento. Falta ver o lembrete chegar |
+| N8 | Receber Ponto de Foco durante o foco, com som ligado e no silencioso. | O som do peixe toca só com o som ligado. | Pendente: precisa de duas contas e de alguém ouvindo |
+| N9 | Pedido de amizade, aceite e "amigo começou a focar". | Chegam no celular da outra pessoa, dentro dos limites. | Pendente: depende da migration `0019`, da função `enviar-avisos` e da chave do Firebase |
+
+---
+
 ## Termos, denúncia e bloqueio
 Ver [moderacao.md](moderacao.md).
 

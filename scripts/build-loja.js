@@ -61,6 +61,13 @@ if (!fs.existsSync(arquivoChave)) {
   falhar(`O arquivo da chave não existe: ${arquivoChave}`);
 }
 
+// O Firebase entra no app durante o build: sem o arquivo, as notificações de amigos não chegam.
+if (!fs.existsSync(path.join(RAIZ, 'google-services.json'))) {
+  falhar('Falta o google-services.json na pasta do projeto. Veja Documentacao/notificacoes.md.');
+}
+// Pacote da Play, e não o do app de desenvolvimento (app.config.js).
+delete process.env.FOQUE_DEV;
+
 // 2. Aumenta o versionCode.
 const appJsonOriginal = fs.readFileSync(APP_JSON, 'utf8');
 const app = JSON.parse(appJsonOriginal);

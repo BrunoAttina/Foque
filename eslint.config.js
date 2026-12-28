@@ -5,6 +5,12 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    // android/ é gerado pelo Expo.
+    ignores: ['dist/*', 'android/*'],
+  },
+  {
+    // Rodam no Node, e não no app.
+    files: ['app.config.js', 'scripts/*.js'],
+    languageOptions: { globals: { __dirname: 'readonly', Buffer: 'readonly' } },
   },
 ]);

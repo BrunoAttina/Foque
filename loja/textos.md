@@ -42,14 +42,14 @@ Para quem tem 13 anos ou mais, estuda ou trabalha e já pegou o celular "só um 
 O Foque é gratuito e não tem anúncios. A foca trabalha por peixe.
 <!-- /completa -->
 
-## Novidades da versão 1.0.1 (até 500)
+## Novidades da versão 1.1.0 (até 500)
 
 <!-- novidades -->
-Novidades da versão 1.0.1:
+Novidades da versão 1.1.0:
 
-• Focos no seu tempo: comece com 5 minutos ou vá até 2 horas.
-• Conquistas para focos curtos, médios e longos, com 7 níveis cada. Os focos que você já fez contam.
-• Moedas de cara nova: agora elas são biscoitos de peixe.
-• Mensagens de erro mais claras: o app avisa se o problema é a sua internet ou se é do nosso lado.
-• Janela de novidades: a cada atualização, você vê o que mudou ao abrir o app.
+• Tempo na tela bloqueada: veja quanto falta para o foco acabar sem desbloquear.
+• Notificações: saiba quando o foco acabou, quem pediu sua amizade e quando seus amigos estão focando, com limite por dia.
+• Lembrete: a foca te chama dia sim, dia não, no horário que você escolher.
+• Peixe com som: ouça quando um amigo te dá um ponto.
+• Ligue e desligue cada aviso em Perfil → Notificações.
 <!-- /novidades -->

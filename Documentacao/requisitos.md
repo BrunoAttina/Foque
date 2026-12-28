@@ -49,6 +49,9 @@
 | RF-44 | Conta nova vê um tutorial: apresentação de 4 telas com o Foque (pode pular e rever no Perfil) e um cartão "Primeiros passos" na aba Focar. Ver [tutorial.md](tutorial.md). | Média | Implementado |
 | RF-45 | Para usar o app, a pessoa aceita os Termos de Uso e confirma ter 13 anos ou mais. Ver [moderacao.md](moderacao.md). | Alta | Implementado |
 | RF-46 | O usuário pode denunciar e bloquear outra pessoa pelo perfil dela, e desbloquear pelo próprio Perfil. Ver [moderacao.md](moderacao.md). | Alta | Implementado |
+| RF-47 | O app avisa no celular o fim do foco (tela bloqueada), pedidos de amizade e aceites, amigos focando e um lembrete para focar, com limites e cada um podendo ser desligado. Ver [notificacoes.md](notificacoes.md). | Média | Implementado; falta ligar o Firebase |
+| RF-48 | Durante o foco, um som curto toca quando chega um Ponto de Foco de um amigo, respeitando o silencioso. | Média | Implementado |
+| RF-49 | Com a tela bloqueada durante o foco, uma notificação mostra o tempo que falta. Ver [contagem-tela-bloqueada.md](contagem-tela-bloqueada.md). | Média | Implementado |
 
 **Nota:** os pontos vêm do banco (`progress`) e são somados pela função `registrar_sessao` (migration `0002`). As tarefas ficam no banco (`tasks`, migration `0003`), com cópia no aparelho.
 
@@ -81,7 +84,6 @@ A diferença entre um nível e o próximo cresce 30 pontos a cada nível (30, 60
 | RNF-05 | Os dados ficam no Supabase (banco de dados na nuvem), e a autenticação usa o Supabase Auth. | Definido |
 
 ## Perguntas em aberto
-- **Amizades:** notificação push para pedidos? (Ver [amizades.md](amizades.md).)
 - **Foque (assistente):** as perguntas e as sugestões seguem um roteiro fixo ou são geradas por IA?
 - **Tarefas:** o usuário pode editar ou excluir tarefas? Há tarefas recorrentes?
 - **Histórico:** o app precisa mostrar sessões concluídas e canceladas?

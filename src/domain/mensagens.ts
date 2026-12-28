@@ -48,6 +48,14 @@ export const falas = {
       'Sem foco eu não mergulho. Cria um pra arrumar o quarto. 🧊',
       'Nada por aqui. Que tal um foco pra se exercitar? 🐟',
     ]),
+  /** Notificação de lembrete, dia sim, dia não. */
+  lembrete: () =>
+    sortear([
+      'Tô no gelo te esperando. Cinco minutos já contam. 🧊',
+      'O celular você já pegou. Agora larga ele e foca. 👀',
+      'Um foco hoje e eu paro de te julgar. Talvez. 🐟',
+      'Aquela tarefa não vai se fazer sozinha. Eu conferi. 👀',
+    ]),
   duranteSessao: () =>
     sortear([
       'Tô de olho. Nem pense em sair do app. 👀',

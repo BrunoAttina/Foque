@@ -15,6 +15,10 @@ export interface EstadoTela {
 
 interface FocoTelaNativo {
   estado(): EstadoTela;
+  // Ausentes em builds antigos e no iOS.
+  somLigado?(): boolean;
+  prepararContagem?(fim: number, tarefa: string, pontos: string, aparencia: string): void;
+  cancelarContagem?(): void;
 }
 
 // Opcional: sem o build nativo atualizado (ex.: Expo Go), o app segue sem o módulo.
@@ -33,5 +37,34 @@ export function estadoTela(): EstadoTela {
     return nativo?.estado() ?? SEM_SUPORTE;
   } catch {
     return SEM_SUPORTE;
+  }
+}
+
+/** false quando o celular está no silencioso ou só vibrando. Sem como saber (iOS), devolve true. */
+export function somLigado(): boolean {
+  try {
+    return nativo?.somLigado?.() ?? true;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Deixa pronta a notificação com o tempo que falta: ela aparece quando a tela apagar.
+ * Chamar de novo atualiza os dados. Ver Documentacao/contagem-tela-bloqueada.md.
+ */
+export function prepararContagem(dados: { fim: number; tarefa: string; pontos: string; aparencia: string }): void {
+  try {
+    nativo?.prepararContagem?.(dados.fim, dados.tarefa, dados.pontos, dados.aparencia);
+  } catch {
+    // Sem a contagem, o foco segue normalmente.
+  }
+}
+
+export function cancelarContagem(): void {
+  try {
+    nativo?.cancelarContagem?.();
+  } catch {
+    // Nada a cancelar.
   }
 }

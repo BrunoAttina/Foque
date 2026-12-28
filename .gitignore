@@ -43,3 +43,7 @@ yarn-error.*
 # build dos módulos nativos locais
 modules/*/android/build/
 modules/*/android/.cxx/
+
+# Firebase (notificações): cada máquina tem o seu. Ver Documentacao/notificacoes.md
+google-services*.json
+*firebase-adminsdk*.json

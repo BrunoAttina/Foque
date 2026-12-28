@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioManager
 import android.os.Build
 import android.os.PowerManager
 import expo.modules.kotlin.modules.Module
@@ -21,6 +22,8 @@ class FocoTelaModule : Module() {
   @Volatile private var telaDesligadaEm: Long = 0
   @Volatile private var desbloqueadoEm: Long = 0
   private var receptor: BroadcastReceiver? = null
+  /** Foco em andamento, para mostrar a contagem quando a tela apagar. null: nenhum. */
+  @Volatile private var contagem: Contagem? = null
 
   private val contexto: Context?
     get() = appContext.reactContext?.applicationContext
@@ -33,8 +36,14 @@ class FocoTelaModule : Module() {
       val novoReceptor = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
           when (intent?.action) {
-            Intent.ACTION_SCREEN_OFF -> telaDesligadaEm = System.currentTimeMillis()
-            Intent.ACTION_USER_PRESENT -> desbloqueadoEm = System.currentTimeMillis()
+            Intent.ACTION_SCREEN_OFF -> {
+              telaDesligadaEm = System.currentTimeMillis()
+              contagem?.let { ContagemNotificacao.mostrar(ctx, it) }
+            }
+            Intent.ACTION_USER_PRESENT -> {
+              desbloqueadoEm = System.currentTimeMillis()
+              ContagemNotificacao.esconder(ctx)
+            }
           }
         }
       }
@@ -42,9 +51,10 @@ class FocoTelaModule : Module() {
         addAction(Intent.ACTION_SCREEN_OFF)
         addAction(Intent.ACTION_USER_PRESENT)
       }
-      // São avisos do sistema: chegam mesmo com o receptor não exportado.
+      // EXPORTED de propósito: quem avisa "desbloqueado" é a interface do sistema (outro uid),
+      // e um receptor não exportado nunca recebe. Só o sistema pode enviar estes dois avisos.
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        ctx.registerReceiver(novoReceptor, filtro, Context.RECEIVER_NOT_EXPORTED)
+        ctx.registerReceiver(novoReceptor, filtro, Context.RECEIVER_EXPORTED)
       } else {
         ctx.registerReceiver(novoReceptor, filtro)
       }
@@ -80,6 +90,30 @@ class FocoTelaModule : Module() {
         "telaDesligadaEm" to telaDesligadaEm.toDouble(),
         "desbloqueadoEm" to desbloqueadoEm.toDouble()
       )
+    }
+
+    // Celular sem senha: não há desbloqueio, a tela acende direto no app.
+    OnActivityEntersForeground {
+      val ctx = contexto ?: return@OnActivityEntersForeground
+      val keyguard = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+      if (keyguard?.isKeyguardLocked != true) ContagemNotificacao.esconder(ctx)
+    }
+
+    /** Guarda o foco em andamento; a notificação só aparece quando a tela apagar. */
+    Function("prepararContagem") { fim: Double, tarefa: String, pontos: String, aparencia: String ->
+      contagem = Contagem(fim.toLong(), tarefa, pontos, aparencia)
+    }
+
+    Function("cancelarContagem") {
+      contagem = null
+      contexto?.let { ContagemNotificacao.esconder(it) }
+      return@Function null
+    }
+
+    /** false: o celular está no silencioso ou só vibrando. */
+    Function("somLigado") {
+      val audio = contexto?.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+      return@Function (audio?.ringerMode ?: AudioManager.RINGER_MODE_NORMAL) == AudioManager.RINGER_MODE_NORMAL
     }
   }
 }

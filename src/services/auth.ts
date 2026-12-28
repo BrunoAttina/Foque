@@ -3,6 +3,7 @@ import { mensagemDeFalha } from './falhas';
 import { descartarPendentes } from './filaSessoes';
 import { encerrarFocoAtivo } from './focoAtivo';
 import { sairDoGoogle } from './loginGoogle';
+import { desligarNotificacoes } from './notificacoes';
 import { supabase } from './supabase';
 
 export interface Perfil {
@@ -112,6 +113,7 @@ export async function abandonarRecuperacao(): Promise<void> {
 export async function sair(): Promise<void> {
   // Antes do signOut: depois dele não há mais token para apagar o status "focando agora".
   await encerrarFocoAtivo();
+  await desligarNotificacoes();
   await supabase.auth.signOut();
   // Quem entrou com Google: na próxima vez, a escolha de conta aparece de novo.
   await sairDoGoogle();
@@ -126,6 +128,7 @@ export async function excluirConta(userId: string, username: string): Promise<vo
   if (error?.code === '22023') throw new ErroAuth('O @ digitado não confere com o da sua conta.');
   if (error) throw new ErroAuth(mensagemDeFalha('Não foi possível excluir a conta.', error));
   await descartarPendentes(userId);
+  await desligarNotificacoes();
   await sairDoGoogle();
   // Só neste aparelho: no servidor a conta já não existe.
   await supabase.auth.signOut({ scope: 'local' });
