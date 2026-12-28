@@ -1,6 +1,6 @@
 # Conquistas de Foco
 
-> **Status:** implementado. Migration `0010_conquistas.sql` aplicada. Conquistas por tipo de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28. Faixas atuais dos tipos: `0018_faixas_dos_tipos_de_foco.sql`, **a aplicar**.
+> **Status:** implementado. Migration `0010_conquistas.sql` aplicada. Conquistas por tipo de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28. Faixas atuais dos tipos: `0018_faixas_dos_tipos_de_foco.sql`, aplicada em 2026-12-28.
 > Nomes, metas e níveis ficam em tabelas do banco e podem ser ajustados com um `update` no SQL Editor.
 
 A pessoa ganha **conquistas** ao focar. Elas aparecem no Perfil dela e no perfil que os outros veem. Há três grupos:

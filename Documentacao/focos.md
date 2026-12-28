@@ -2,7 +2,7 @@
 
 Um **foco** é uma tarefa que a pessoa cadastra para focar nela: tem nome, duração e uma regra de repetição. No código e no banco o nome antigo continua: `tarefas` / `tasks`.
 
-**Status:** implementado. Migrations `0003_tarefas.sql` e `0009_focos_diarios.sql` aplicadas. Tempos livres e tipos de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28. As faixas atuais dos tipos vêm da `0018_faixas_dos_tipos_de_foco.sql`, **a aplicar**.
+**Status:** implementado. Migrations `0003_tarefas.sql` e `0009_focos_diarios.sql` aplicadas. Tempos livres e tipos de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28. As faixas atuais dos tipos vêm da `0018_faixas_dos_tipos_de_foco.sql`, aplicada em 2026-12-28.
 
 ## Regras
 - **Duração:** de **5 minutos a 2 horas, de 5 em 5**. O cadastro tem botões com os tempos mais comuns (5, 10, 15, 20, 25, 30, 40, 50 e 60) e o **"Outro tempo"**, com − e +. O padrão é **10 minutos**, para o primeiro foco ser fácil de concluir. A sessão sempre dura o tempo cadastrado no foco: a tela Focar não tem escolha de tempo.
