@@ -1,11 +1,12 @@
 // Amizades: pedir, aceitar ou recusar, cancelar e desfazer (migration 0011).
 // Cada pessoa só vê os pedidos em que participa (RLS); a escrita passa pelas funções do banco.
+import { mensagemDeFalha } from './falhas';
 import type { Pessoa, PessoaComProgresso } from './social';
 import { supabase } from './supabase';
 
 export class ErroAmizade extends Error {}
 
-const SEM_CONEXAO = 'Não foi possível concluir. Verifique sua conexão e tente de novo.';
+const NAO_CONCLUIU = 'Não foi possível concluir.';
 
 /** Relação do usuário logado com outra pessoa. */
 export type Relacao =
@@ -57,7 +58,7 @@ function erroDe(error: { code?: string; message?: string } | null): never {
   if (error?.code === '22023') throw new ErroAmizade('Esse pedido não está mais disponível.');
   // Limite de pedidos por dia (migration 0015).
   if (error?.code === 'P0001') throw new ErroAmizade('Você já enviou muitos pedidos hoje. Tente de novo amanhã.');
-  throw new ErroAmizade(SEM_CONEXAO);
+  throw new ErroAmizade(mensagemDeFalha(NAO_CONCLUIU, error));
 }
 
 const PERFIL = 'id, username, aparencia';
@@ -73,7 +74,7 @@ export async function listarAmigos(meuId: string): Promise<PessoaComProgresso[]>
        destinatario:profiles!amizades_destinatario_id_fkey(${PERFIL_COM_PONTOS})`,
     )
     .eq('status', 'aceita');
-  if (error) throw new ErroAmizade('Não foi possível carregar seus amigos. Verifique sua conexão e tente de novo.');
+  if (error) throw new ErroAmizade(mensagemDeFalha('Não foi possível carregar seus amigos.', error));
 
   const amigos: PessoaComProgresso[] = [];
   for (const linha of (data ?? []) as unknown as LinhaAmizade[]) {
@@ -91,7 +92,7 @@ export async function buscarRelacoes(meuId: string): Promise<Map<string, Relacao
     .from('amizades')
     .select('id, solicitante_id, destinatario_id, status')
     .in('status', ['pendente', 'aceita']);
-  if (error) throw new ErroAmizade(SEM_CONEXAO);
+  if (error) throw new ErroAmizade(mensagemDeFalha(NAO_CONCLUIU, error));
 
   const relacoes = new Map<string, Relacao>();
   for (const linha of (data ?? []) as LinhaAmizade[]) {
@@ -144,7 +145,8 @@ export async function listarNotificacoes(meuId: string): Promise<{
       .gte('respondida_em', desde)
       .order('respondida_em', { ascending: false }),
   ]);
-  if (recebidos.error || respostas.error) throw new ErroAmizade(SEM_CONEXAO);
+  const erro = recebidos.error ?? respostas.error;
+  if (erro) throw new ErroAmizade(mensagemDeFalha(NAO_CONCLUIU, erro));
 
   return {
     recebidos: ((recebidos.data ?? []) as unknown as LinhaAmizade[]).flatMap((l) => {
@@ -216,6 +218,6 @@ export async function contarAmigos(): Promise<number> {
     .from('amizades')
     .select('id', { count: 'exact', head: true })
     .eq('status', 'aceita');
-  if (error) throw new ErroAmizade(SEM_CONEXAO);
+  if (error) throw new ErroAmizade(mensagemDeFalha(NAO_CONCLUIU, error));
   return count ?? 0;
 }

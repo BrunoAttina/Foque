@@ -1,5 +1,6 @@
 // Busca de pessoas, nível público e pontos (só de amigos). Amizades ficam em ./amizades.ts.
 // O que cada um pode ver é garantido pelo RLS (migrations 0001 e 0011).
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 export interface Pessoa {
@@ -16,7 +17,7 @@ export interface PessoaComProgresso extends Pessoa {
 export class ErroSocial extends Error {}
 
 function falhou(error: { code?: string } | null): never | void {
-  if (error) throw new ErroSocial('Não foi possível carregar. Verifique sua conexão e tente de novo.');
+  if (error) throw new ErroSocial(mensagemDeFalha('Não foi possível carregar.', error));
 }
 
 /** Escapa os curingas do LIKE ("_" é válido no @, então precisa ser literal). */

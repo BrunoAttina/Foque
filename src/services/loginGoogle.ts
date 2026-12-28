@@ -1,6 +1,7 @@
 // Entrar com Google: o Android mostra as contas Google do aparelho, o Google devolve um idToken
 // e o Supabase abre (ou cria) a conta com ele. Ver Documentacao/login-google.md.
 import { ErroAuth } from './auth';
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 /** Client ID do cliente "Aplicativo da Web" do Google Cloud (em .env.local, não é secreto). */
@@ -27,6 +28,11 @@ async function carregar(): Promise<ModuloGoogle> {
     throw new ErroAuth('Login com Google não está disponível nesta versão do app. Atualize o app.');
   }
 }
+
+/** Códigos do Google Play Services que a biblioteca não lista em statusCodes. */
+const GOOGLE_SEM_CONEXAO = '7';
+/** Pacote ou SHA-1 da chave sem cliente Android no Google Cloud. Ver Documentacao/login-google.md. */
+const GOOGLE_APP_NAO_CADASTRADO = '10';
 
 /** Até quanto tempo depois de criada a identidade Google ainda é "recém-ligada". */
 const JANELA_DE_LIGACAO_MS = 2 * 60 * 1000;
@@ -60,8 +66,20 @@ export async function entrarComGoogle(): Promise<ResultadoLoginGoogle | null> {
       if (e.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
         throw new ErroAuth('Este celular não tem o Google Play Services atualizado.');
       }
+      if (e.code === GOOGLE_SEM_CONEXAO) {
+        throw new ErroAuth('Não foi possível entrar com o Google. Verifique sua conexão e tente de novo.');
+      }
+      if (e.code === GOOGLE_APP_NAO_CADASTRADO) {
+        throw new ErroAuth(
+          'O login com Google não está funcionando nesta versão do app. O problema é do nosso lado. Por enquanto, entre com e-mail e senha.',
+        );
+      }
+      // O código ajuda a descobrir a causa quando alguém manda um print.
+      throw new ErroAuth(
+        `O Google não concluiu o login (código ${e.code}). Tente de novo ou entre com e-mail e senha.`,
+      );
     }
-    throw new ErroAuth('Não foi possível entrar com o Google. Verifique sua conexão e tente de novo.');
+    throw new ErroAuth('O Google não concluiu o login. Tente de novo ou entre com e-mail e senha.');
   }
   if (!idToken) throw new ErroAuth('O Google não devolveu a identificação da conta. Tente de novo.');
 
@@ -69,7 +87,7 @@ export async function entrarComGoogle(): Promise<ResultadoLoginGoogle | null> {
   if (error) {
     // Sai do Google também, para a pessoa poder escolher outra conta na próxima tentativa.
     await GoogleSignin.signOut().catch(() => undefined);
-    throw new ErroAuth('Não foi possível entrar com o Google. Tente de novo.');
+    throw new ErroAuth(mensagemDeFalha('Não foi possível entrar com o Google.', error));
   }
 
   // Conta unida: o usuário já tinha a identidade de e-mail e a do Google acabou de ser criada.

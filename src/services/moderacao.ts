@@ -1,5 +1,6 @@
 // Bloquear e denunciar pessoas (migration 0016). Ver Documentacao/moderacao.md.
 import type { MotivoDenuncia } from '../domain/denuncia';
+import { mensagemDeFalha } from './falhas';
 import type { Pessoa } from './social';
 import { supabase } from './supabase';
 
@@ -14,7 +15,7 @@ function falhou(error: { code?: string } | null): void {
   if (!error) return;
   if (error.code === 'P0001') throw new ErroModeracao('Você já fez muitas denúncias hoje. Tente de novo amanhã.');
   if (error.code === '22023') throw new ErroModeracao('Essa conta não está mais disponível.');
-  throw new ErroModeracao('Não foi possível concluir. Verifique sua conexão e tente de novo.');
+  throw new ErroModeracao(mensagemDeFalha('Não foi possível concluir.', error));
 }
 
 /** Bloqueia: a amizade acaba e um deixa de ver o outro. A pessoa não é avisada. */

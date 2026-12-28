@@ -1,9 +1,12 @@
 // Pontos de Foco de amigos: quem está focando dá +1 ponto para um amigo que também está focando.
 // Quem recebe só ganha o ponto se concluir o foco (o servidor soma em registrar_sessao).
 // Ver Documentacao/banquisa-do-foco.md e supabase/migrations/0013_pontos_de_amigos.sql.
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 export class ErroPonto extends Error {}
+
+const NAO_ENVIOU = 'Não deu para enviar o ponto.';
 
 /** 'repetido': você já tinha dado ponto nesta sessão de foco do amigo. */
 export type ResultadoPonto = 'enviado' | 'repetido';
@@ -13,8 +16,8 @@ export async function enviarPonto(destinatarioId: string): Promise<ResultadoPont
   let resposta: Awaited<ReturnType<typeof chamar>>;
   try {
     resposta = await chamar(destinatarioId);
-  } catch {
-    throw new ErroPonto('Não deu para enviar o ponto. Verifique sua conexão.');
+  } catch (erro) {
+    throw new ErroPonto(mensagemDeFalha(NAO_ENVIOU, erro));
   }
   const { data, error } = resposta;
   if (error) {
@@ -22,7 +25,7 @@ export async function enviarPonto(destinatarioId: string): Promise<ResultadoPont
     if (error.code === '42501') throw new ErroPonto('Só dá para enviar pontos para amigos.');
     if (error.code === 'P0001') throw new ErroPonto('Você precisa estar focando para enviar pontos.');
     if (error.code === 'P0002') throw new ErroPonto('Seu amigo precisa atualizar o app para receber pontos.');
-    throw new ErroPonto('Não deu para enviar o ponto. Tente de novo.');
+    throw new ErroPonto(mensagemDeFalha(NAO_ENVIOU, error));
   }
   return data === 'repetido' ? 'repetido' : 'enviado';
 }

@@ -61,6 +61,7 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | O1 | Concluir um foco sem internet e voltar a ter conexão. | Os pontos aparecem na hora e são confirmados pelo servidor quando a conexão volta. | Pendente |
 | O2 | Concluir um **foco diário** e apagar um foco de "uma vez" sem internet. | Fica pendente no aparelho e é enviado depois. | Pendente |
 | O3 | Abrir as abas Amigos, Loja e Perfil sem internet. | Mensagens de erro com "Tentar de novo", sem travar. | Pendente |
+| O4 | Tentar entrar com e-mail e senha e com o Google sem internet, no app instalado. | As duas mensagens pedem para verificar a conexão. | Pendente (textos conferidos com um servidor simulado em 2026-12-28) |
 
 ---
 

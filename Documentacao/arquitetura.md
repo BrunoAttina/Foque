@@ -130,6 +130,7 @@ Validações no servidor: duração de 1 a 240 min; fim não pode estar no futur
 - `src/store/auth.ts` ouve as mudanças de login do Supabase e guarda a sessão e o perfil (@).
 - `src/app/_layout.tsx` usa `Stack.Protected` para mostrar entrar/cadastro (sem login), termos (sem o aceite atual), escolher-nome (logado sem @) ou o grupo `(app)` (logado com @).
 - `src/services/auth.ts` concentra as chamadas ao Supabase Auth e traduz os erros para mensagens em português.
+- `src/services/falhas.ts` escolhe a mensagem quando algo dá errado em qualquer serviço: "Verifique sua conexão" só aparece se o pedido nem chegou ao servidor. Se o servidor respondeu com erro, o app diz que o problema foi do nosso lado. Serviços novos devem usar `mensagemDeFalha`.
 
 ## Loja e moedas
 - Cada ponto ganho em `registrar_sessao` soma 1 moeda em `carteiras`. A compra é feita pela função `comprar_item`, em uma transação.

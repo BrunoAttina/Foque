@@ -37,6 +37,8 @@ A pessoa pode criar a conta ou entrar no Foque com a conta Google, além de e-ma
 
 Se faltar alguma, o login falha só nos aparelhos que usam aquela chave, com a mensagem "Não foi possível entrar com o Google. Verifique sua conexão e tente de novo". Foi o que aconteceu em 2026-12-27, com só a clássica cadastrada; resolvido ao cadastrar as outras duas.
 
+A partir da próxima versão (depois da versionCode 3), esse caso mostra "O login com Google não está funcionando nesta versão do app", e os outros erros do Google mostram o código, para ajudar a descobrir a causa por um print.
+
 ## No app
 - Biblioteca `@react-native-google-signin/google-signin` (módulo "Original", gratuito). Tem código nativo: exige gerar o app de novo (`npx expo run:android` ou um APK novo).
 - **Sem config plugin no `app.json`:** o plugin da biblioteca só serve para o iPhone (`iosUrlScheme`) ou para quem usa Firebase. Sem opções, ele ativa a variante do Firebase e quebra a build do Android. No Android, a parte nativa entra pela ligação automática de bibliotecas. Ao fazer a versão iOS, adicionar o plugin com `iosUrlScheme`.

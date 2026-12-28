@@ -1,4 +1,5 @@
 // Histórico de sessões do usuário (só as próprias, pelo RLS).
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 export class ErroHistorico extends Error {}
@@ -39,7 +40,7 @@ export async function listarFocosRealizados(antesDe?: string): Promise<FocoReali
     .limit(PAGINA_HISTORICO);
   if (antesDe) consulta = consulta.lt('fim', antesDe);
   const { data, error } = await consulta;
-  if (error) throw new ErroHistorico('Não foi possível carregar o histórico. Verifique sua conexão e tente de novo.');
+  if (error) throw new ErroHistorico(mensagemDeFalha('Não foi possível carregar o histórico.', error));
   return (data as LinhaSessao[]).map((linha) => ({
     id: linha.id,
     tarefa: linha.tarefa,

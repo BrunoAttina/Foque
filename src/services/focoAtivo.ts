@@ -1,6 +1,7 @@
 // Status "focando agora": seus amigos veem quando você está numa sessão de foco.
 // CONTRATO entre front-end e back-end. Assinaturas fixas; a implementação fica com o back-end.
 // Ver Documentacao/status-de-foco.md e supabase/migrations/0004_foco_ativo.sql.
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 /** Uma sessão de foco em andamento, como os amigos a veem. */
@@ -101,8 +102,8 @@ function paraFocoAtivo(linha: Linha): FocoAtivo | null {
   };
 }
 
-function falhou(): never {
-  throw new ErroFocoAtivo('Não foi possível carregar quem está focando. Verifique sua conexão e tente de novo.');
+function falhou(erro: unknown): never {
+  throw new ErroFocoAtivo(mensagemDeFalha('Não foi possível carregar quem está focando.', erro));
 }
 
 /**
@@ -124,10 +125,10 @@ export async function listarFocandoAgora(): Promise<FocoAtivo[]> {
       .gt('fim_previsto', new Date().toISOString())
       .neq('user_id', meuId)
       .order('fim_previsto', { ascending: true });
-    if (error) falhou();
+    if (error) throw error;
     linhas = (data ?? []) as unknown as Linha[];
-  } catch {
-    falhou();
+  } catch (erro) {
+    falhou(erro);
   }
   return linhas.map(paraFocoAtivo).filter((foco): foco is FocoAtivo => foco !== null);
 }
@@ -145,10 +146,10 @@ export async function buscarFocoAtivo(userId: string): Promise<FocoAtivo | null>
       .eq('user_id', userId)
       .gt('fim_previsto', new Date().toISOString())
       .maybeSingle();
-    if (error) falhou();
+    if (error) throw error;
     linha = data as unknown as Linha | null;
-  } catch {
-    falhou();
+  } catch (erro) {
+    falhou(erro);
   }
   return linha ? paraFocoAtivo(linha) : null;
 }

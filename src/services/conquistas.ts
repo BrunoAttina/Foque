@@ -6,11 +6,10 @@ import type {
   NivelFoco,
   ProgressoConquistas,
 } from '../domain/conquistas';
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 export class ErroConquistas extends Error {}
-
-const SEM_CONEXAO = 'Não foi possível carregar as conquistas. Verifique sua conexão e tente de novo.';
 
 export interface ObtidaFixa {
   conquistaId: string;
@@ -62,7 +61,7 @@ export async function buscarConquistas(userId: string, meu: boolean): Promise<Co
     meu ? supabase.rpc('meu_progresso_conquistas').maybeSingle() : Promise.resolve({ data: null, error: null }),
   ]);
   const erro = catalogo.error ?? niveis.error ?? obtidas.error ?? porFoco.error ?? progresso.error;
-  if (erro) throw new ErroConquistas(SEM_CONEXAO);
+  if (erro) throw new ErroConquistas(mensagemDeFalha('Não foi possível carregar as conquistas.', erro));
 
   const p = progresso.data as Record<string, number> | null;
   return {

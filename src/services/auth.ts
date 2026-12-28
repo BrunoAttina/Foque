@@ -1,4 +1,5 @@
 import { VERSAO_TERMOS } from '../domain/termos';
+import { mensagemDeFalha } from './falhas';
 import { descartarPendentes } from './filaSessoes';
 import { encerrarFocoAtivo } from './focoAtivo';
 import { sairDoGoogle } from './loginGoogle';
@@ -38,8 +39,14 @@ function mensagemDeErro(erro: { code?: string; message: string }): string {
       return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
     case '23505':
       return 'Esse @ já está em uso.';
+    case 'email_address_invalid':
+      return 'Esse e-mail não é válido. Confira se digitou certo.';
     default:
-      return 'Algo deu errado. Verifique sua conexão e tente de novo.';
+      // O servidor de e-mail recusou o envio (cadastro ou "Esqueci minha senha").
+      if (/error sending .*email/i.test(erro.message)) {
+        return 'Não conseguimos enviar o e-mail agora. O problema foi do nosso lado. Tente de novo em alguns minutos.';
+      }
+      return mensagemDeFalha('Algo deu errado.', erro);
   }
 }
 
@@ -117,7 +124,7 @@ export async function sair(): Promise<void> {
 export async function excluirConta(userId: string, username: string): Promise<void> {
   const { error } = await supabase.rpc('excluir_minha_conta', { p_username: username });
   if (error?.code === '22023') throw new ErroAuth('O @ digitado não confere com o da sua conta.');
-  if (error) throw new ErroAuth('Não foi possível excluir a conta. Verifique sua conexão e tente de novo.');
+  if (error) throw new ErroAuth(mensagemDeFalha('Não foi possível excluir a conta.', error));
   await descartarPendentes(userId);
   await sairDoGoogle();
   // Só neste aparelho: no servidor a conta já não existe.

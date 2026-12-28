@@ -1,5 +1,6 @@
 // Tarefas (focos) do usuário no Supabase. O RLS garante que cada um só acessa as próprias.
 import type { Tarefa } from '../store/tarefas';
+import { mensagemDeFalha } from './falhas';
 import { supabase } from './supabase';
 
 export class ErroTarefas extends Error {}
@@ -24,7 +25,7 @@ function paraTarefa(linha: LinhaTarefa): Tarefa {
   };
 }
 
-const SEM_CONEXAO = 'Não foi possível salvar. Verifique sua conexão e tente de novo.';
+const NAO_SALVOU = 'Não foi possível salvar.';
 
 export async function listarTarefas(): Promise<Tarefa[]> {
   const { data, error } = await supabase.from('tasks').select(COLUNAS).order('created_at');
@@ -42,17 +43,17 @@ export async function criarTarefa(
     .insert({ nome, duracao_minutos: duracaoMinutos, repete_diariamente: repeteDiariamente })
     .select(COLUNAS)
     .single();
-  if (error) throw new ErroTarefas(SEM_CONEXAO);
+  if (error) throw new ErroTarefas(mensagemDeFalha(NAO_SALVOU, error));
   return paraTarefa(data as LinhaTarefa);
 }
 
 export async function removerTarefa(id: string): Promise<void> {
   const { error } = await supabase.from('tasks').delete().eq('id', id);
-  if (error) throw new ErroTarefas('Não foi possível remover. Verifique sua conexão e tente de novo.');
+  if (error) throw new ErroTarefas(mensagemDeFalha('Não foi possível remover.', error));
 }
 
 /** Marca o foco diário como feito no dia informado ("AAAA-MM-DD"). */
 export async function marcarTarefaConcluida(id: string, dia: string): Promise<void> {
   const { error } = await supabase.from('tasks').update({ concluida_em: dia }).eq('id', id);
-  if (error) throw new ErroTarefas(SEM_CONEXAO);
+  if (error) throw new ErroTarefas(mensagemDeFalha(NAO_SALVOU, error));
 }
