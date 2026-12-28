@@ -23,6 +23,13 @@ Barra inferior com 5 abas: Amigos, Focos, Focar, Foque e Loja. O botão central,
 | Loja (`loja.tsx`) | Saldo de moedas, fala do Foque e as aparências à venda, com preço, "Faltam N moedas", "Usar" ou "Em uso". Compra com confirmação. Cartão "Em breve" para os acessórios. Ver [loja.md](loja.md). | Implementado (primeira versão) |
 | Perfil (`perfil.tsx`, sem botão na barra) | Foto (a foca em uso), @, título, o número de **Amigos** (tocar abre a aba Amigos), cartão de nível, pontos, **Focos concluídos** (tocar abre o histórico), botão "Histórico de focos", buscar pessoas e sair. Abre pelo cabeçalho. | Implementado |
 
+### Janela de novidades
+Janela sobreposta às abas ao abrir o app (`src/components/JanelaNovidades.tsx`): o Foque acenando, a versão, o recado do período de testes, "O que mudou", a caixa **"Não mostrar de novo até a próxima atualização"** e o botão "Bora focar!".
+- Sem marcar a caixa, volta na próxima abertura do app. Marcada, só volta quando a versão das novidades mudar. A escolha fica no aparelho.
+- Não aparece no login nem antes dos termos, do @ ou do tutorial. O recado e a lista rolam; a caixa e o botão ficam fixos.
+- Conteúdo em `src/domain/novidades.ts`. **A cada versão**, atualizar `versao` (igual à `version` do `app.json`) e `itens`.
+- O recado fala em "período de testes": trocar antes do lançamento para o público.
+
 ### Telas que abrem por cima das abas (`src/app/(app)/`)
 | Tela | Objetivo | Status |
 | --- | --- | --- |

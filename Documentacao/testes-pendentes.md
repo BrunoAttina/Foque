@@ -61,7 +61,7 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | O1 | Concluir um foco sem internet e voltar a ter conexão. | Os pontos aparecem na hora e são confirmados pelo servidor quando a conexão volta. | Pendente |
 | O2 | Concluir um **foco diário** e apagar um foco de "uma vez" sem internet. | Fica pendente no aparelho e é enviado depois. | Pendente |
 | O3 | Abrir as abas Amigos, Loja e Perfil sem internet. | Mensagens de erro com "Tentar de novo", sem travar. | Pendente |
-| O4 | Tentar entrar com e-mail e senha e com o Google sem internet, no app instalado. | As duas mensagens pedem para verificar a conexão. | Pendente (textos conferidos com um servidor simulado em 2026-12-28) |
+| O4 | Tentar entrar com e-mail e senha e com o Google sem internet, no app instalado. | As duas mensagens pedem para verificar a conexão. | E-mail e senha: ok em 2026-12-28, no app de desenvolvimento. Falta com o Google |
 
 ---
 
@@ -74,6 +74,7 @@ Regras em [banquisa-do-foco.md](banquisa-do-foco.md), seção "Pontos de Foco de
 | L4 | **Esqueci minha senha até o fim:** pedir o código, digitar, criar a senha nova e entrar. Precisa do e-mail configurado no Supabase. | Entra na conta; a senha antiga não vale mais; outros aparelhos são desconectados. | OK em 2026-12-27, no APK release: e-mail recebido, código aceito, senha nova criada e entrada na conta. Falta conferir a saída nos outros aparelhos |
 | L6 | **Criar conta com a confirmação de e-mail ligada:** criar, tentar entrar antes de confirmar, abrir o link e entrar. | Antes de confirmar, avisa para procurar o link; o link abre a página "E-mail confirmado"; depois entra normalmente. | OK em 2026-12-27 (e-mail, link, página e entrada). Falta tentar entrar antes de confirmar |
 | L5 | **Sair no meio da troca de senha**, depois do código e antes de salvar. | Volta para o login, sem entrar na conta. | Pendente |
+| L7 | **Janela de novidades:** abrir o app, fechar com e sem a caixa marcada, reabrir e mudar a versão. | Sem marcar, volta ao reabrir. Marcada, só volta na versão nova. | OK em 2026-12-28, no app de desenvolvimento. Falta ver numa conta nova (depois do tutorial) |
 
 ---
 

@@ -55,6 +55,7 @@ A loja usa dois números:
 
 - O `versionCode` fica no `app.json` (`android.versionCode`), começando em `1`.
 - O roteiro de build (3.3) **aumenta o número sozinho** antes de gerar o arquivo da loja e mostra a versão que saiu. Assim não depende de alguém lembrar.
+- Antes de cada versão nova: subir a `version` no `app.json` e atualizar `src/domain/novidades.ts` (mesma versão e o que mudou), que alimenta a janela de novidades.
 
 ### 3.3 Arquivo AAB e chave de assinatura
 A Play aceita só arquivos **AAB**. Hoje o app sai como APK, assinado com a chave de depuração, que a loja recusa.
