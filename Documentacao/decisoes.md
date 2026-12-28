@@ -100,6 +100,7 @@ Formato: data, decisão, motivo. Decisões em aberto ficam na seção final.
 | 2026-12-28 | **Tempos de 5 min a 2 h e tipos de foco** (migration `0017`), no lugar das quatro durações fixas: a pessoa escolhe o tempo e o app mostra o tipo (curto, médio ou longo). O padrão e as sugestões caem de 30 para 10 minutos. | Usuários do teste acharam 15 minutos muito para o primeiro foco. |
 | 2026-12-28 | **Conquistas por tipo de foco:** Foca Ligeira, Foca Constante e Foca de Fôlego, em 7 níveis, 10 moedas cada e retroativas. As por tarefa passam a contar a partir de 5 minutos. | Sem isso, quem faz focos curtos ficaria sem conquistas. As metas são menores nos longos, que pedem mais tempo. |
 | 2026-12-28 | Os **Pontos de Foco de amigos** valem em qualquer foco, sem duração mínima. | Decisão do dono: não limitar. |
+| 2026-12-28 | **Sem focos prontos na tela Focar:** os botões de sugestão ("Ler um livro", "Codar"...) saem. O Foque só fala a sugestão, e um botão "Criar meu foco" leva ao cadastro. | Pedido do dono, depois de ver a prévia: o foco deve ser da própria pessoa, com o tempo que ela escolher. |
 
 ## Decisões em aberto
 - **Geração do roteiro por IA:** avaliar depois do MVP, considerando custo por uso, internet e privacidade.

@@ -6,12 +6,10 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BalaoFala } from '../../../components/BalaoFala';
 import { Botao } from '../../../components/Botao';
 import { CabecalhoApp } from '../../../components/CabecalhoApp';
-import { Chip } from '../../../components/Chip';
 import { Mascote } from '../../../components/Mascote';
 import { CartaoPrimeirosPassos } from '../../../components/tutorial/CartaoPrimeirosPassos';
 import { falas } from '../../../domain/mensagens';
-import { emojiDaTarefa, feitaHoje, MISSOES_SUGERIDAS, TEMPO_PADRAO } from '../../../domain/tarefas';
-import { ErroTarefas } from '../../../services/tarefas';
+import { emojiDaTarefa, feitaHoje } from '../../../domain/tarefas';
 import { useSessao } from '../../../store/sessao';
 import { usePrimeirosPassos } from '../../../store/primeirosPassos';
 import { useTarefas } from '../../../store/tarefas';
@@ -21,10 +19,8 @@ export default function TelaFocar() {
   const router = useRouter();
   const iniciar = useSessao((s) => s.iniciar);
   const tarefas = useTarefas((s) => s.tarefas);
-  const adicionar = useTarefas((s) => s.adicionar);
 
   const [selecionadaId, setSelecionadaId] = useState<string | null>(null);
-  const [erro, setErro] = useState<string | null>(null);
 
   // Horário de quando a aba ganhou foco: define o que é "hoje" para os focos diários.
   const [hoje, setHoje] = useState(() => Date.now());
@@ -44,20 +40,9 @@ export default function TelaFocar() {
     null;
 
   const fala = useMemo(
-    () => (tarefa ? falas.provocacao(tarefa.nome, tarefa.duracaoMinutos) : falas.semMissao()),
+    () => (tarefa ? falas.provocacao(tarefa.nome, tarefa.duracaoMinutos) : falas.semFocos()),
     [tarefa],
   );
-
-  async function criarSugerida(nome: string) {
-    try {
-      // Sugestão rápida: foco de uma vez (some ao concluir).
-      const criada = await adicionar(nome, TEMPO_PADRAO, false);
-      setSelecionadaId(criada.id);
-      setErro(null);
-    } catch (e) {
-      setErro(e instanceof ErroTarefas ? e.message : 'Algo deu errado. Tente de novo.');
-    }
-  }
 
   function focar() {
     if (!tarefa) return;
@@ -124,16 +109,14 @@ export default function TelaFocar() {
               })}
             </View>
           ) : (
-            <View style={[cartao, styles.missao]}>
-              <Text style={styles.semMissao}>Nenhum foco cadastrado. Escolha um para começar:</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-                {MISSOES_SUGERIDAS.map((nome) => (
-                  <Chip key={nome} emoji={emojiDaTarefa(nome)} texto={nome} onPress={() => criarSugerida(nome)} />
-                ))}
-              </ScrollView>
+            <View style={[cartao, styles.vazio]}>
+              <Text style={styles.tituloVazio}>Nenhum foco cadastrado</Text>
+              <Text style={styles.textoVazio}>
+                Para focar, cadastre o seu primeiro foco: dê um nome e escolha o tempo.
+              </Text>
+              <Botao titulo="Criar meu foco" icone="add" onPress={() => router.push('/tarefas')} />
             </View>
           )}
-          {erro ? <Text style={styles.erro}>{erro}</Text> : null}
         </View>
 
         {/* Regra do gelo fino */}
@@ -189,9 +172,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: espaco.xs,
   },
-  missao: {
+  vazio: {
     gap: espaco.sm,
-    padding: espaco.sm + 2,
+    padding: espaco.md,
+  },
+  tituloVazio: {
+    ...tipografia.headlineSm,
+    color: cores.onSurface,
+    textAlign: 'center',
+  },
+  textoVazio: {
+    ...tipografia.bodyMd,
+    color: cores.onSurfaceVariant,
+    textAlign: 'center',
+    marginBottom: espaco.xs,
   },
   rotuloTarefas: {
     flex: 1,
@@ -223,35 +217,8 @@ const styles = StyleSheet.create({
     ...tipografia.labelMd,
     color: cores.onSurfaceVariant,
   },
-  missaoAtual: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espaco.sm,
-    backgroundColor: cores.surfaceContainerLow,
-    borderRadius: raio.base,
-    padding: espaco.sm,
-  },
   emojiMissao: {
     fontSize: 22,
-  },
-  nomeMissao: {
-    ...tipografia.headlineSm,
-    color: cores.primary,
-    flex: 1,
-  },
-  semMissao: {
-    ...tipografia.bodyMd,
-    color: cores.onSurfaceVariant,
-    paddingHorizontal: espaco.xs,
-  },
-  chips: {
-    gap: espaco.sm,
-    paddingVertical: 2,
-    paddingHorizontal: 2,
-  },
-  erro: {
-    ...tipografia.bodySm,
-    color: cores.error,
   },
   regra: {
     flexDirection: 'row',

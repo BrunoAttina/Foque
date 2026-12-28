@@ -5,7 +5,7 @@ Um **foco** é uma tarefa que a pessoa cadastra para focar nela: tem nome, dura�
 **Status:** implementado. Migrations `0003_tarefas.sql` e `0009_focos_diarios.sql` aplicadas. Tempos livres e tipos de foco (versão 1.0.1): migration `0017_tempos_e_tipos_de_foco.sql`, aplicada em 2026-12-28.
 
 ## Regras
-- **Duração:** de **5 minutos a 2 horas, de 5 em 5**. O cadastro tem botões com os tempos mais comuns (5, 10, 15, 30, 45 e 60) e o **"Outro tempo"**, com − e +. O padrão é **10 minutos**, também nas sugestões rápidas, para o primeiro foco ser fácil de concluir. A sessão sempre dura o tempo cadastrado no foco: a tela Focar não tem escolha de tempo.
+- **Duração:** de **5 minutos a 2 horas, de 5 em 5**. O cadastro tem botões com os tempos mais comuns (5, 10, 15, 30, 45 e 60) e o **"Outro tempo"**, com − e +. O padrão é **10 minutos**, para o primeiro foco ser fácil de concluir. A sessão sempre dura o tempo cadastrado no foco: a tela Focar não tem escolha de tempo.
 - **Tipo:** a pessoa escolhe só o tempo, e o app mostra o tipo. Ele serve para as [conquistas por tipo](conquistas.md); os pontos são os mesmos (1 por minuto).
 
   | Tipo | Duração | Botões |
@@ -19,7 +19,7 @@ Um **foco** é uma tarefa que a pessoa cadastra para focar nela: tem nome, dura�
 - **Só a sessão concluída conta.** Desistir ou sair do app (o gelo quebra) não apaga o foco nem o marca como feito.
 - **Foco diário feito hoje** continua na lista e pode ser repetido no mesmo dia (botão "De novo"); os pontos e as moedas contam normalmente.
 - **"Hoje"** é o dia no calendário do aparelho.
-- **Sugestões rápidas** da tela Focar ("Ler um livro", "Codar"...) criam um foco de uma vez.
+- **Sem nenhum foco cadastrado**, a tela Focar avisa que é preciso cadastrar um e mostra o botão **"Criar meu foco"**, que abre a aba Focos. O Foque só *fala* uma sugestão no balão; não há foco pronto para tocar.
 - A lixeira da aba Focos continua apagando qualquer foco na hora.
 
 ## Telas

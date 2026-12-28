@@ -40,10 +40,13 @@ export const falas = {
       `Bora: ${tarefa.toLowerCase()}, ${minutos} minutos, zero desculpas. 🧊`,
       `Se você largar o celular por ${minutos} minutos, eu paro de te julgar. Talvez. 👀`,
     ]),
-  semMissao: () =>
+  /** Aba Focar sem nenhum foco cadastrado: a sugestão é só falada, quem cria o foco é a pessoa. */
+  semFocos: () =>
     sortear([
-      'Nenhuma missão? Escolhe uma coisa importante pra hoje, humano. 🧊',
-      'Sem missão eu não mergulho. Cria uma aí embaixo. 🐟',
+      'Você ainda não tem focos. Que tal criar um pra aquele livro parado na estante? 📖',
+      'Nenhum foco ainda? Cria um pra estudar pra prova. Eu espero. 👀',
+      'Sem foco eu não mergulho. Cria um pra arrumar o quarto. 🧊',
+      'Nada por aqui. Que tal um foco pra se exercitar? 🐟',
     ]),
   duranteSessao: () =>
     sortear([
@@ -96,7 +99,7 @@ export const falas = {
       'Desativa as notificações que não são urgentes antes de mergulhar. 🔕',
       'Deixa o celular em outro cômodo. Longe dos olhos, longe do TikTok. 👀',
       'Avisa quem tá perto que você vai sumir por um tempo. Focas precisam de paz. 🧊',
-      'Cansado? Começa com 15 minutos. Já conta. 🐟',
+      'Cansado? Começa com 5 minutos. Já conta. 🐟',
       'Escolhe só uma missão pra hoje. Uma já é um bom começo. 🎯',
       'Espera 30 minutos depois de acordar pra pegar o celular. Eu sei que dá. 🌅',
       'Pausa sem celular: levanta, bebe água, olha pela janela. 💧',

@@ -57,7 +57,7 @@ O Foque mostra de 1 a 3 sugestões por vez, escolhidas pela dificuldade principa
 | Notificações | "Desative as notificações que não são urgentes antes de começar a sessão." |
 | Redes sociais | "Deixe o celular em outro cômodo durante a sessão." |
 | Vontade de checar mensagens | "Avise as pessoas próximas que você vai ficar sem celular por um tempo." |
-| Cansaço | "Comece com uma tarefa curta. Quinze minutos já contam." |
+| Cansaço | "Comece com uma tarefa curta. Cinco minutos já contam." |
 | Não saber por onde começar | "Escolha só uma tarefa para hoje. Uma já é um bom começo." |
 
 ### Por momento
@@ -86,7 +86,7 @@ O Foque virou uma foca **exigente e sarcástica, mas que torce pela pessoa**. El
 | Momento | Exemplo |
 | --- | --- |
 | Antes de focar | "Se você largar o celular por 25 minutos, eu paro de te julgar. Talvez. 👀" |
-| Sem missão | "Nenhuma missão? Escolhe uma coisa importante pra hoje, humano. 🧊" |
+| Sem nenhum foco cadastrado | "Você ainda não tem focos. Que tal criar um pra aquele livro parado na estante? 📖" |
 | Durante a sessão | "Tô de olho. Nem pense em sair do app. 👀" |
 | Durante a sessão, banquisa sem amigos focando | "Sozinha no gelo hoje. Chama um amigo! 🧊" / "Banquisa vazia. Foco em bando é mais gostoso. 🐟" / "Só eu e você no gelo. Melhor: zero distração. 👀" |
 | Concluída | "Foco intacto. Peixe merecido. 🐟" |

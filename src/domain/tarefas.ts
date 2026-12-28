@@ -28,9 +28,6 @@ export function ajustarTempo(minutos: number, direcao: 1 | -1): number {
   return Math.min(TEMPO_MAXIMO, Math.max(TEMPO_MINIMO, minutos + direcao * PASSO_TEMPO));
 }
 
-/** Missões sugeridas para quem ainda não tem tarefas. */
-export const MISSOES_SUGERIDAS = ['Ler um livro', 'Codar', 'Estudar', 'Foco profundo'] as const;
-
 const EMOJIS: [RegExp, string][] = [
   [/\b(ler|leitura|livro)/i, '📖'],
   [/\b(cod|program|dev)/i, '💻'],
